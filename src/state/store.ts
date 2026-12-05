@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { DEFAULT_PRESET } from '../scene/cameraPresets';
 import { atlas } from '../model/atlas';
+import type { Progress, ReadingOrderId } from '../model/spoilers';
 
 /** Seldon's trial: a moment most readers know. */
 export const START_T = atlas.t({ era: 'GE', year: 12067 });
@@ -30,6 +31,13 @@ interface AtlasState {
   /** The book whose parts are listed above the chronometer. */
   bookId: string | null;
 
+  /** Spoiler horizon (docs/DESIGN.md §3.6): off by default. */
+  horizon: boolean;
+  progress: Progress;
+  readingOrder: ReadingOrderId;
+  noticeDismissed: boolean;
+  shelfOpen: boolean;
+
   goToPreset(id: string): void;
   clearPreset(): void;
   select(id: string | null): void;
@@ -42,6 +50,12 @@ interface AtlasState {
   flyTo(worldId: string): void;
   /** Show a book's parts; `null` closes the book and its part. */
   openBook(id: string | null): void;
+  /** Turning the horizon on opens the shelf; turning it off keeps the shelf as it is. */
+  setHorizon(on: boolean): void;
+  setProgress(progress: Progress): void;
+  setReadingOrder(id: ReadingOrderId): void;
+  dismissNotice(): void;
+  setShelfOpen(open: boolean): void;
 }
 
 export const useAtlas = create<AtlasState>()(
@@ -58,6 +72,11 @@ export const useAtlas = create<AtlasState>()(
       playing: false,
       partId: null,
       bookId: null,
+      horizon: false,
+      progress: {},
+      readingOrder: 'asimov',
+      noticeDismissed: false,
+      shelfOpen: false,
 
       goToPreset: (id) => set((s) => ({ presetId: id, presetNonce: s.presetNonce + 1 })),
       clearPreset: () => set({ presetId: null }),
@@ -89,13 +108,24 @@ export const useAtlas = create<AtlasState>()(
           };
         }),
       openBook: (id) => set(id ? { bookId: id } : { bookId: null, partId: null }),
+      setHorizon: (on) => set({ horizon: on, shelfOpen: on, noticeDismissed: true }),
+      setProgress: (progress) => set({ progress }),
+      setReadingOrder: (readingOrder) => set({ readingOrder }),
+      dismissNotice: () => set({ noticeDismissed: true }),
+      setShelfOpen: (shelfOpen) => set({ shelfOpen }),
       flyTo: (worldId) =>
         set((s) => ({ presetId: null, focusWorldId: worldId, focusNonce: s.focusNonce + 1 })),
     }),
     {
       name: 'asimov-world:settings',
       // Only user preferences survive a reload.
-      partialize: (s) => ({ effects: s.effects }),
+      partialize: (s) => ({
+        effects: s.effects,
+        horizon: s.horizon,
+        progress: s.progress,
+        readingOrder: s.readingOrder,
+        noticeDismissed: s.noticeDismissed,
+      }),
     },
   ),
 );

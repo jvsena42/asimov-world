@@ -4,10 +4,13 @@ import { palette } from '../theme/tokens';
 import { useAtlas } from '../state/store';
 import { atlas } from '../model/atlas';
 import type { Vec3 } from './cameraPresets';
+import { useGate } from '../state/useGate';
 
 /** Path through the worlds of the open part, in travel order. */
 export function PartRoute() {
-  const partId = useAtlas((s) => s.partId);
+  const gate = useGate();
+  const open = useAtlas((s) => s.partId);
+  const partId = open && gate(open) ? open : null;
   const points = useMemo(() => {
     const p = partId ? atlas.partById.get(partId) : undefined;
     const ids = p?.route ?? [];

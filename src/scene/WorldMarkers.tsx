@@ -8,6 +8,8 @@ import { useAtlas } from '../state/store';
 import { atlas } from '../model/atlas';
 import type { World } from '../model/schemas';
 import { worldExistsAt } from '../model/timeline';
+import { worldVisible } from '../model/spoilers';
+import { useGate } from '../state/useGate';
 
 /**
  * Markers are drawn inside the 3D scene (not as DOM overlays) so they also work in VR.
@@ -18,10 +20,15 @@ const MIN_SCALE = 0.35;
 /** Minor worlds crowd each other at galaxy scale; their labels show only up close. */
 const MINOR_LABEL_DISTANCE = 90;
 
-/** Only worlds that exist at the chosen time are drawn (a selected one stays). */
+/**
+ * Only worlds that exist at the chosen time are drawn (a selected one stays), and only
+ * once the reader knows them when the spoiler horizon is on.
+ */
 function TimedMarker({ world, animate }: { world: World; animate: boolean }) {
+  const gate = useGate();
+  const known = worldVisible(atlas, gate, world);
   const shown = useAtlas((s) => s.selectedId === world.id || worldExistsAt(atlas, world, s.t));
-  return shown ? <Marker world={world} animate={animate} /> : null;
+  return known && shown ? <Marker world={world} animate={animate} /> : null;
 }
 
 function Marker({ world, animate }: { world: World; animate: boolean }) {
