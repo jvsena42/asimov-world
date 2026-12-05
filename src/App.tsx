@@ -4,6 +4,8 @@ import { Chronometer } from './ui/Chronometer';
 import { ControlPanel } from './ui/ControlPanel';
 import { EncyclopediaPanel } from './ui/EncyclopediaPanel';
 import { Header } from './ui/Header';
+import { Shelf } from './ui/Shelf';
+import { SpoilerNotice } from './ui/SpoilerNotice';
 
 /**
  * The galaxy fills the screen; every control floats above it as a compact overlay
@@ -21,7 +23,9 @@ export function App() {
         <div className="hud__top-left">
           <Header />
           <ControlPanel />
+          <Shelf />
         </div>
+        <SpoilerNotice />
         <EncyclopediaPanel />
         <Chronometer />
       </div>

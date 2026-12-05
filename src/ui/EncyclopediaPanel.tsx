@@ -3,6 +3,8 @@ import { useAtlas } from '../state/store';
 import { atlas, partsAtWorld } from '../model/atlas';
 import { formatDate } from '../model/chronology';
 import type { PositionConfidence } from '../model/schemas';
+import { visibleFacets, worldVisible } from '../model/spoilers';
+import { useGate } from '../state/useGate';
 
 const confidenceLabel: Record<PositionConfidence, string> = {
   stated: 'Position: established',
@@ -14,7 +16,9 @@ const confidenceLabel: Record<PositionConfidence, string> = {
 export function EncyclopediaPanel() {
   const selectedId = useAtlas((s) => s.selectedId);
   const select = useAtlas((s) => s.select);
-  const world = selectedId ? atlas.worldById.get(selectedId) : undefined;
+  const gate = useGate();
+  const candidate = selectedId ? atlas.worldById.get(selectedId) : undefined;
+  const world = candidate && worldVisible(atlas, gate, candidate) ? candidate : undefined;
 
   useEffect(() => {
     if (!world) return;
@@ -26,7 +30,8 @@ export function EncyclopediaPanel() {
   }, [world, select]);
 
   if (!world) return null;
-  const parts = partsAtWorld(atlas, world.id);
+  const parts = partsAtWorld(atlas, world.id).filter((p) => gate(p.id));
+  const facets = visibleFacets(gate, world.facets);
 
   return (
     <aside className="encyclopedia" aria-label="Encyclopedia Galactica" aria-live="polite">
@@ -44,7 +49,7 @@ export function EncyclopediaPanel() {
         </header>
         <article key={world.id} className="entry">
           <h2 className="entry__title">{world.name.toUpperCase()}</h2>
-          {world.facets.map((f, i) => (
+          {facets.map((f, i) => (
             <p key={i} className="entry__body">
               {f.text}
               {f.ooc && <span className="entry__ooc"> [{f.ooc}]</span>}
