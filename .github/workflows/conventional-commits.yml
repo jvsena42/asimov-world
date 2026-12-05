@@ -1,0 +1,35 @@
+name: Conventional commits
+
+on:
+  pull_request:
+    # `edited` re-runs the check when the PR title changes.
+    types: [opened, edited, synchronize, reopened]
+
+concurrency:
+  group: conventional-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  conventional:
+    name: Conventional commits
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # The PR title becomes the squash-commit message on main.
+      - name: PR title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: node scripts/commitlint.mjs --message "$TITLE"
+      - name: Commits
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/commitlint.mjs --range "$BASE..$HEAD"
