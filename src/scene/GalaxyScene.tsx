@@ -8,7 +8,7 @@ import { useReducedMotion } from '../state/useReducedMotion';
 import { CameraRig } from './CameraRig';
 import { DiagramRings } from './DiagramRings';
 import { Galaxy } from './Galaxy';
-import { LandmarkMarkers } from './LandmarkMarkers';
+import { WorldMarkers } from './WorldMarkers';
 import { getPreset, DEFAULT_PRESET } from './cameraPresets';
 
 export function GalaxyScene() {
@@ -31,7 +31,7 @@ export function GalaxyScene() {
       <Galaxy animate={animate} />
       <Suspense fallback={null}>
         <DiagramRings />
-        <LandmarkMarkers animate={animate} />
+        <WorldMarkers animate={animate} />
       </Suspense>
       <CameraRig animate={animate} />
       {effects && (

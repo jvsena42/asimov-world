@@ -1,0 +1,11 @@
+{
+  "geEpochAd": 11585,
+  "feEpochGe": 12069,
+  "notes": [
+    "Asimov never fixed the year of the Galactic Era's start in A.D. terms. We follow a widely used fan reconstruction that sets 1 G.E. at about A.D. 11,585; treat every A.D.-to-G.E. comparison as approximate.",
+    "Seldon's trial is dated two years before the Foundational Era, but the first Foundation book also gives Seldon's death in a way that is one year off. We set 1 F.E. at 12,069 G.E.",
+    "Pebble in the Sky has an archaeologist estimate that Earth is fifty thousand years in the past; that is a character's guess and does not fit the rest of the chronology.",
+    "Asimov's own 1955 timeline for the Empire novels differs from the later books; where they disagree, the later books win.",
+    "The Great Sack of Trantor is never dated in the text; about 270 F.E. is inferred from Foundation and Empire."
+  ]
+}

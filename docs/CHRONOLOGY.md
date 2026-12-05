@@ -1,0 +1,69 @@
+# Chronology: sources and decisions
+
+Asimov wrote the Robot, Empire and Foundation books over almost fifty years and never published a single
+timeline that fits all of them. This file records how each date in `data/` was chosen, so that any figure
+can be checked and changed. The conversion code is in `src/model/chronology.ts`.
+
+## Dating systems
+
+| Era  | Used for                           | Stored as                       |
+| ---- | ---------------------------------- | ------------------------------- |
+| A.D. | Robot stories and novels, Kingdoms | `{ "era": "AD", "year": 3421 }` |
+| G.E. | Galactic Era (the Empire)          | `{ "era": "GE", "year": 827 }`  |
+| F.E. | Foundational Era                   | `{ "era": "FE", "year": 498 }`  |
+
+Each date stays in the system its source uses. Every date also maps to one internal axis, `t`, which is an
+A.D.-equivalent year. `t` exists only so that everything fits on one slider; the interface always shows the
+era a person living then would use.
+
+## Epochs
+
+- **1 G.E. = A.D. 11,585.** The books never give this figure. We use a fan reconstruction that is widely
+  repeated online. It fits the Robot novels (about A.D. 3400–3600), the settlement wave after them, the
+  Kingdom era of _The Stars, Like Dust_ and the rise of Trantor before the Empire. It is a convention, not
+  canon, and the interface notes this.
+- **1 F.E. = 12,069 G.E.** The trial in _Foundation_ takes place two years before the Foundational Era,
+  in 12,067 G.E. Other figures for Seldon are one year off from this, so the first F.E. year could be
+  12,068 or 12,069. We chose 12,069.
+
+## Per book
+
+| Book                     | Dates used                   | Basis                                                     |
+| ------------------------ | ---------------------------- | --------------------------------------------------------- |
+| _I, Robot_               | A.D. 1998–2052               | Susan Calvin's birth (1982) and the framing interview     |
+| _The Bicentennial Man_   | c. A.D. 2160–2360            | Inferred from the story's two-hundred-year span           |
+| _The Caves of Steel_     | c. A.D. 3421                 | Commonly cited; Asimov gives about three millennia on     |
+| _The Naked Sun_          | c. A.D. 3422                 | A year after _Caves_                                      |
+| _The Robots of Dawn_     | c. A.D. 3424                 | Two years after _The Naked Sun_                           |
+| _Robots and Empire_      | c. A.D. 3624                 | About two centuries after _Dawn_                          |
+| _The Stars, Like Dust_   | c. A.D. 4850                 | The Kingdom era, before the Empire                        |
+| _The Currents of Space_  | c. A.D. 11,129               | Trantor is a growing power, not yet the Empire            |
+| _Pebble in the Sky_      | 827 G.E.                     | Stated in the text                                        |
+| _Blind Alley_            | 977–978 G.E.                 | Stated in the text                                        |
+| _Prelude to Foundation_  | 12,020–12,021 G.E.           | Stated in the text                                        |
+| _Forward the Foundation_ | 12,028–12,069 G.E.           | Parts about ten years apart; the Santanni revolt is dated |
+| _Foundation_             | 12,067 G.E. – c. 158 F.E.    | Trial date and the intervals the text gives               |
+| _Foundation and Empire_  | c. 195 F.E., c. 310–311 F.E. | Intervals in the text; 293 F.E. is the only stated year   |
+| _Second Foundation_      | c. 315 F.E., 376–377 F.E.    | Arcadia's age and the Quoriston date                      |
+| _Foundation's Edge_      | 498 F.E.                     | Five centuries after Seldon                               |
+| _Foundation and Earth_   | c. 498–499 F.E.              | Follows _Edge_ directly                                   |
+
+Dates marked `approx` in the data show with "c." and carry a note in the encyclopedia.
+
+## Known disagreements
+
+- _Pebble in the Sky_ has a character estimate that Earth's past is fifty thousand years back. It is a
+  guess inside the story and does not fit the other books, so we do not use it.
+- Asimov's 1955 notes for the Empire novels give a different order of events from the later books. When
+  they disagree, the later books win.
+- The Great Sack of Trantor is not dated in the text. About 270 F.E. is inferred from _Foundation and
+  Empire_.
+- _The End of Eternity_ and _The Positronic Man_ are flagged as uncertain canon. They are shown, but marked.
+
+## Positions
+
+The books give almost no galactic coordinates. Sol is at its real distance from the centre (about 8.2 kpc).
+Trantor is near the centre, Terminus on the rim, and the Spacer worlds near Sol. Distances the text does
+give (Anacreon near Terminus, Kalgan about seven thousand parsecs inward, Neotrantor close to Trantor) are
+kept roughly in proportion. Everything else is a guess, marked `speculative` and drawn in teal. Worlds near
+Sol are spread out more than their real distances so that each marker can be read.

@@ -157,19 +157,19 @@ Asimov's dates do not fully agree with each other, and the gaps between eras are
 
 - **One internal time axis**, `t`, in "best-fit years" on an AD-equivalent scale.
 - The epochs are set as **configurable constants** in `data/chronology.json`:
-  - `GE_EPOCH`: the AD-equivalent year of 1 G.E. (to be decided during data research; Asimov does not
-    give a firm figure)
-  - `FE_EPOCH`: the G.E. year of 1 F.E. The books themselves are off by one here (Seldon's dates are
+  - `geEpochAd = 11585`: the AD-equivalent year of 1 G.E. Asimov gives no firm figure; we follow a
+    widely used fan reconstruction and say so in a chronology note.
+  - `feEpochGe = 12069`: the G.E. year of 1 F.E. The books are off by one here (Seldon's dates are
     given in G.E. and F.E. figures that don't quite match), so this gets a chronology note.
 - Each dated item stores its date in the **source's own system** (`{ era: "FE", year: 155 }`) and gets
   converted to `t`. This keeps the original figures auditable.
-- Uncertainty is first-class: `{ approx: true, range: [from, to] }` and a `note`.
+- Uncertainty is first-class: `{ approx: true }` and a `note`.
 - Disputed dates show a small ⚠ marker linking to the chronology note. Known examples to research:
   the date of _Pebble in the Sky_ relative to the Empire; the length of the gap between _Robots and
   Empire_ and the founding of the Empire; where _The Stars, Like Dust_ and _The Currents of Space_ fall.
 
-All dates go through a **research pass** before being treated as data. The examples in this document
-are illustrations, not final figures.
+The research behind every date, and the decisions where sources disagree, are in
+[CHRONOLOGY.md](CHRONOLOGY.md).
 
 ## 5. Galaxy geography
 
@@ -183,92 +183,32 @@ are illustrations, not final figures.
 
 ## 6. Data model
 
-All content is static JSON under `data/`, validated at build time with Zod schemas.
+All content is static JSON under `data/` (`books.json`, `worlds.json`, `characters.json`,
+`chronology.json`). The Zod schemas in `src/model/schemas.ts` are the source of truth; `src/model/atlas.ts`
+validates the files once and builds lookup indexes, and `atlas.test.ts` checks referential integrity
+(every world, character and spoiler gate resolves; parts are in time order; positions are inside the disc).
 
-```ts
-type BookId = string; // "foundation", "i-robot"
-type PartId = string; // "foundation/the-mayors"
-type PartRef = { book: BookId; part?: PartId }; // no part = the whole book
+In short:
 
-type Date = {
-  era: 'AD' | 'GE' | 'FE';
-  year: number;
-  approx?: boolean;
-  range?: [number, number];
-  note?: string;
-};
+- **Book**: `id`, `title`, `published`, `kind`, `series`, `canonStatus` (+ `flagNote`), ordered `parts`.
+- **Part**: `id` ("book/part"), `title`, `kind` (`named` by the book, a `story`, or an `arc` we named),
+  `start`/`end` dates, `worlds` (the first is the main one), optional `place` ("Mycogen Sector") and
+  travel `route`, `characters`, and a one-line original `summary`.
+- **World**: `id`, `name`, `position` (galaxy units), `positionConfidence` + `positionNote`,
+  `prominence` (`major` worlds keep their label at galaxy scale), in-universe `from`/`to`,
+  `revealedBy`, and `facets`.
+- **Character**: `id`, `name`, `kind` (human/robot/other), gated `aliases`, `revealedBy`, `facets`.
+- **Facet**: one fact: `text` (in-universe voice), optional `ooc` note, in-universe `from`/`to`, and
+  `revealedBy`.
+- **Date**: `{ era: 'AD' | 'GE' | 'FE', year, approx?, note? }`.
 
-interface Book {
-  id: BookId;
-  title: string;
-  published: number; // year of first publication
-  kind: 'novel' | 'collection' | 'story' | 'novella';
-  series: 'robots' | 'empire' | 'foundation' | 'bridge';
-  canonStatus: 'core' | 'flagged';
-  parts: Part[]; // ordered
-  contains?: PartId[]; // for collections: the stories it reprints
-}
-
-interface Part {
-  id: PartId;
-  title: string;
-  order: number;
-  start: Date;
-  end?: Date;
-  worlds: WorldId[]; // where it happens
-  route?: WorldId[]; // travel, in order
-  characters: CharacterId[];
-  synopsis: Gated<string>[]; // original text, spoiler-gated paragraphs
-}
-
-interface World {
-  id: WorldId;
-  name: string;
-  position: [number, number, number]; // galaxy units
-  positionConfidence: 'stated' | 'inferred' | 'speculative';
-  existsFrom?: Date;
-  existsTo?: Date; // settlement / destruction
-  revealedBy: PartRef; // first appearance in the canon
-  facets: Facet[]; // time-dependent, gated encyclopedia text
-}
-
-interface Character {
-  id: CharacterId;
-  name: string;
-  aliases: Gated<string>[]; // "Demerzel" → gated identity reveal
-  revealedBy: PartRef;
-  facets: Facet[];
-}
-
-interface Facet {
-  // one dated, gated fact
-  text: string; // original, in-universe voice
-  oocNote?: string; // out-of-universe note
-  validFrom?: Date;
-  validTo?: Date; // when the fact is true in-universe
-  revealedBy: PartRef; // when the reader learns it
-}
-
-type Gated<T> = { value: T; revealedBy: PartRef };
-
-interface Polity {
-  // political overlay
-  id: string;
-  name: string;
-  extent: { at: Date; center: WorldId; radius: number }[]; // keyframes
-  revealedBy: PartRef;
-}
-
-interface Thread {
-  id: string;
-  title: string;
-  stops: { at: Date; world: WorldId; caption: string; parts: PartRef[]; revealedBy: PartRef }[];
-}
-```
+A hidden identity is modelled as two characters (Demerzel and Daneel), joined by a gated facet or alias,
+so that nothing about the reveal leaks before its part is read. Polities (M7) and threads (M6) will get
+schemas when they are built.
 
 **Visibility rule:** an item is visible if (the spoiler horizon is off **or**
 `isRead(revealedBy, readerState)`) **and** (for facets) the
-current slider time is within `validFrom`/`validTo`. Spoiler gates and in-universe time are deliberately
+current slider time is within `from`/`to`. Spoiler gates and in-universe time are deliberately
 two separate checks.
 
 ## 7. Visual style: retrofuturism
@@ -328,7 +268,7 @@ all dates convert.
 | ---- | ------------------- | ------------------------------------------------------------------------------------ |
 | M0   | Design doc          | this document is agreed                                                              |
 | M1 ✓ | Skeleton            | Vite/R3F app, galaxy rendering, camera presets, theme tokens                         |
-| M2   | Data and research   | schemas + chronology research; all books and parts; ~25 worlds; ~40 characters       |
+| M2 ✓ | Data and research   | schemas + chronology research; all books and parts; ~25 worlds; ~40 characters       |
 | M3   | Time                | chronometer, era segments, worlds appearing/disappearing, book bands and parts       |
 | M4   | Spoiler horizon     | shelf, gating everywhere, reading orders                                             |
 | M5   | Encyclopedia panel  | time-aware, gated entries with teletype styling                                      |
@@ -346,14 +286,14 @@ all dates convert.
   made for this project (no real covers). Until the art exists, spines fall back to typography.
 - **The spoiler horizon is off by default** (§3.6).
 - **The info panel uses the in-universe encyclopedia style** (§3.4).
+- **Epochs:** 1 G.E. = A.D. 11,585 and 1 F.E. = 12,069 G.E. (§4, [CHRONOLOGY.md](CHRONOLOGY.md)).
 
 ### Open
 
-1. **Epoch constants.** Which best-fit dates to use for 1 G.E. and the Robot → Empire gap.
-2. **Short stories in other collections.** Which non-_I, Robot_ stories make the cut
+1. **Short stories in other collections.** Which non-_I, Robot_ stories make the cut
    (proposal: only ones with a clear link to the shared universe).
-3. **The End of Eternity.** Show as a dotted "possible link" outside the main timeline?
-4. **Illustration pipeline.** Who makes the spine art, in what format, and how it is credited.
+2. **The End of Eternity.** Show as a dotted "possible link" outside the main timeline?
+3. **Illustration pipeline.** Who makes the spine art, in what format, and how it is credited.
 
 ## 11. Content and copyright policy
 

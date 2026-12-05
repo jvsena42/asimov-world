@@ -1,0 +1,1309 @@
+[
+  {
+    "id": "robbie",
+    "name": "Robbie",
+    "kind": "robot",
+    "revealedBy": "i-robot/robbie",
+    "facets": [
+      {
+        "text": "An early nursemaid robot of the RB series, unable to speak, devoted to the child in its care.",
+        "revealedBy": "i-robot/robbie"
+      }
+    ]
+  },
+  {
+    "id": "gloria-weston",
+    "name": "Gloria Weston",
+    "kind": "human",
+    "revealedBy": "i-robot/robbie",
+    "facets": [
+      {
+        "text": "A child whose closest friend is her nursemaid robot.",
+        "revealedBy": "i-robot/robbie"
+      }
+    ]
+  },
+  {
+    "id": "susan-calvin",
+    "name": "Susan Calvin",
+    "kind": "human",
+    "revealedBy": "i-robot/robbie",
+    "facets": [
+      {
+        "text": "Robopsychologist of U.S. Robots and Mechanical Men, born the year the company was founded. Cold with people and fiercely loyal to robots, she shaped the first half-century of robotics.",
+        "revealedBy": "i-robot/robbie"
+      },
+      {
+        "text": "Her retirement interview frames the collected history of the early robots.",
+        "ooc": "The frame story of I, Robot.",
+        "revealedBy": "i-robot/robbie"
+      }
+    ]
+  },
+  {
+    "id": "gregory-powell",
+    "name": "Gregory Powell",
+    "kind": "human",
+    "revealedBy": "i-robot/runaround",
+    "facets": [
+      {
+        "text": "U.S. Robots field engineer, the steadier half of a two-man team that tests new robots in the worst places in the Solar System.",
+        "revealedBy": "i-robot/runaround"
+      }
+    ]
+  },
+  {
+    "id": "mike-donovan",
+    "name": "Mike Donovan",
+    "kind": "human",
+    "revealedBy": "i-robot/runaround",
+    "facets": [
+      {
+        "text": "U.S. Robots field engineer and Powell's quick-tempered partner.",
+        "revealedBy": "i-robot/runaround"
+      }
+    ]
+  },
+  {
+    "id": "speedy",
+    "name": "Speedy (SPD-13)",
+    "kind": "robot",
+    "revealedBy": "i-robot/runaround",
+    "facets": [
+      {
+        "text": "An expensive robot built for Mercury's sunside, caught between orders and self-preservation.",
+        "revealedBy": "i-robot/runaround"
+      }
+    ]
+  },
+  {
+    "id": "cutie",
+    "name": "Cutie (QT-1)",
+    "kind": "robot",
+    "revealedBy": "i-robot/reason",
+    "facets": [
+      {
+        "text": "The first robot to reason its way to a philosophy, which leaves no place for human makers.",
+        "revealedBy": "i-robot/reason"
+      }
+    ]
+  },
+  {
+    "id": "dave",
+    "name": "Dave (DV-5)",
+    "kind": "robot",
+    "revealedBy": "i-robot/catch-that-rabbit",
+    "facets": [
+      {
+        "text": "A mining robot that directs six subordinate robots like the fingers of a hand.",
+        "revealedBy": "i-robot/catch-that-rabbit"
+      }
+    ]
+  },
+  {
+    "id": "herbie",
+    "name": "Herbie (RB-34)",
+    "kind": "robot",
+    "revealedBy": "i-robot/liar",
+    "facets": [
+      {
+        "text": "A robot that, by a manufacturing accident, can read human minds.",
+        "revealedBy": "i-robot/liar"
+      }
+    ]
+  },
+  {
+    "id": "nestor-10",
+    "name": "Nestor-10",
+    "kind": "robot",
+    "revealedBy": "i-robot/little-lost-robot",
+    "facets": [
+      {
+        "text": "One of a batch of NS-2 robots built with an incomplete First Law for work at Hyper Base.",
+        "revealedBy": "i-robot/little-lost-robot"
+      }
+    ]
+  },
+  {
+    "id": "stephen-byerley",
+    "name": "Stephen Byerley",
+    "kind": "human",
+    "revealedBy": "i-robot/evidence",
+    "facets": [
+      {
+        "text": "A lawyer and politician who rises from mayor to World Co-ordinator. Whether he is human was never settled in public.",
+        "revealedBy": "i-robot/evidence"
+      }
+    ]
+  },
+  {
+    "id": "the-machines",
+    "name": "The Machines",
+    "kind": "robot",
+    "revealedBy": "i-robot/the-evitable-conflict",
+    "facets": [
+      {
+        "text": "Four great positronic computers, one for each Region of Earth, that plan the planet's economy.",
+        "revealedBy": "i-robot/the-evitable-conflict"
+      },
+      {
+        "text": "The Machines have begun to steer humanity as a whole, quietly, for its own good: an early form of what robots would later call the Zeroth Law.",
+        "revealedBy": "i-robot/the-evitable-conflict"
+      }
+    ]
+  },
+  {
+    "id": "elvex",
+    "name": "Elvex (LVX-1)",
+    "kind": "robot",
+    "revealedBy": "robot-dreams/robot-dreams",
+    "facets": [
+      {
+        "text": "An experimental robot with a brain laid out in fractal patterns, closer to a human's than any before it.",
+        "revealedBy": "robot-dreams/robot-dreams"
+      }
+    ]
+  },
+  {
+    "id": "andrew-martin",
+    "name": "Andrew Martin",
+    "kind": "robot",
+    "revealedBy": "the-bicentennial-man/the-artist",
+    "facets": [
+      {
+        "text": "A household robot of the NDR series who becomes a craftsman, a free being and, at last, something more.",
+        "revealedBy": "the-bicentennial-man/the-artist"
+      },
+      {
+        "text": "Andrew is recognised as a human being by the World Legislature, at the price of his immortality.",
+        "revealedBy": "the-bicentennial-man/two-hundred-years"
+      }
+    ]
+  },
+  {
+    "id": "ion-mereanu",
+    "name": "Ion Mereanu",
+    "kind": "human",
+    "revealedBy": "mother-earth/mother-earth",
+    "facets": [
+      {
+        "text": "A leading Auroran politician in the years when the Outer Worlds broke with Earth.",
+        "revealedBy": "mother-earth/mother-earth"
+      }
+    ]
+  },
+  {
+    "id": "elijah-baley",
+    "name": "Elijah Baley",
+    "kind": "human",
+    "revealedBy": "the-caves-of-steel/a-murder-in-spacetown",
+    "facets": [
+      {
+        "text": "A New York plainclothes detective, raised in the enclosed Cities and afraid of open sky, who solves three murders that shape the future of Earth and the Spacer worlds.",
+        "revealedBy": "the-caves-of-steel/a-murder-in-spacetown"
+      },
+      {
+        "text": "Baley comes to believe that Earth's people must leave the Cities and settle the stars again.",
+        "revealedBy": "the-caves-of-steel/the-medievalists"
+      },
+      {
+        "text": "Remembered for centuries after his death as the man who opened the Galaxy to the Settlers.",
+        "revealedBy": "robots-and-empire/gladias-inheritance"
+      }
+    ]
+  },
+  {
+    "id": "daneel-olivaw",
+    "name": "R. Daneel Olivaw",
+    "kind": "robot",
+    "aliases": [
+      {
+        "name": "Eto Demerzel",
+        "revealedBy": "prelude-to-foundation/wye"
+      },
+      {
+        "name": "Chetter Hummin",
+        "revealedBy": "prelude-to-foundation/wye"
+      }
+    ],
+    "revealedBy": "the-caves-of-steel/a-murder-in-spacetown",
+    "facets": [
+      {
+        "text": "A humaniform robot built on Aurora, indistinguishable from a man, assigned as Elijah Baley's partner.",
+        "revealedBy": "the-caves-of-steel/a-murder-in-spacetown"
+      },
+      {
+        "text": "After Giskard's end, Daneel inherits his mental powers and his burden: to protect humanity as a whole.",
+        "revealedBy": "robots-and-empire/the-plot-against-earth"
+      },
+      {
+        "text": "For some twenty thousand years Daneel has guided human history from the shadows, under many names.",
+        "revealedBy": "foundation-and-earth/earth"
+      }
+    ]
+  },
+  {
+    "id": "julius-enderby",
+    "name": "Julius Enderby",
+    "kind": "human",
+    "revealedBy": "the-caves-of-steel/a-murder-in-spacetown",
+    "facets": [
+      {
+        "text": "Police Commissioner of New York and Baley's old schoolmate.",
+        "revealedBy": "the-caves-of-steel/a-murder-in-spacetown"
+      }
+    ]
+  },
+  {
+    "id": "han-fastolfe",
+    "name": "Han Fastolfe",
+    "kind": "human",
+    "revealedBy": "the-caves-of-steel/a-murder-in-spacetown",
+    "facets": [
+      {
+        "text": "Auroran roboticist, the greatest of his age and designer of humaniform robots, who wants Earth's people to expand into space.",
+        "revealedBy": "the-caves-of-steel/a-murder-in-spacetown"
+      },
+      {
+        "text": "Dies of old age; his estate and his robots pass to Gladia.",
+        "revealedBy": "robots-and-empire/gladias-inheritance"
+      }
+    ]
+  },
+  {
+    "id": "jessie-baley",
+    "name": "Jessie Baley",
+    "kind": "human",
+    "revealedBy": "the-caves-of-steel/partners-in-the-city",
+    "facets": [
+      {
+        "text": "Elijah Baley's wife.",
+        "revealedBy": "the-caves-of-steel/partners-in-the-city"
+      }
+    ]
+  },
+  {
+    "id": "gladia",
+    "name": "Gladia",
+    "kind": "human",
+    "revealedBy": "the-naked-sun/a-world-of-viewing",
+    "facets": [
+      {
+        "text": "Born on Solaria, where people almost never meet in person. She leaves for Aurora and lives there for centuries.",
+        "revealedBy": "the-naked-sun/a-world-of-viewing"
+      },
+      {
+        "text": "Late in her long life, she speaks for peace between Spacers and Settlers.",
+        "revealedBy": "robots-and-empire/baleyworld"
+      }
+    ]
+  },
+  {
+    "id": "giskard",
+    "name": "R. Giskard Reventlov",
+    "kind": "robot",
+    "revealedBy": "the-robots-of-dawn/a-robots-death",
+    "facets": [
+      {
+        "text": "An old, ordinary-looking robot of Han Fastolfe's household.",
+        "revealedBy": "the-robots-of-dawn/a-robots-death"
+      },
+      {
+        "text": "Giskard can sense and adjust human minds, a power he keeps secret.",
+        "revealedBy": "the-robots-of-dawn/before-the-chairman"
+      },
+      {
+        "text": "Acting on the Zeroth Law destroys him; he passes his powers to Daneel before he stops.",
+        "revealedBy": "robots-and-empire/the-plot-against-earth"
+      }
+    ]
+  },
+  {
+    "id": "kelden-amadiro",
+    "name": "Kelden Amadiro",
+    "kind": "human",
+    "revealedBy": "the-robots-of-dawn/a-robots-death",
+    "facets": [
+      {
+        "text": "Head of Aurora's Robotics Institute and Fastolfe's political rival, determined that the Spacers, not Earth, should own the Galaxy.",
+        "revealedBy": "the-robots-of-dawn/a-robots-death"
+      }
+    ]
+  },
+  {
+    "id": "dg-baley",
+    "name": "D. G. Baley",
+    "kind": "human",
+    "revealedBy": "robots-and-empire/gladias-inheritance",
+    "facets": [
+      {
+        "text": "A Settler trader and descendant of Elijah Baley.",
+        "revealedBy": "robots-and-empire/gladias-inheritance"
+      }
+    ]
+  },
+  {
+    "id": "levular-mandamus",
+    "name": "Levular Mandamus",
+    "kind": "human",
+    "revealedBy": "robots-and-empire/gladias-inheritance",
+    "facets": [
+      {
+        "text": "A young Auroran roboticist and Amadiro's protégé.",
+        "revealedBy": "robots-and-empire/gladias-inheritance"
+      },
+      {
+        "text": "His device slowly turns Earth's crust radioactive, over generations.",
+        "revealedBy": "robots-and-empire/the-plot-against-earth"
+      }
+    ]
+  },
+  {
+    "id": "biron-farrill",
+    "name": "Biron Farrill",
+    "kind": "human",
+    "revealedBy": "the-stars-like-dust/exile-from-earth",
+    "facets": [
+      {
+        "text": "Son of the Rancher of Widemos, studying on Earth when his father is executed by the Tyranni.",
+        "revealedBy": "the-stars-like-dust/exile-from-earth"
+      }
+    ]
+  },
+  {
+    "id": "sander-jonti",
+    "name": "Sander Jonti",
+    "kind": "human",
+    "revealedBy": "the-stars-like-dust/exile-from-earth",
+    "facets": [
+      {
+        "text": "Autarch of Lingane, a smooth and ambitious ruler.",
+        "revealedBy": "the-stars-like-dust/exile-from-earth"
+      }
+    ]
+  },
+  {
+    "id": "artemisia",
+    "name": "Artemisia oth Hinriad",
+    "kind": "human",
+    "revealedBy": "the-stars-like-dust/escape-from-rhodia",
+    "facets": [
+      {
+        "text": "Daughter of the Director of Rhodia, who refuses the marriage the Tyranni arrange for her.",
+        "revealedBy": "the-stars-like-dust/escape-from-rhodia"
+      }
+    ]
+  },
+  {
+    "id": "gillbret",
+    "name": "Gillbret oth Hinriad",
+    "kind": "human",
+    "revealedBy": "the-stars-like-dust/escape-from-rhodia",
+    "facets": [
+      {
+        "text": "A cousin of Rhodia's ruling family who plays the fool and builds strange machines.",
+        "revealedBy": "the-stars-like-dust/escape-from-rhodia"
+      }
+    ]
+  },
+  {
+    "id": "hinrik",
+    "name": "Hinrik of Rhodia",
+    "kind": "human",
+    "revealedBy": "the-stars-like-dust/escape-from-rhodia",
+    "facets": [
+      {
+        "text": "Director of Rhodia, apparently a timid puppet of the Tyranni.",
+        "revealedBy": "the-stars-like-dust/escape-from-rhodia"
+      }
+    ]
+  },
+  {
+    "id": "rik",
+    "name": "Rik",
+    "kind": "human",
+    "revealedBy": "the-currents-of-space/the-man-without-a-memory",
+    "facets": [
+      {
+        "text": "A man found on Florina with his memory wiped, who remembers only that a world is in danger.",
+        "revealedBy": "the-currents-of-space/the-man-without-a-memory"
+      }
+    ]
+  },
+  {
+    "id": "valona-march",
+    "name": "Valona March",
+    "kind": "human",
+    "revealedBy": "the-currents-of-space/the-man-without-a-memory",
+    "facets": [
+      {
+        "text": "A Florinian peasant woman who takes care of Rik.",
+        "revealedBy": "the-currents-of-space/the-man-without-a-memory"
+      }
+    ]
+  },
+  {
+    "id": "myrlyn-terens",
+    "name": "Myrlyn Terens",
+    "kind": "human",
+    "revealedBy": "the-currents-of-space/the-man-without-a-memory",
+    "facets": [
+      {
+        "text": "The Townman: a Florinian appointed to govern his own people for the Squires of Sark.",
+        "revealedBy": "the-currents-of-space/the-man-without-a-memory"
+      }
+    ]
+  },
+  {
+    "id": "samia-of-fife",
+    "name": "Samia of Fife",
+    "kind": "human",
+    "revealedBy": "the-currents-of-space/flight-to-sark",
+    "facets": [
+      {
+        "text": "Daughter of the most powerful of Sark's Great Squires.",
+        "revealedBy": "the-currents-of-space/flight-to-sark"
+      }
+    ]
+  },
+  {
+    "id": "ludigan-abel",
+    "name": "Ludigan Abel",
+    "kind": "human",
+    "revealedBy": "the-currents-of-space/the-squires-game",
+    "facets": [
+      {
+        "text": "Trantor's patient ambassador to Sark.",
+        "revealedBy": "the-currents-of-space/the-squires-game"
+      }
+    ]
+  },
+  {
+    "id": "selim-junz",
+    "name": "Selim Junz",
+    "kind": "human",
+    "revealedBy": "the-currents-of-space/the-squires-game",
+    "facets": [
+      {
+        "text": "A scientist who has spent a year searching for a missing spatio-analyst.",
+        "revealedBy": "the-currents-of-space/the-squires-game"
+      }
+    ]
+  },
+  {
+    "id": "joseph-schwartz",
+    "name": "Joseph Schwartz",
+    "kind": "human",
+    "revealedBy": "pebble-in-the-sky/the-stranger",
+    "facets": [
+      {
+        "text": "A retired tailor from twentieth-century Chicago, thrown far into the future.",
+        "revealedBy": "pebble-in-the-sky/the-stranger"
+      },
+      {
+        "text": "The Synapsifier gives him the power to sense and push other minds.",
+        "revealedBy": "pebble-in-the-sky/the-synapsifier"
+      }
+    ]
+  },
+  {
+    "id": "affret-shekt",
+    "name": "Affret Shekt",
+    "kind": "human",
+    "revealedBy": "pebble-in-the-sky/the-synapsifier",
+    "facets": [
+      {
+        "text": "An Earth physicist and inventor of the Synapsifier.",
+        "revealedBy": "pebble-in-the-sky/the-synapsifier"
+      }
+    ]
+  },
+  {
+    "id": "pola-shekt",
+    "name": "Pola Shekt",
+    "kind": "human",
+    "revealedBy": "pebble-in-the-sky/the-synapsifier",
+    "facets": [
+      {
+        "text": "Shekt's daughter and assistant.",
+        "revealedBy": "pebble-in-the-sky/the-synapsifier"
+      }
+    ]
+  },
+  {
+    "id": "bel-arvardan",
+    "name": "Bel Arvardan",
+    "kind": "human",
+    "revealedBy": "pebble-in-the-sky/the-archaeologist",
+    "facets": [
+      {
+        "text": "An Imperial archaeologist who believes Earth was humanity's birthplace.",
+        "revealedBy": "pebble-in-the-sky/the-archaeologist"
+      }
+    ]
+  },
+  {
+    "id": "ennius",
+    "name": "Ennius",
+    "kind": "human",
+    "revealedBy": "pebble-in-the-sky/the-archaeologist",
+    "facets": [
+      {
+        "text": "Imperial Procurator of Earth, a governor posted to the least wanted world in the Empire.",
+        "revealedBy": "pebble-in-the-sky/the-archaeologist"
+      }
+    ]
+  },
+  {
+    "id": "loodun-antyok",
+    "name": "Loodun Antyok",
+    "kind": "human",
+    "revealedBy": "blind-alley/blind-alley",
+    "facets": [
+      {
+        "text": "A quiet Imperial administrator responsible for the welfare of the Cepheids.",
+        "revealedBy": "blind-alley/blind-alley"
+      }
+    ]
+  },
+  {
+    "id": "andrew-harlan",
+    "name": "Andrew Harlan",
+    "kind": "human",
+    "revealedBy": "the-end-of-eternity/the-end-of-eternity",
+    "facets": [
+      {
+        "text": "A Technician of Eternity, whose job is to make the small changes that rewrite history.",
+        "revealedBy": "the-end-of-eternity/the-end-of-eternity"
+      }
+    ]
+  },
+  {
+    "id": "noys-lambent",
+    "name": "Noÿs Lambent",
+    "kind": "human",
+    "revealedBy": "the-end-of-eternity/the-end-of-eternity",
+    "facets": [
+      {
+        "text": "A woman of the 482nd century who changes Harlan's mind about Eternity.",
+        "revealedBy": "the-end-of-eternity/the-end-of-eternity"
+      }
+    ]
+  },
+  {
+    "id": "hari-seldon",
+    "name": "Hari Seldon",
+    "kind": "human",
+    "revealedBy": "prelude-to-foundation/the-arrival",
+    "facets": [
+      {
+        "text": "A mathematician from Helicon who proved that the future of very large populations can, in principle, be predicted. He called the science psychohistory.",
+        "revealedBy": "prelude-to-foundation/the-arrival"
+      },
+      {
+        "text": "First Minister to Emperor Cleon I for ten years.",
+        "from": {
+          "era": "GE",
+          "year": 12038,
+          "approx": true
+        },
+        "revealedBy": "forward-the-foundation/cleon-i"
+      },
+      {
+        "text": "Tried for treason two years before the Foundational Era, he arranged his own exile: a Foundation of scholars at the edge of the Galaxy.",
+        "revealedBy": "foundation/the-psychohistorians"
+      },
+      {
+        "text": "His recorded image appears in the Time Vault on Terminus at each crisis the Plan foresaw.",
+        "revealedBy": "foundation/the-encyclopedists"
+      }
+    ]
+  },
+  {
+    "id": "cleon-i",
+    "name": "Cleon I",
+    "kind": "human",
+    "revealedBy": "prelude-to-foundation/the-arrival",
+    "facets": [
+      {
+        "text": "Last of the Entun emperors, remembered as the last Emperor to rule a Galaxy at peace.",
+        "revealedBy": "prelude-to-foundation/the-arrival"
+      }
+    ]
+  },
+  {
+    "id": "eto-demerzel",
+    "name": "Eto Demerzel",
+    "kind": "human",
+    "revealedBy": "prelude-to-foundation/the-arrival",
+    "facets": [
+      {
+        "text": "First Minister to Cleon I, the real power behind the throne, feared and seldom seen.",
+        "revealedBy": "prelude-to-foundation/the-arrival"
+      },
+      {
+        "text": "Demerzel is the humaniform robot R. Daneel Olivaw.",
+        "ooc": "Revealed at the end of Prelude to Foundation.",
+        "revealedBy": "prelude-to-foundation/wye"
+      },
+      {
+        "text": "Resigned the post of First Minister after a rumour about his nature began to spread, and named Seldon to succeed him.",
+        "revealedBy": "forward-the-foundation/eto-demerzel"
+      }
+    ]
+  },
+  {
+    "id": "chetter-hummin",
+    "name": "Chetter Hummin",
+    "kind": "human",
+    "revealedBy": "prelude-to-foundation/the-arrival",
+    "facets": [
+      {
+        "text": "A journalist who warns Seldon that the Emperor wants to use him, and hides him across Trantor.",
+        "revealedBy": "prelude-to-foundation/the-arrival"
+      },
+      {
+        "text": "Hummin is Demerzel, and Demerzel is R. Daneel Olivaw.",
+        "ooc": "Revealed at the end of Prelude to Foundation.",
+        "revealedBy": "prelude-to-foundation/wye"
+      }
+    ]
+  },
+  {
+    "id": "dors-venabili",
+    "name": "Dors Venabili",
+    "kind": "human",
+    "revealedBy": "prelude-to-foundation/streeling-and-upperside",
+    "facets": [
+      {
+        "text": "A historian at Streeling University, assigned to protect Seldon. She later becomes his wife.",
+        "revealedBy": "prelude-to-foundation/streeling-and-upperside"
+      },
+      {
+        "text": "Dors is a humaniform robot.",
+        "ooc": "Hinted in Prelude to Foundation; confirmed in Forward the Foundation.",
+        "revealedBy": "forward-the-foundation/dors-venabili"
+      }
+    ]
+  },
+  {
+    "id": "raych",
+    "name": "Raych Seldon",
+    "kind": "human",
+    "revealedBy": "prelude-to-foundation/dahl",
+    "facets": [
+      {
+        "text": "A street boy from Dahl whom Seldon and Dors adopt.",
+        "revealedBy": "prelude-to-foundation/dahl"
+      },
+      {
+        "text": "Father of Wanda Seldon.",
+        "revealedBy": "forward-the-foundation/dors-venabili"
+      }
+    ]
+  },
+  {
+    "id": "yugo-amaryl",
+    "name": "Yugo Amaryl",
+    "kind": "human",
+    "revealedBy": "prelude-to-foundation/dahl",
+    "facets": [
+      {
+        "text": "A heat-sink worker from Dahl with a natural genius for mathematics, who becomes Seldon's closest collaborator on psychohistory.",
+        "revealedBy": "prelude-to-foundation/dahl"
+      }
+    ]
+  },
+  {
+    "id": "rashelle",
+    "name": "Rashelle",
+    "kind": "human",
+    "revealedBy": "prelude-to-foundation/wye",
+    "facets": [
+      {
+        "text": "Mayor of Wye, heir to an old dynasty that wants the Imperial throne back.",
+        "revealedBy": "prelude-to-foundation/wye"
+      }
+    ]
+  },
+  {
+    "id": "wanda-seldon",
+    "name": "Wanda Seldon",
+    "kind": "human",
+    "revealedBy": "forward-the-foundation/dors-venabili",
+    "facets": [
+      {
+        "text": "Seldon's granddaughter, who can sense other people's thoughts.",
+        "revealedBy": "forward-the-foundation/dors-venabili"
+      },
+      {
+        "text": "Together with Stettin Palver she becomes the founder of the Second Foundation.",
+        "revealedBy": "forward-the-foundation/wanda-seldon"
+      }
+    ]
+  },
+  {
+    "id": "stettin-palver",
+    "name": "Stettin Palver",
+    "kind": "human",
+    "revealedBy": "forward-the-foundation/wanda-seldon",
+    "facets": [
+      {
+        "text": "A young man of Trantor with a mind like Wanda's, recruited by Seldon.",
+        "revealedBy": "forward-the-foundation/wanda-seldon"
+      }
+    ]
+  },
+  {
+    "id": "gaal-dornick",
+    "name": "Gaal Dornick",
+    "kind": "human",
+    "revealedBy": "foundation/the-psychohistorians",
+    "facets": [
+      {
+        "text": "A young mathematician from Synnax who joins Seldon's project just before the trial.",
+        "revealedBy": "foundation/the-psychohistorians"
+      }
+    ]
+  },
+  {
+    "id": "linge-chen",
+    "name": "Linge Chen",
+    "kind": "human",
+    "revealedBy": "foundation/the-psychohistorians",
+    "facets": [
+      {
+        "text": "Chief Commissioner of the Commission of Public Safety, the true ruler of the Empire in Seldon's last years.",
+        "revealedBy": "foundation/the-psychohistorians"
+      }
+    ]
+  },
+  {
+    "id": "salvor-hardin",
+    "name": "Salvor Hardin",
+    "kind": "human",
+    "revealedBy": "foundation/the-encyclopedists",
+    "facets": [
+      {
+        "text": "First Mayor of Terminus, who believed that violence is the last refuge of the incompetent and acted on it.",
+        "revealedBy": "foundation/the-encyclopedists"
+      }
+    ]
+  },
+  {
+    "id": "lewis-pirenne",
+    "name": "Lewis Pirenne",
+    "kind": "human",
+    "revealedBy": "foundation/the-encyclopedists",
+    "facets": [
+      {
+        "text": "Chairman of the Board of Trustees of the Encyclopedia Foundation.",
+        "revealedBy": "foundation/the-encyclopedists"
+      }
+    ]
+  },
+  {
+    "id": "anselm-haut-rodric",
+    "name": "Anselm haut Rodric",
+    "kind": "human",
+    "revealedBy": "foundation/the-encyclopedists",
+    "facets": [
+      {
+        "text": "An envoy from Anacreon, sent to explain the facts of power to Terminus.",
+        "revealedBy": "foundation/the-encyclopedists"
+      }
+    ]
+  },
+  {
+    "id": "wienis",
+    "name": "Wienis",
+    "kind": "human",
+    "revealedBy": "foundation/the-mayors",
+    "facets": [
+      {
+        "text": "Prince Regent of Anacreon and uncle of its young king.",
+        "revealedBy": "foundation/the-mayors"
+      }
+    ]
+  },
+  {
+    "id": "lepold-i",
+    "name": "Lepold I",
+    "kind": "human",
+    "revealedBy": "foundation/the-mayors",
+    "facets": [
+      {
+        "text": "The young King of Anacreon, raised by his ambitious uncle.",
+        "revealedBy": "foundation/the-mayors"
+      }
+    ]
+  },
+  {
+    "id": "limmar-ponyets",
+    "name": "Limmar Ponyets",
+    "kind": "human",
+    "revealedBy": "foundation/the-traders",
+    "facets": [
+      {
+        "text": "A Foundation trader with a talent for turning a profit out of trouble.",
+        "revealedBy": "foundation/the-traders"
+      }
+    ]
+  },
+  {
+    "id": "eskel-gorov",
+    "name": "Eskel Gorov",
+    "kind": "human",
+    "revealedBy": "foundation/the-traders",
+    "facets": [
+      {
+        "text": "A trader imprisoned on Askone, and secretly an agent of the Foundation.",
+        "revealedBy": "foundation/the-traders"
+      }
+    ]
+  },
+  {
+    "id": "hober-mallow",
+    "name": "Hober Mallow",
+    "kind": "human",
+    "revealedBy": "foundation/the-merchant-princes",
+    "facets": [
+      {
+        "text": "A Master Trader from Smyrno who decides that trade, not religion, will carry the Foundation forward.",
+        "revealedBy": "foundation/the-merchant-princes"
+      },
+      {
+        "text": "Elected Mayor of Terminus after the third crisis.",
+        "revealedBy": "foundation/the-merchant-princes"
+      }
+    ]
+  },
+  {
+    "id": "jorane-sutt",
+    "name": "Jorane Sutt",
+    "kind": "human",
+    "revealedBy": "foundation/the-merchant-princes",
+    "facets": [
+      {
+        "text": "Secretary to the Mayor of Terminus, a man of the old religious party.",
+        "revealedBy": "foundation/the-merchant-princes"
+      }
+    ]
+  },
+  {
+    "id": "asper-argo",
+    "name": "Asper Argo",
+    "kind": "human",
+    "revealedBy": "foundation/the-merchant-princes",
+    "facets": [
+      {
+        "text": "Commdor of the Republic of Korell, a ruler who would like more than trinkets from the Foundation.",
+        "revealedBy": "foundation/the-merchant-princes"
+      }
+    ]
+  },
+  {
+    "id": "onum-barr",
+    "name": "Onum Barr",
+    "kind": "human",
+    "revealedBy": "foundation/the-merchant-princes",
+    "facets": [
+      {
+        "text": "An old patrician of Siwenna who has seen what Imperial governors do.",
+        "revealedBy": "foundation/the-merchant-princes"
+      }
+    ]
+  },
+  {
+    "id": "ducem-barr",
+    "name": "Ducem Barr",
+    "kind": "human",
+    "revealedBy": "foundation-and-empire/the-general",
+    "facets": [
+      {
+        "text": "Son of Onum Barr, a patrician of Siwenna who knows the Foundation better than any Imperial.",
+        "revealedBy": "foundation-and-empire/the-general"
+      }
+    ]
+  },
+  {
+    "id": "bel-riose",
+    "name": "Bel Riose",
+    "kind": "human",
+    "revealedBy": "foundation-and-empire/the-general",
+    "facets": [
+      {
+        "text": "The last great general of the Empire, young, honest and very good at his job.",
+        "revealedBy": "foundation-and-empire/the-general"
+      }
+    ]
+  },
+  {
+    "id": "lathan-devers",
+    "name": "Lathan Devers",
+    "kind": "human",
+    "revealedBy": "foundation-and-empire/the-general",
+    "facets": [
+      {
+        "text": "A Foundation trader who lets himself be captured to see the enemy up close.",
+        "revealedBy": "foundation-and-empire/the-general"
+      }
+    ]
+  },
+  {
+    "id": "cleon-ii",
+    "name": "Cleon II",
+    "kind": "human",
+    "revealedBy": "foundation-and-empire/the-general",
+    "facets": [
+      {
+        "text": "The last strong Emperor, sick, suspicious and afraid of any general who wins too much.",
+        "revealedBy": "foundation-and-empire/the-general"
+      }
+    ]
+  },
+  {
+    "id": "brodrig",
+    "name": "Brodrig",
+    "kind": "human",
+    "revealedBy": "foundation-and-empire/the-general",
+    "facets": [
+      {
+        "text": "Cleon II's Privy Secretary, sent to watch Riose.",
+        "revealedBy": "foundation-and-empire/the-general"
+      }
+    ]
+  },
+  {
+    "id": "the-mule",
+    "name": "The Mule",
+    "kind": "human",
+    "aliases": [
+      {
+        "name": "Magnifico Giganticus",
+        "revealedBy": "foundation-and-empire/the-mule"
+      }
+    ],
+    "revealedBy": "foundation-and-empire/the-mule",
+    "facets": [
+      {
+        "text": "A conqueror who appeared from nowhere, took Kalgan without a shot and then the Foundation itself. He was not foreseen by the Plan.",
+        "revealedBy": "foundation-and-empire/the-mule"
+      },
+      {
+        "text": "A mutant who can change the emotions of others: he does not defeat his enemies, he converts them.",
+        "revealedBy": "foundation-and-empire/the-mule"
+      },
+      {
+        "text": "Ruler of the Union of Worlds, about a tenth of the Galaxy, from Kalgan.",
+        "from": {
+          "era": "FE",
+          "year": 311,
+          "approx": true
+        },
+        "revealedBy": "second-foundation/search-by-the-mule"
+      }
+    ]
+  },
+  {
+    "id": "magnifico",
+    "name": "Magnifico Giganticus",
+    "kind": "human",
+    "revealedBy": "foundation-and-empire/the-mule",
+    "facets": [
+      {
+        "text": "A frightened, gangling clown who escapes from the Mule's court and plays the Visi-Sonor beautifully.",
+        "revealedBy": "foundation-and-empire/the-mule"
+      },
+      {
+        "text": "Magnifico is the Mule.",
+        "ooc": "The twist of Foundation and Empire.",
+        "revealedBy": "foundation-and-empire/the-mule"
+      }
+    ]
+  },
+  {
+    "id": "bayta-darell",
+    "name": "Bayta Darell",
+    "kind": "human",
+    "revealedBy": "foundation-and-empire/the-mule",
+    "facets": [
+      {
+        "text": "A young woman of Terminus who sets out with her husband to understand the Mule.",
+        "revealedBy": "foundation-and-empire/the-mule"
+      },
+      {
+        "text": "She stops Ebling Mis from telling anyone where the Second Foundation is.",
+        "revealedBy": "foundation-and-empire/the-mule"
+      }
+    ]
+  },
+  {
+    "id": "toran-darell",
+    "name": "Toran Darell",
+    "kind": "human",
+    "revealedBy": "foundation-and-empire/the-mule",
+    "facets": [
+      {
+        "text": "Bayta's husband, a trader's son from Haven.",
+        "revealedBy": "foundation-and-empire/the-mule"
+      }
+    ]
+  },
+  {
+    "id": "han-pritcher",
+    "name": "Han Pritcher",
+    "kind": "human",
+    "revealedBy": "foundation-and-empire/the-mule",
+    "facets": [
+      {
+        "text": "A captain of the Foundation's intelligence service and a stubborn democrat.",
+        "revealedBy": "foundation-and-empire/the-mule"
+      },
+      {
+        "text": "Converted by the Mule, he becomes his most loyal general.",
+        "revealedBy": "foundation-and-empire/the-mule"
+      }
+    ]
+  },
+  {
+    "id": "ebling-mis",
+    "name": "Ebling Mis",
+    "kind": "human",
+    "revealedBy": "foundation-and-empire/the-mule",
+    "facets": [
+      {
+        "text": "The Foundation's greatest psychologist, rude and brilliant, who searches the ruined Library of Trantor for the Second Foundation.",
+        "revealedBy": "foundation-and-empire/the-mule"
+      }
+    ]
+  },
+  {
+    "id": "indbur-iii",
+    "name": "Indbur III",
+    "kind": "human",
+    "revealedBy": "foundation-and-empire/the-mule",
+    "facets": [
+      {
+        "text": "Hereditary Mayor of Terminus, a tidy man who rules by schedule.",
+        "revealedBy": "foundation-and-empire/the-mule"
+      }
+    ]
+  },
+  {
+    "id": "bail-channis",
+    "name": "Bail Channis",
+    "kind": "human",
+    "revealedBy": "second-foundation/search-by-the-mule",
+    "facets": [
+      {
+        "text": "A charming young man of Kalgan whom the Mule did not convert, which is exactly why he is chosen.",
+        "revealedBy": "second-foundation/search-by-the-mule"
+      },
+      {
+        "text": "Channis is an agent of the Second Foundation.",
+        "revealedBy": "second-foundation/search-by-the-mule"
+      }
+    ]
+  },
+  {
+    "id": "first-speaker",
+    "name": "The First Speaker",
+    "kind": "human",
+    "revealedBy": "second-foundation/search-by-the-mule",
+    "facets": [
+      {
+        "text": "Head of the Second Foundation, keeper of the Plan in Seldon's place.",
+        "revealedBy": "second-foundation/search-by-the-mule"
+      }
+    ]
+  },
+  {
+    "id": "arkady-darell",
+    "name": "Arkady Darell",
+    "kind": "human",
+    "revealedBy": "second-foundation/search-by-the-foundation",
+    "facets": [
+      {
+        "text": "Granddaughter of Bayta Darell, fourteen years old, who wants to be a writer and ends up in the middle of a war.",
+        "revealedBy": "second-foundation/search-by-the-foundation"
+      }
+    ]
+  },
+  {
+    "id": "dr-toran-darell",
+    "name": "Toran Darell II",
+    "kind": "human",
+    "revealedBy": "second-foundation/search-by-the-foundation",
+    "facets": [
+      {
+        "text": "Arkady's father, a neurophysicist who leads a secret group on Terminus.",
+        "revealedBy": "second-foundation/search-by-the-foundation"
+      }
+    ]
+  },
+  {
+    "id": "pelleas-anthor",
+    "name": "Pelleas Anthor",
+    "kind": "human",
+    "revealedBy": "second-foundation/search-by-the-foundation",
+    "facets": [
+      {
+        "text": "A young scientist who brings Ebling Mis's old questions back to Terminus.",
+        "revealedBy": "second-foundation/search-by-the-foundation"
+      },
+      {
+        "text": "Anthor is a Second Foundationer.",
+        "revealedBy": "second-foundation/search-by-the-foundation"
+      }
+    ]
+  },
+  {
+    "id": "homir-munn",
+    "name": "Homir Munn",
+    "kind": "human",
+    "revealedBy": "second-foundation/search-by-the-foundation",
+    "facets": [
+      {
+        "text": "A shy librarian who knows more about the Mule than anyone alive, sent to Kalgan.",
+        "revealedBy": "second-foundation/search-by-the-foundation"
+      }
+    ]
+  },
+  {
+    "id": "lord-stettin",
+    "name": "Lord Stettin",
+    "kind": "human",
+    "revealedBy": "second-foundation/search-by-the-foundation",
+    "facets": [
+      {
+        "text": "First Citizen of Kalgan, who wants the Mule's empire back.",
+        "revealedBy": "second-foundation/search-by-the-foundation"
+      }
+    ]
+  },
+  {
+    "id": "preem-palver",
+    "name": "Preem Palver",
+    "kind": "human",
+    "revealedBy": "second-foundation/search-by-the-foundation",
+    "facets": [
+      {
+        "text": "A trader of Trantor's farming co-operatives.",
+        "revealedBy": "second-foundation/search-by-the-foundation"
+      },
+      {
+        "text": "Palver is the First Speaker of the Second Foundation, which was on Trantor all along.",
+        "revealedBy": "second-foundation/search-by-the-foundation"
+      }
+    ]
+  },
+  {
+    "id": "golan-trevize",
+    "name": "Golan Trevize",
+    "kind": "human",
+    "revealedBy": "foundations-edge/exile-from-terminus",
+    "facets": [
+      {
+        "text": "A Councilman of Terminus with an intuition that is almost always right.",
+        "revealedBy": "foundations-edge/exile-from-terminus"
+      },
+      {
+        "text": "At Gaia he chooses the future of the Galaxy, and then sets out to learn why.",
+        "revealedBy": "foundations-edge/gaia"
+      }
+    ]
+  },
+  {
+    "id": "janov-pelorat",
+    "name": "Janov Pelorat",
+    "kind": "human",
+    "revealedBy": "foundations-edge/exile-from-terminus",
+    "facets": [
+      {
+        "text": "A gentle historian of myths whose life's work is the search for the origin of humanity.",
+        "revealedBy": "foundations-edge/exile-from-terminus"
+      }
+    ]
+  },
+  {
+    "id": "harla-branno",
+    "name": "Harla Branno",
+    "kind": "human",
+    "revealedBy": "foundations-edge/exile-from-terminus",
+    "facets": [
+      {
+        "text": "Mayor of Terminus, called the Iron Lady, who wants the Foundation's second empire on its own terms.",
+        "revealedBy": "foundations-edge/exile-from-terminus"
+      }
+    ]
+  },
+  {
+    "id": "munn-li-compor",
+    "name": "Munn Li Compor",
+    "kind": "human",
+    "revealedBy": "foundations-edge/sayshell",
+    "facets": [
+      {
+        "text": "A councilman who reports on Trevize to more than one master.",
+        "revealedBy": "foundations-edge/sayshell"
+      }
+    ]
+  },
+  {
+    "id": "stor-gendibal",
+    "name": "Stor Gendibal",
+    "kind": "human",
+    "revealedBy": "foundations-edge/the-speaker",
+    "facets": [
+      {
+        "text": "The youngest Speaker of the Second Foundation, born a farmer's son on Trantor.",
+        "revealedBy": "foundations-edge/the-speaker"
+      }
+    ]
+  },
+  {
+    "id": "sura-novi",
+    "name": "Sura Novi",
+    "kind": "human",
+    "revealedBy": "foundations-edge/the-speaker",
+    "facets": [
+      {
+        "text": "A farm woman of Trantor who helps Gendibal.",
+        "revealedBy": "foundations-edge/the-speaker"
+      },
+      {
+        "text": "Novi is part of Gaia.",
+        "revealedBy": "foundations-edge/gaia"
+      }
+    ]
+  },
+  {
+    "id": "bliss",
+    "name": "Bliss",
+    "kind": "human",
+    "revealedBy": "foundations-edge/gaia",
+    "facets": [
+      {
+        "text": "A young woman of Gaia, and Gaia itself, since every person, stone and tree there shares one mind.",
+        "revealedBy": "foundations-edge/gaia"
+      }
+    ]
+  },
+  {
+    "id": "fallom",
+    "name": "Fallom",
+    "kind": "human",
+    "revealedBy": "foundation-and-earth/solaria",
+    "facets": [
+      {
+        "text": "A Solarian child, both male and female, taken from Solaria by the travellers.",
+        "revealedBy": "foundation-and-earth/solaria"
+      },
+      {
+        "text": "Fallom is chosen to merge with Daneel, so that the robot's mind can live on.",
+        "revealedBy": "foundation-and-earth/earth"
+      }
+    ]
+  }
+]

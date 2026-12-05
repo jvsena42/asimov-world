@@ -1,11 +1,12 @@
 import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Billboard, Text } from '@react-three/drei';
-import type { Group } from 'three';
+import type { Group, Object3D } from 'three';
 import crtFont from '@fontsource/vt323/files/vt323-latin-400-normal.woff?url';
 import { palette } from '../theme/tokens';
 import { useAtlas } from '../state/store';
-import { landmarks, type Landmark } from './landmarks';
+import { atlas } from '../model/atlas';
+import type { World } from '../model/schemas';
 
 /**
  * Markers are drawn inside the 3D scene (not as DOM overlays) so they also work in VR.
@@ -13,38 +14,43 @@ import { landmarks, type Landmark } from './landmarks';
  */
 const SCREEN_SCALE = 0.015;
 const MIN_SCALE = 0.35;
+/** Minor worlds crowd each other at galaxy scale; their labels show only up close. */
+const MINOR_LABEL_DISTANCE = 90;
 
-function Marker({ landmark, animate }: { landmark: Landmark; animate: boolean }) {
-  const selected = useAtlas((s) => s.selectedId === landmark.id);
-  const hovered = useAtlas((s) => s.hoveredId === landmark.id);
+function Marker({ world, animate }: { world: World; animate: boolean }) {
+  const selected = useAtlas((s) => s.selectedId === world.id);
+  const hovered = useAtlas((s) => s.hoveredId === world.id);
   const select = useAtlas((s) => s.select);
   const hover = useAtlas((s) => s.hover);
   const ring = useRef<Group>(null);
   const root = useRef<Group>(null);
+  const label = useRef<Object3D>(null);
+
+  const active = selected || hovered;
+  const major = world.prominence === 'major';
 
   useFrame(({ camera }, delta) => {
     if (animate && ring.current) ring.current.rotation.z += delta * 0.6;
-    if (root.current) {
-      const d = camera.position.distanceTo(root.current.position);
-      root.current.scale.setScalar(Math.max(d * SCREEN_SCALE, MIN_SCALE));
-    }
+    if (!root.current) return;
+    const d = camera.position.distanceTo(root.current.position);
+    root.current.scale.setScalar(Math.max(d * SCREEN_SCALE, MIN_SCALE) * (major ? 1 : 0.75));
+    if (label.current) label.current.visible = major || active || d < MINOR_LABEL_DISTANCE;
   });
 
-  const active = selected || hovered;
-  const color = landmark.positionConfidence === 'speculative' ? palette.teal : palette.amber;
+  const color = world.positionConfidence === 'speculative' ? palette.teal : palette.amber;
 
   return (
-    <group ref={root} position={landmark.position}>
+    <group ref={root} position={world.position}>
       <Billboard>
         {/* Hit area, larger than the visible dot. */}
         <mesh
           onClick={(e) => {
             e.stopPropagation();
-            select(landmark.id);
+            select(world.id);
           }}
           onPointerOver={(e) => {
             e.stopPropagation();
-            hover(landmark.id);
+            hover(world.id);
             document.body.style.cursor = 'pointer';
           }}
           onPointerOut={() => {
@@ -52,7 +58,7 @@ function Marker({ landmark, animate }: { landmark: Landmark; animate: boolean })
             document.body.style.cursor = '';
           }}
         >
-          <circleGeometry args={[2.2, 24]} />
+          <circleGeometry args={[1.8, 24]} />
           <meshBasicMaterial transparent opacity={0} depthWrite={false} />
         </mesh>
         <mesh>
@@ -66,6 +72,7 @@ function Marker({ landmark, animate }: { landmark: Landmark; animate: boolean })
           </mesh>
         </group>
         <Text
+          ref={label}
           font={crtFont}
           position={[0, 2.4, 0]}
           fontSize={1.6}
@@ -79,18 +86,18 @@ function Marker({ landmark, animate }: { landmark: Landmark; animate: boolean })
           outlineColor={palette.amberGlow}
           outlineOpacity={active ? 0.45 : 0.2}
         >
-          {landmark.name}
+          {world.name}
         </Text>
       </Billboard>
     </group>
   );
 }
 
-export function LandmarkMarkers({ animate }: { animate: boolean }) {
+export function WorldMarkers({ animate }: { animate: boolean }) {
   return (
     <>
-      {landmarks.map((l) => (
-        <Marker key={l.id} landmark={l} animate={animate} />
+      {atlas.worlds.map((w) => (
+        <Marker key={w.id} world={w} animate={animate} />
       ))}
     </>
   );
