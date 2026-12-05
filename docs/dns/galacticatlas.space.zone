@@ -10,7 +10,7 @@
 ; Bump the SOA serial (YYYYMMDDnn) whenever you change this file.
 
 $ORIGIN galacticatlas.space.
-$TTL 3600
+$TTL 300
 
 @       IN  SOA   ns1.example-dns-host.net. hostmaster.galacticatlas.space. (
                   2026120501 ; serial
@@ -37,8 +37,9 @@ $TTL 3600
 www     IN  CNAME jvsena42.github.io.
 
 ; Only Let's Encrypt (which GitHub Pages uses) may issue certificates for this domain.
+; No issuewild record: some DNS hosts save its ";" value as an empty string, and with it in
+; place GitHub Pages could not get a certificate.
 @       IN  CAA   0 issue "letsencrypt.org"
-@       IN  CAA   0 issuewild ";"
 
 ; GitHub Pages domain verification (prevents domain takeover). Paste the value from GitHub.
 ; _github-pages-challenge-jvsena42  IN  TXT  "paste-the-value-github-gives-you"
@@ -46,6 +47,7 @@ www     IN  CNAME jvsena42.github.io.
 ; ---- Email: this domain sends and receives none ----
 ; A null MX (RFC 7505), plus SPF and DMARC that reject any mail claiming to come from here,
 ; so nobody can spoof the domain.
+; Some DNS editors refuse a null MX; SPF and DMARC alone still stop spoofing.
 @       IN  MX    0 .
 @       IN  TXT   "v=spf1 -all"
 _dmarc  IN  TXT   "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s"
