@@ -2,7 +2,8 @@
 
 An explorable, time-aware 3D atlas of Isaac Asimov's unified Robots / Empire / Foundation universe:
 scrub through 20,000 years of future history, see where every book (and every part of it) takes place,
-and follow R. Daneel Olivaw's long watch, all behind a spoiler horizon set by the books you've read.
+and follow R. Daneel Olivaw's long watch. An optional spoiler horizon (off by default) hides anything
+beyond the books you've read.
 
 Retrofuturistic style. Web first, VR second.
 

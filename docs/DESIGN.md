@@ -8,15 +8,17 @@ An explorable, time-aware 3D atlas of Isaac Asimov's unified Robots / Empire / F
 You scrub through roughly 20,000 years of future history, watch the galaxy change, and see exactly
 where and when each book, and each part of each book, takes place.
 
-It is built for **fans who have read at least some of the books**. The **spoiler horizon** makes sure
-the atlas only shows what the reader has already unlocked, so it is safe to open halfway through the saga.
+It is built for **fans who have read at least some of the books**. By default it shows everything. An
+optional **spoiler horizon** limits the atlas to what the reader has already unlocked, so it is safe to
+open halfway through the saga.
 
 ### Pillars
 
 1. **The galaxy is the interface.** There are no separate pages: worlds, books, characters and threads
    all show up on (or around) one 3D galaxy.
 2. **Time is the main control.** Everything has a date, and the slider changes what the galaxy looks like.
-3. **Spoiler-safe.** Nothing is shown before the book that reveals it.
+3. **Spoiler-safe when you want it.** Everything is open by default; with the spoiler horizon on, nothing
+   is shown before the book that reveals it.
 4. **Retrofuturistic.** The far future as imagined in the 1950s, when the books were written.
 5. **Our own words.** Original summaries and analysis only, with no reproduced text (see §11).
 
@@ -119,11 +121,18 @@ Threads are cross-era storylines drawn as glowing paths through space and time.
 
 - Selecting a thread dims everything else and plays it as a **guided tour** with stops, captions,
   and the camera and slider moving together. **The Long Watch** is the flagship tour.
-- Each thread stop is spoiler-gated individually, so a tour stops at the reader's horizon.
+- Each thread stop is spoiler-gated individually, so with the spoiler horizon on, a tour stops at the
+  reader's horizon.
 
-### 3.6 Spoiler horizon
+### 3.6 Spoiler horizon (optional, off by default)
 
-- First run: a "Books I've read" shelf. For each book, choose *unread*, *read*, or *reading — up to
+- **Off by default.** The atlas opens with everything visible. A first-run notice says so ("This atlas
+  contains spoilers for every book") and offers a one-click **Enable spoiler horizon** button. The notice
+  can be dismissed and does not come back.
+- A **SPOILER HORIZON: OFF / ON** switch is always in the header (styled as a toggle switch on the
+  instrument panel). Turning it on opens the shelf; turning it off shows everything again without
+  losing the shelf settings.
+- When on, the "Books I've read" shelf applies. For each book, choose *unread*, *read*, or *reading — up to
   part N*. Shortcuts: "I've read the original trilogy", "I've read everything".
 - Every entity and every facet carries a `revealedBy` reference (book + part). It is visible only if that
   part is read.
@@ -132,7 +141,7 @@ Threads are cross-era storylines drawn as glowing paths through space and time.
   count of unread books on the shelf.
 - Reveals can be about identity, not just existence. "Demerzel" exists from early in *Prelude*;
   the facet "Demerzel is R. Daneel Olivaw" is gated by its final part.
-- The reading progress is saved in local storage. No account.
+- The on/off setting and the reading progress are saved in local storage. No account.
 - Also provides **reading orders** on the shelf: publication order, internal chronological order, and
   the order Asimov himself suggested (in his author's note to *Prelude to Foundation*).
 
@@ -241,7 +250,8 @@ interface Thread {
 }
 ```
 
-**Visibility rule:** an item is visible if `isRead(revealedBy, readerState)` **and** (for facets) the
+**Visibility rule:** an item is visible if (the spoiler horizon is off **or**
+`isRead(revealedBy, readerState)`) **and** (for facets) the
 current slider time is within `validFrom`/`validTo`. Spoiler gates and in-universe time are deliberately
 two separate checks.
 
