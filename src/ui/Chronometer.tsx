@@ -5,19 +5,10 @@ import { eraLabel, formatDate, fromT } from '../model/chronology';
 import type { Book, Character, Era } from '../model/schemas';
 import { characterVisible } from '../model/spoilers';
 import { useGate } from '../state/useGate';
+import { scale } from '../model/scale';
 import { ThreadTour } from './ThreadTour';
-import {
-  bookSpan,
-  defaultSegments,
-  makeScale,
-  packLanes,
-  partsAt,
-  segmentAt,
-  tToU,
-  uToT,
-} from '../model/timeline';
+import { bookSpan, packLanes, partsAt, segmentAt, tToU, uToT } from '../model/timeline';
 
-const scale = makeScale(defaultSegments(atlas));
 const ERAS: Era[] = ['AD', 'GE', 'FE'];
 const TUBES = 5;
 /** Seconds for a sweep across the whole slider. */

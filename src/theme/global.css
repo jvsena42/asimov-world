@@ -1003,6 +1003,14 @@ input {
   text-shadow: 0 0 8px var(--color-amber-glow);
 }
 
+.vr-button {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  width: auto;
+  z-index: 1;
+}
+
 /* ---------- Thread tours ---------- */
 
 .toggles {
