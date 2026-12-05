@@ -50,6 +50,8 @@ function Marker({ world, animate, dim }: { world: World; animate: boolean; dim: 
 
   const active = selected || hovered || inPart;
   const major = world.prominence === 'major';
+  /** Landmarks have their own visual (the black hole); the marker adds only a label. */
+  const landmark = world.kind === 'landmark';
 
   useFrame(({ camera }, delta) => {
     if (animate && ring.current) ring.current.rotation.z += delta * 0.6;
@@ -83,16 +85,18 @@ function Marker({ world, animate, dim }: { world: World; animate: boolean; dim: 
           <circleGeometry args={[1.8, 24]} />
           <meshBasicMaterial transparent opacity={0} depthWrite={false} />
         </mesh>
-        <mesh>
-          <circleGeometry args={[0.45, 24]} />
-          <meshBasicMaterial
-            color={color}
-            transparent
-            opacity={dim && !active ? 0.3 : 1}
-            toneMapped={false}
-          />
-        </mesh>
-        <group ref={ring}>
+        {!landmark && (
+          <mesh>
+            <circleGeometry args={[0.45, 24]} />
+            <meshBasicMaterial
+              color={color}
+              transparent
+              opacity={dim && !active ? 0.3 : 1}
+              toneMapped={false}
+            />
+          </mesh>
+        )}
+        <group ref={ring} visible={!landmark}>
           <mesh>
             <ringGeometry args={[active ? 1.3 : 1.0, active ? 1.45 : 1.1, 40, 1, 0, Math.PI * 1.6]} />
             <meshBasicMaterial

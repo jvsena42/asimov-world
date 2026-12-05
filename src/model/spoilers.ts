@@ -26,9 +26,12 @@ export function partVisible(gate: Gate, p: PartInfo): boolean {
   return gate(p.id);
 }
 
-/** A world is known once its gate is read, or once any read part takes place there. */
+/**
+ * A world is known once its gate is read, or once any read part takes place there.
+ * Landmarks have no gate and are always known.
+ */
 export function worldVisible(a: Atlas, gate: Gate, w: World): boolean {
-  if (gate(w.revealedBy)) return true;
+  if (!w.revealedBy || gate(w.revealedBy)) return true;
   return a.parts.some((p) => (p.worlds.includes(w.id) || !!p.route?.includes(w.id)) && gate(p.id));
 }
 
@@ -38,7 +41,7 @@ export function characterVisible(a: Atlas, gate: Gate, c: Character): boolean {
 }
 
 export function visibleFacets(gate: Gate, facets: Facet[]): Facet[] {
-  return facets.filter((f) => f.revealedBy.some(gate));
+  return facets.filter((f) => f.revealedBy.length === 0 || f.revealedBy.some(gate));
 }
 
 export function isFinished(progress: Progress, b: Book): boolean {

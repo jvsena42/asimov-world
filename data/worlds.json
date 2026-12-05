@@ -353,7 +353,7 @@
     "name": "Trantor",
     "position": [7, 0.3, -5],
     "positionConfidence": "inferred",
-    "positionNote": "Near the centre, but outside the dense core where no habitable worlds exist.",
+    "positionNote": "Near the centre, not at it: Prelude to Foundation keeps it clear of the black hole in the core.",
     "prominence": "major",
     "from": {
       "era": "AD",
@@ -429,9 +429,9 @@
   {
     "id": "helicon",
     "name": "Helicon",
-    "position": [76, 0.5, 9],
+    "position": [25, 0.4, -65],
     "positionConfidence": "speculative",
-    "positionNote": "Said to be in the Arcturus sector, which would put it near Sol.",
+    "positionNote": "The books give no position. Placed in the middle of the disc, far from Trantor and from Sol.",
     "prominence": "minor",
     "from": {
       "era": "AD",
@@ -452,7 +452,7 @@
     "name": "Santanni",
     "position": [-70, 0, 50],
     "positionConfidence": "speculative",
-    "positionNote": "Described as distant from Trantor; direction is ours.",
+    "positionNote": "On the other side of the galactic centre from Trantor, as the book says; the distance is ours.",
     "prominence": "minor",
     "from": {
       "era": "AD",
@@ -464,6 +464,10 @@
     "facets": [
       {
         "text": "A world on the far side of the Galaxy that rose in revolt as the Empire weakened.",
+        "revealedBy": "forward-the-foundation/wanda-seldon"
+      },
+      {
+        "text": "It lies beyond the galactic core as seen from Trantor, so ships and messages between the two must go the long way round.",
         "revealedBy": "forward-the-foundation/wanda-seldon"
       }
     ]
@@ -693,9 +697,9 @@
   {
     "id": "sayshell",
     "name": "Sayshell",
-    "position": [70, 0.3, -18],
+    "position": [-15, 0.3, 75],
     "positionConfidence": "speculative",
-    "positionNote": "Placed in Sol's arm, not far from the old Spacer region.",
+    "positionNote": "The books give no galactic position. Placed in a region with no other known worlds, away from Sol.",
     "prominence": "minor",
     "from": {
       "era": "AD",
@@ -714,7 +718,7 @@
   {
     "id": "gaia",
     "name": "Gaia",
-    "position": [72.8, 0.8, -21.5],
+    "position": [-12.2, 0.8, 78.5],
     "positionConfidence": "speculative",
     "positionNote": "Near Sayshell.",
     "prominence": "minor",
@@ -733,6 +737,30 @@
       {
         "text": "Gaia is a single living mind shared by everything on the planet, built with the help of robots.",
         "revealedBy": "foundations-edge/gaia"
+      }
+    ]
+  },
+  {
+    "id": "galactic-core",
+    "name": "Galactic Core",
+    "kind": "landmark",
+    "position": [0, 0, 0],
+    "positionConfidence": "stated",
+    "positionNote": "The centre of the Galaxy, where the map is anchored.",
+    "prominence": "minor",
+    "facets": [
+      {
+        "text": "At the very centre of the Galaxy lies a giant black hole, hidden behind the densest crowd of stars.",
+        "ooc": "The real Milky Way has one too: Sagittarius A*, about four million times the mass of the Sun."
+      },
+      {
+        "text": "No habitable world can exist in the fierce glare of the core, so Trantor, the Imperial capital, lies near the centre rather than at it.",
+        "ooc": "The first Foundation stories put Trantor at the very centre. The later prequels moved it outward once astronomers had found evidence of a black hole there.",
+        "revealedBy": "prelude-to-foundation/the-arrival"
+      },
+      {
+        "text": "Ships cannot cut straight across the core. A journey from Trantor to a world on the far side, such as Santanni, has to go around it.",
+        "revealedBy": "forward-the-foundation/wanda-seldon"
       }
     ]
   }

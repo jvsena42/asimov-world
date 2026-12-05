@@ -63,7 +63,14 @@ Dates marked `approx` in the data show with "c." and carry a note in the encyclo
 ## Positions
 
 The books give almost no galactic coordinates. Sol is at its real distance from the centre (about 8.2 kpc).
-Trantor is near the centre, Terminus on the rim, and the Spacer worlds near Sol. Distances the text does
+A black hole sits at the centre. _Prelude to Foundation_ keeps Trantor near the centre rather than at it,
+and in _Forward the Foundation_ Santanni lies on the far side of the core from Trantor. Terminus is on the
+rim.
+
+Only worlds the books tie to Earth are drawn near Sol: Alpha Centauri, the Spacer worlds (Aurora,
+Solaria, Melpomenia, Hesperus), Baleyworld and Comporellon. The Nebular Kingdoms are a few hundred parsecs
+out, beyond the Horsehead Nebula. Helicon, Sayshell and Gaia used to be drawn in Sol's neighbourhood; the
+books do not place them there, so they now sit in empty parts of the disc and are marked speculative. Distances the text does
 give (Anacreon near Terminus, Kalgan about seven thousand parsecs inward, Neotrantor close to Trantor) are
 kept roughly in proportion. Everything else is a guess, marked `speculative` and drawn in teal. Worlds near
 Sol are spread out more than their real distances so that each marker can be read.
