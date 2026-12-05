@@ -11,6 +11,7 @@ Essentials:
 - Look at visual changes in a real browser (desktop and mobile width) before calling them done.
 - All book-related text must be original: never reproduce Asimov's text or covers.
 - When a decision changes, update `docs/DESIGN.md` in the same change.
-- Pull requests: when work on a branch is ready, open a PR into `main` and **squash-merge it as soon as
-  CI is green** (standing instruction from the repo owner). Never merge with failing or pending checks;
-  fix failures first.
+- Pull requests: when work on a branch is ready, open a PR into `main` with a Conventional Commit
+  title and **enable auto-merge (squash) right away**, so it merges once every required check is green
+  (standing instruction from the repo owner). If auto-merge isn't available, squash-merge yourself
+  once CI is green. Never merge with failing or pending checks; fix failures first.
