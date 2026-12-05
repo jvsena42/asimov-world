@@ -122,6 +122,12 @@ becomes a bottom sheet above the chronometer.
 - Each entry has an "Appears in" list (books and parts, linked) and a "Chronology note" where dates are
   disputed.
 - Text is original. A short "out-of-universe note" can follow the in-universe text.
+- An entry is written "as of" the chronometer's date: facts that are true then come first, facts that
+  have stopped being true move to an "Earlier" section, and facts that only become true later are left
+  out, so an entry never mentions its own future.
+- Worlds list the people the reader knows there; people have their own entries (kind, unlocked aliases,
+  facts, worlds, appearances). The open part's card lists its people too. Esc steps back from a person
+  to the world, then closes the panel.
 
 ### 3.5 Threads
 
@@ -286,7 +292,7 @@ all dates convert.
 | M2 ✓ | Data and research   | schemas + chronology research; all books and parts; ~25 worlds; ~40 characters       |
 | M3 ✓ | Time                | chronometer, era segments, worlds appearing/disappearing, book bands and parts       |
 | M4 ✓ | Spoiler horizon     | shelf, gating everywhere, reading orders                                             |
-| M5   | Encyclopedia panel  | time-aware, gated entries with teletype styling                                      |
+| M5 ✓ | Encyclopedia panel  | time-aware, gated entries with teletype styling                                      |
 | M6   | Threads             | path rendering + The Long Watch guided tour                                          |
 | M7   | Overlays and polish | polity overlays, retro effects, sound, accessibility, deploy                         |
 | v2   | VR                  | WebXR mode: stand inside the galaxy, a physical chronometer lever, the tour narrated |
