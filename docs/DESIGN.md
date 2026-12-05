@@ -79,6 +79,15 @@ becomes a bottom sheet above the chronometer.
   - the Empire's decline: the Periphery breaking away, Anacreon and the Four Kingdoms
   - the Foundation's sphere growing out from Terminus, then the Mule's Union of Worlds, then Gaia
 - Camera presets: "Galaxy", "Sol neighbourhood", "Core / Trantor", "Periphery / Terminus".
+- Realms (`data/polities.json`) are flat translucent discs centred on a world, with radius keyframes
+  interpolated by date: the Spacer Worlds, the Settlers, the Tyranni domain, Trantor and the Empire, the
+  Foundation, the Mule's Union of Worlds, the Foundation Federation and Gaia. Large realms are drawn
+  fainter so the Empire does not wash out the Galaxy. Each realm has its own spoiler gate, and the
+  overlay can be switched off.
+- Keyboard and screen-reader route to the map: a **Worlds** menu lists every world on the map at the
+  current date (and spoiler horizon) and flies to it. The canvas itself is labelled as an image.
+- The 3D scene and the post-processing effects load as separate chunks, so the instrument panel
+  appears before three.js has loaded.
 
 ### 3.2 Time slider ("the chronometer")
 
@@ -243,18 +252,18 @@ The idea: **the galaxy as a 1950s observatory instrument might show it**. It's t
 Asimov's first readers imagined, the era of _Astounding Science Fiction_, pulp covers and atomic-age
 design.
 
-| Element                             | Treatment                                                                                                                                                                               |
-| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Overall                             | A dark control room. Instrument panels around the edges, with the galaxy in a round "viewport"                                                                                          |
-| Palette                             | Deep navy and ink-black space; **amber/orange phosphor** for readouts; cream and paper for the encyclopedia; teal and red accents from pulp covers; brushed-brass trim                  |
-| Typography                          | A geometric sans in the Futura style for titles (e.g. **Jost**); a monospace typewriter or terminal face for data (e.g. **IBM Plex Mono** or **VT323** for readouts). All open-licensed |
-| Time slider                         | A brass **chronometer**: a long tape-reel scale with a needle, the year on **Nixie-tube** digits, and the era (AD / G.E. / F.E.) on a rotating drum                                     |
-| Encyclopedia panel                  | A teletype printout: paper texture, typed text, a faint carriage return when new text appears                                                                                           |
-| Book bands                          | Pulp-magazine **spines** with original illustrations, not real covers                                                                                                                   |
-| Galaxy rendering                    | Glowing additive particles, plus faint **halftone/ink grain**, **orbit-diagram rings**, and dotted routes like the diagrams in 1950s popular-science magazines                          |
-| Effects (subtle, can be turned off) | CRT scanlines and vignette on readouts, slight bloom, analog dial needles that wobble and settle                                                                                        |
-| Sound (optional, off by default)    | Relay clicks, a soft theremin pad, a teletype clatter for the encyclopedia                                                                                                              |
-| Era tinting                         | A subtle shift by era: chrome and atomic for Robots, gilded and imperial for the Empire, a frontier/Terminus feel for Foundation                                                        |
+| Element                             | Treatment                                                                                                                                                                                 |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Overall                             | A dark control room. Instrument panels around the edges, with the galaxy in a round "viewport"                                                                                            |
+| Palette                             | Deep navy and ink-black space; **amber/orange phosphor** for readouts; cream and paper for the encyclopedia; teal and red accents from pulp covers; brushed-brass trim                    |
+| Typography                          | A geometric sans in the Futura style for titles (e.g. **Jost**); a monospace typewriter or terminal face for data (e.g. **IBM Plex Mono** or **VT323** for readouts). All open-licensed   |
+| Time slider                         | A brass **chronometer**: a long tape-reel scale with a needle, the year on **Nixie-tube** digits, and the era (AD / G.E. / F.E.) on a rotating drum                                       |
+| Encyclopedia panel                  | A teletype printout: paper texture, typed text, a faint carriage return when new text appears                                                                                             |
+| Book bands                          | Pulp-magazine **spines** with original illustrations, not real covers                                                                                                                     |
+| Galaxy rendering                    | Glowing additive particles, plus faint **halftone/ink grain**, **orbit-diagram rings**, and dotted routes like the diagrams in 1950s popular-science magazines                            |
+| Effects (subtle, can be turned off) | CRT scanlines and vignette on readouts, slight bloom, analog dial needles that wobble and settle                                                                                          |
+| Sound (optional, off by default)    | A low synthesised hum and relay clicks when a part or tour stop opens, made with the Web Audio API (no audio files). Never restored on load, since browsers need a gesture to start audio |
+| Era tinting                         | A subtle shift by era: chrome and atomic for Robots, gilded and imperial for the Empire, a frontier/Terminus feel for Foundation                                                          |
 
 Accessibility: an option to turn off effects (reduced motion, no scanlines, high contrast);
 all text at least 16px equivalent; no information carried by color alone.
@@ -299,7 +308,7 @@ all dates convert.
 | M4 ✓ | Spoiler horizon     | shelf, gating everywhere, reading orders                                             |
 | M5 ✓ | Encyclopedia panel  | time-aware, gated entries with teletype styling                                      |
 | M6 ✓ | Threads             | path rendering + The Long Watch guided tour                                          |
-| M7   | Overlays and polish | polity overlays, retro effects, sound, accessibility, deploy                         |
+| M7 ✓ | Overlays and polish | polity overlays, retro effects, sound, accessibility, deploy                         |
 | v2   | VR                  | WebXR mode: stand inside the galaxy, a physical chronometer lever, the tour narrated |
 
 ## 10. Decisions and open questions
