@@ -13,6 +13,8 @@ import type { Polity } from '../model/schemas';
 const LABEL_SCREEN_SCALE = 0.012;
 /** Fill opacity for a small realm; big ones fade so the Empire does not wash out the Galaxy. */
 const FILL = 0.08;
+/** Same breakpoint as the mobile layout in global.css. */
+const NARROW_WIDTH = 720;
 const FILL_FALLOFF_RADIUS = 12;
 
 function Realm({ polity }: { polity: Polity }) {
@@ -23,7 +25,7 @@ function Realm({ polity }: { polity: Polity }) {
   const label = useRef<Group>(null);
   const color = palette[polity.color];
 
-  useFrame(({ camera }) => {
+  useFrame(({ camera, size }) => {
     const r = radiusAt(track, useAtlas.getState().t);
     const on = r > 0.2;
     if (disc.current) {
@@ -34,7 +36,8 @@ function Realm({ polity }: { polity: Polity }) {
       fill.current.opacity = FILL * Math.min(1, FILL_FALLOFF_RADIUS / r);
     }
     if (label.current) {
-      label.current.visible = on;
+      // On a phone the name lands under the panels at the screen's edge: the disc is enough.
+      label.current.visible = on && size.width > NARROW_WIDTH;
       if (on) {
         label.current.position.set(center[0], center[1] + 0.5, center[2] - r);
         const d = camera.position.distanceTo(label.current.position);

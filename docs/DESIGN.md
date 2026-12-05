@@ -283,8 +283,9 @@ design.
 | Sound (optional, off by default)    | A low synthesised hum and relay clicks when a part or tour stop opens, made with the Web Audio API (no audio files). Never restored on load, since browsers need a gesture to start audio |
 | Era tinting                         | A subtle shift by era: chrome and atomic for Robots, gilded and imperial for the Empire, a frontier/Terminus feel for Foundation                                                          |
 
-On phones (720px wide or less) the galaxy comes first: the presets, menus and switches fold behind a
-**Menu** button, the header is one row, the chronometer is about 110px tall, and when an encyclopedia
+On phones (720px wide or less) the galaxy comes first: the presets, menus and switches, the spoiler
+horizon included, fold behind a **Menu** button; the header is just the title; realm names are left
+off the map (they would sit under the panels); the shelf takes the menu's place while it is open; the chronometer is about 110px tall, and when an encyclopedia
 entry covers the lower half of the screen the view lifts so its world stays visible above it.
 
 Accessibility: an option to turn off effects (reduced motion, no scanlines, high contrast);

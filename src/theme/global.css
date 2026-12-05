@@ -1128,10 +1128,10 @@ input {
 
 /* ---------- Small screens ---------- */
 
-/* The Menu button and the in-menu notice exist for phones only. */
+/* The Menu button, the in-menu notice and the in-menu spoiler switch are for phones only. */
 .controls__toggle,
 .fan-note--menu,
-.horizon-row__short {
+.horizon-row--menu {
   display: none;
 }
 .controls__body {
@@ -1155,16 +1155,22 @@ input {
     font-size: 0.85rem;
     letter-spacing: 0.16em;
   }
+  /* The nameplate is just the title; the spoiler switch lives in the Menu panel. */
   .nameplate__sub,
-  .horizon-row__long {
+  .nameplate .horizon-row {
     display: none;
   }
-  .horizon-row__short {
-    display: inline;
+  .nameplate {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
   }
-  .horizon-row {
-    margin-top: 4px;
-    padding-top: 4px;
+  .horizon-row--menu {
+    display: flex;
+    margin: 0;
+    padding: 0 0 var(--space-sm);
+    border-top: none;
+    border-bottom: 1px solid var(--color-brass-dark);
   }
   .controls {
     display: block;
