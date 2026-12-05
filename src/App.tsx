@@ -1,4 +1,8 @@
-import { GalaxyScene } from './scene/GalaxyScene';
+import { lazy, Suspense } from 'react';
+import { useSound } from './audio/useSound';
+
+/** three.js and the scene load as their own chunk, so the instrument panel appears first. */
+const GalaxyScene = lazy(() => import('./scene/GalaxyScene'));
 import { useAtlas } from './state/store';
 import { Chronometer } from './ui/Chronometer';
 import { ControlPanel } from './ui/ControlPanel';
@@ -13,11 +17,14 @@ import { SpoilerNotice } from './ui/SpoilerNotice';
  */
 export function App() {
   const effects = useAtlas((s) => s.effects);
+  useSound();
 
   return (
     <div className={`app${effects ? ' has-effects' : ''}`}>
       <main className="viewport">
-        <GalaxyScene />
+        <Suspense fallback={<p className="viewport__loading">Warming up the projector…</p>}>
+          <GalaxyScene />
+        </Suspense>
       </main>
       <div className="hud">
         <div className="hud__top-left">

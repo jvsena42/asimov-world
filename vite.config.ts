@@ -8,7 +8,7 @@ export default defineConfig({
   base: './',
   build: {
     // three.js + drei make one large vendor chunk; revisit with code splitting in M7.
-    chunkSizeWarningLimit: 1800,
+    chunkSizeWarningLimit: 1200,
   },
   test: {
     environment: 'node',
