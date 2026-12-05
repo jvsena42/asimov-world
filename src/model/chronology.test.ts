@@ -39,5 +39,6 @@ describe('chronology', () => {
   it('formats dates', () => {
     expect(formatDate({ era: 'GE', year: 12067 })).toBe('12,067 G.E.');
     expect(formatDate({ era: 'FE', year: 498, approx: true })).toBe('c. 498 F.E.');
+    expect(formatDate({ era: 'AD', year: 11129 })).toBe('A.D. 11129');
   });
 });

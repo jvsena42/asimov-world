@@ -52,10 +52,11 @@ export function eraLabel(era: Era): string {
   return ERA_LABEL[era];
 }
 
-/** "12,067 G.E.", "c. 498 F.E." */
+/** "12,067 G.E.", "c. 498 F.E.", "A.D. 1998" */
 export function formatDate(date: Pick<DateRef, 'era' | 'year' | 'approx'>): string {
-  const n = date.year.toLocaleString('en-US');
-  return `${date.approx ? 'c. ' : ''}${n} ${ERA_LABEL[date.era]}`;
+  const c = date.approx ? 'c. ' : '';
+  if (date.era === 'AD') return `${c}${ERA_LABEL.AD} ${date.year}`;
+  return `${c}${date.year.toLocaleString('en-US')} ${ERA_LABEL[date.era]}`;
 }
 
 export function epochsOf(c: Chronology): Epochs {
