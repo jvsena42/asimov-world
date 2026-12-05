@@ -68,8 +68,9 @@ and in _Forward the Foundation_ Santanni lies on the far side of the core from T
 rim.
 
 Only worlds the books tie to Earth are drawn near Sol: Alpha Centauri, the Spacer worlds (Aurora,
-Solaria, Melpomenia, Hesperus), Baleyworld and Comporellon. The Nebular Kingdoms are a few hundred parsecs
-out, beyond the Horsehead Nebula. Helicon, Sayshell and Gaia used to be drawn in Sol's neighbourhood; the
+Solaria, Melpomenia, Hesperus), Baleyworld and Comporellon. The Horsehead Nebula is drawn about 650 parsecs
+from Sol (the real one is about 400), and the Nebular Kingdoms 1,200 to 1,500 parsecs out, on its far
+side. Helicon, Sayshell and Gaia used to be drawn in Sol's neighbourhood; the
 books do not place them there, so they now sit in empty parts of the disc and are marked speculative. Distances the text does
 give (Anacreon near Terminus, Kalgan about seven thousand parsecs inward, Neotrantor close to Trantor) are
 kept roughly in proportion. Everything else is a guess, marked `speculative` and drawn in teal. Worlds near

@@ -97,8 +97,8 @@
   },
   {
     "id": "nebular-kingdoms",
-    "name": "The Tyranni Domain",
-    "summary": "Tyrann's rule over the Nebular Kingdoms beyond the Horsehead Nebula.",
+    "name": "The Nebular Kingdoms",
+    "summary": "Small kingdoms beyond the Horsehead Nebula, all held down by the Tyranni of Tyrann.",
     "center": "tyrann",
     "color": "seriesBridge",
     "keyframes": [
