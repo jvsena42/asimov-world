@@ -56,6 +56,9 @@ export function lint(message) {
     problems.push('summary starts lowercase ("add x", not "Add x").');
   if (/^(added|adds|fixed|fixes|updated|updates|removed|removes)\b/i.test(summary))
     problems.push('use the imperative mood ("add", not "added"/"adds").');
+  const second = message.split('\n')[1];
+  if (second !== undefined && second.trim() !== '' && !second.startsWith('#'))
+    problems.push('leave a blank line between the header and the body.');
   return problems;
 }
 

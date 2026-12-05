@@ -35,7 +35,7 @@ export function Shelf() {
 
   return (
     <section className="shelf hud-plate" role="dialog" aria-label="Books I’ve read">
-      <header className="shelf__head">
+      <div className="shelf__head">
         <h2 className="shelf__title">Books I’ve read</h2>
         <span className="shelf__count">{unread} unread</span>
         <button
@@ -46,7 +46,7 @@ export function Shelf() {
         >
           ×
         </button>
-      </header>
+      </div>
 
       <div className="shelf__shortcuts">
         <button

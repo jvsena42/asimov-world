@@ -991,9 +991,26 @@ input {
   font-style: italic;
 }
 
+.viewport__loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-family: var(--font-crt);
+  font-size: 1.4rem;
+  color: var(--color-amber);
+  text-shadow: 0 0 8px var(--color-amber-glow);
+}
+
 /* ---------- Thread tours ---------- */
 
-.thread-select {
+.toggles {
+  display: grid;
+  gap: 4px;
+}
+
+.hud-select {
   width: 120px;
   padding: 4px 6px;
   font-family: var(--font-display);
@@ -1092,7 +1109,7 @@ input {
     display: none;
   }
   .toggle__text {
-    display: none;
+    font-size: 0.58rem;
   }
 
   /* Encyclopedia becomes a bottom sheet above the chronometer. */
@@ -1121,14 +1138,20 @@ input {
   .tour {
     width: 100%;
   }
-  .controls:has(.thread-select) {
+  .controls {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-xs) var(--space-sm);
   }
-  .thread-select {
-    order: 3;
-    width: 100%;
+  .hud-select {
+    flex: 1 1 40%;
+    width: auto;
+  }
+  .toggles {
+    flex-basis: 100%;
+    grid-auto-flow: column;
+    justify-content: start;
+    gap: var(--space-md);
   }
   .hud:has(.tour) .encyclopedia {
     display: none;

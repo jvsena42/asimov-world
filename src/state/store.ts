@@ -24,6 +24,10 @@ interface AtlasState {
   hoveredId: string | null;
   /** Bloom, grain and scanlines. */
   effects: boolean;
+  /** Political realms overlay. */
+  realms: boolean;
+  /** Ambient sound; off by default and never restored on load (browsers need a gesture). */
+  sound: boolean;
 
   /** Current time on the internal axis (docs/DESIGN.md §4). */
   t: number;
@@ -51,6 +55,8 @@ interface AtlasState {
   openCharacter(id: string | null): void;
   hover(id: string | null): void;
   setEffects(on: boolean): void;
+  setRealms(on: boolean): void;
+  setSound(on: boolean): void;
   setT(t: number): void;
   setPlaying(on: boolean): void;
   /** Jump to a part: its date, its main world, and the camera there. */
@@ -82,6 +88,8 @@ export const useAtlas = create<AtlasState>()(
       characterId: null,
       hoveredId: null,
       effects: true,
+      realms: true,
+      sound: false,
       t: START_T,
       playing: false,
       partId: null,
@@ -101,6 +109,8 @@ export const useAtlas = create<AtlasState>()(
       openCharacter: (id) => set({ characterId: id }),
       hover: (id) => set({ hoveredId: id }),
       setEffects: (on) => set({ effects: on }),
+      setRealms: (on) => set({ realms: on }),
+      setSound: (on) => set({ sound: on }),
       setT: (t) =>
         set((s) => {
           // Leaving the open part's years closes it (the book stays open).
@@ -160,6 +170,7 @@ export const useAtlas = create<AtlasState>()(
       // Only user preferences survive a reload.
       partialize: (s) => ({
         effects: s.effects,
+        realms: s.realms,
         horizon: s.horizon,
         progress: s.progress,
         readingOrder: s.readingOrder,
