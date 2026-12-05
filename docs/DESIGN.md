@@ -88,7 +88,14 @@ becomes a bottom sheet above the chronometer.
   more room. Each segment is labeled.
 - The year display switches dating system by era: **AD** in the Robot era, **G.E.** (Galactic Era) for
   the Empire, **F.E.** (Foundational Era) afterwards. Hovering over it shows the other systems.
-- Play/pause runs an animated sweep through time.
+- Play/pause runs an animated sweep through time (90 seconds end to end).
+- Segments (in `src/model/timeline.ts`): Robots (from A.D. 1990), Spacers (A.D. 2400), Kingdoms
+  (A.D. 3700), Empire (1 G.E.), Seldon (12,000 G.E.) and Foundation (1 F.E. to 510 F.E.). Their widths
+  are fixed shares of the slider, with the most room for the Foundation era.
+- The control is a real range input laid over the tape, so it works with the keyboard and screen
+  readers (the value is read out as a date).
+- Worlds without an explicit settlement date outside the Sol neighbourhood appear from about A.D. 4000,
+  when the books have humanity spreading through the Galaxy.
 
 ### 3.3 Book bands and parts
 
@@ -102,6 +109,9 @@ becomes a bottom sheet above the chronometer.
   - _Second Foundation_ → _Search by the Mule_, _Search by the Foundation_
 - Selecting a part moves the slider to its date, flies the camera to its worlds, draws its route, and fills
   the panel.
+- Bands are packed into as few lanes as fit; books flagged as uncertain canon are drawn dashed. The open
+  book's parts appear on a card above the chronometer with the part's summary. Moving the slider more
+  than two years away from the open part closes it.
 
 ### 3.4 Encyclopedia Galactica panel
 
@@ -269,7 +279,7 @@ all dates convert.
 | M0   | Design doc          | this document is agreed                                                              |
 | M1 ✓ | Skeleton            | Vite/R3F app, galaxy rendering, camera presets, theme tokens                         |
 | M2 ✓ | Data and research   | schemas + chronology research; all books and parts; ~25 worlds; ~40 characters       |
-| M3   | Time                | chronometer, era segments, worlds appearing/disappearing, book bands and parts       |
+| M3 ✓ | Time                | chronometer, era segments, worlds appearing/disappearing, book bands and parts       |
 | M4   | Spoiler horizon     | shelf, gating everywhere, reading orders                                             |
 | M5   | Encyclopedia panel  | time-aware, gated entries with teletype styling                                      |
 | M6   | Threads             | path rendering + The Long Watch guided tour                                          |
