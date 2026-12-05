@@ -316,6 +316,16 @@ all text at least 16px equivalent; no information carried by color alone.
 | Tests   | Vitest (data integrity, chronology conversion, spoiler rules) + Playwright (smoke) |                                                               |
 | Hosting | static (e.g. GitHub Pages)                                                         | no backend needed                                             |
 
+### Hosting and discovery
+
+The site is served at **galacticatlas.space** from GitHub Pages. The DNS records are kept in
+`docs/dns/galacticatlas.space.zone`. Since the atlas is a single WebGL page, search engines and language
+models get plain-text versions too: `llms.txt` (a short guide, following llmstxt.org) and
+`llms-full.txt`, which is generated at build time from `/data` and holds every book, part, world,
+character, realm and thread, with the part that reveals each fact. The page also carries a canonical
+link, Open Graph and Twitter Card tags with a 1200×630 preview image, schema.org JSON-LD, `robots.txt`
+and `sitemap.xml`.
+
 ### Proposed layout
 
 ```

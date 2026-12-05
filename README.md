@@ -7,7 +7,8 @@ beyond the books you've read.
 
 Retrofuturistic style. Web first, VR second.
 
-**Live site:** https://jvsena42.github.io/asimov-world/ (published from `main`)
+**Live site:** https://galacticatlas.space/ (published from `main` to GitHub Pages; DNS records in
+[docs/dns/galacticatlas.space.zone](docs/dns/galacticatlas.space.zone))
 
 See [docs/DESIGN.md](docs/DESIGN.md) for the design and [CONTRIBUTING.md](CONTRIBUTING.md) for code and git rules.
 

@@ -1,0 +1,52 @@
+; BIND zone file for galacticatlas.space
+;
+; Serves the site from GitHub Pages (jvsena42/asimov-world). Most DNS hosts can import this
+; file directly ("Import zone file" or "BIND import"). Before importing:
+;   1. Replace the two NS records (and the SOA's primary name server and contact) with the ones
+;      your DNS host gives you; many hosts ignore SOA and NS on import and manage them themselves.
+;   2. Optional but recommended: verify the domain for your GitHub account
+;      (Settings > Pages > Add a domain) and paste the TXT value GitHub shows into the
+;      _github-pages-challenge record below, then uncomment it.
+; Bump the SOA serial (YYYYMMDDnn) whenever you change this file.
+
+$ORIGIN galacticatlas.space.
+$TTL 3600
+
+@       IN  SOA   ns1.example-dns-host.net. hostmaster.galacticatlas.space. (
+                  2026120501 ; serial
+                  7200       ; refresh (2 hours)
+                  3600       ; retry (1 hour)
+                  1209600    ; expire (2 weeks)
+                  3600 )     ; negative-cache TTL (1 hour)
+
+; Name servers: replace with your DNS host's.
+@       IN  NS    ns1.example-dns-host.net.
+@       IN  NS    ns2.example-dns-host.net.
+
+; ---- Website: GitHub Pages ----
+; Apex: GitHub Pages' published addresses (https://docs.github.com/pages).
+@       IN  A     185.199.108.153
+@       IN  A     185.199.109.153
+@       IN  A     185.199.110.153
+@       IN  A     185.199.111.153
+@       IN  AAAA  2606:50c0:8000::153
+@       IN  AAAA  2606:50c0:8001::153
+@       IN  AAAA  2606:50c0:8002::153
+@       IN  AAAA  2606:50c0:8003::153
+; www redirects to the apex once the custom domain is set in GitHub.
+www     IN  CNAME jvsena42.github.io.
+
+; Only Let's Encrypt (which GitHub Pages uses) may issue certificates for this domain.
+@       IN  CAA   0 issue "letsencrypt.org"
+@       IN  CAA   0 issuewild ";"
+
+; GitHub Pages domain verification (prevents domain takeover). Paste the value from GitHub.
+; _github-pages-challenge-jvsena42  IN  TXT  "paste-the-value-github-gives-you"
+
+; ---- Email: this domain sends and receives none ----
+; A null MX (RFC 7505), plus SPF and DMARC that reject any mail claiming to come from here,
+; so nobody can spoof the domain.
+@       IN  MX    0 .
+@       IN  TXT   "v=spf1 -all"
+_dmarc  IN  TXT   "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s"
+*._domainkey IN TXT "v=DKIM1; p="
