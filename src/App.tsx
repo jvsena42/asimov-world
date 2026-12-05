@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { useSound } from './audio/useSound';
+import { useNarration } from './audio/useNarration';
 
 /** three.js and the scene load as their own chunk, so the instrument panel appears first. */
 const GalaxyScene = lazy(() => import('./scene/GalaxyScene'));
@@ -18,6 +19,7 @@ import { SpoilerNotice } from './ui/SpoilerNotice';
 export function App() {
   const effects = useAtlas((s) => s.effects);
   useSound();
+  useNarration();
 
   return (
     <div className={`app${effects ? ' has-effects' : ''}`}>

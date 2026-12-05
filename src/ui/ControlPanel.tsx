@@ -1,5 +1,6 @@
 import { HorizonControls } from './HorizonControls';
 import { useState } from 'react';
+import { narrationSupported } from '../audio/narrator';
 import { useAtlas } from '../state/store';
 import { useGate } from '../state/useGate';
 import { cameraPresets } from '../scene/cameraPresets';
@@ -46,6 +47,8 @@ export function ControlPanel() {
   const setRealms = useAtlas((s) => s.setRealms);
   const soundOn = useAtlas((s) => s.sound);
   const setSound = useAtlas((s) => s.setSound);
+  const narration = useAtlas((s) => s.narration);
+  const setNarration = useAtlas((s) => s.setNarration);
   const threadId = useAtlas((s) => s.threadId);
   const startThread = useAtlas((s) => s.startThread);
   const select = useAtlas((s) => s.select);
@@ -145,6 +148,14 @@ export function ControlPanel() {
           <Toggle label="Glow" title="Glow and grain effects" checked={effects} onChange={setEffects} />
           <Toggle label="Realms" title="Political realms" checked={realms} onChange={setRealms} />
           <Toggle label="Sound" title="Ambient sound" checked={soundOn} onChange={setSound} />
+          {narrationSupported && (
+            <Toggle
+              label="Voice"
+              title="Read entries and tour stops aloud"
+              checked={narration}
+              onChange={setNarration}
+            />
+          )}
         </div>
         <p className="fan-note fan-note--menu">
           Non-commercial fan project. All text is original; Isaac Asimov’s works belong to their rights
