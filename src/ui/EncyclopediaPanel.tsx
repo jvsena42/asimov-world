@@ -1,5 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { useAtlas } from '../state/store';
+import { narrationSupported, narrator } from '../audio/narrator';
+import { entryScript, useSpeaking } from '../audio/useNarration';
 import { useGate } from '../state/useGate';
 import { atlas, partsAtWorld, partsWithCharacter, type PartInfo } from '../model/atlas';
 import { formatDate, fromT } from '../model/chronology';
@@ -65,6 +67,7 @@ export function EncyclopediaPanel() {
           ) : (
             <span>Encyclopedia Galactica</span>
           )}
+          {narrationSupported && <ReadAloud />}
           <button
             type="button"
             className="encyclopedia__close"
@@ -84,6 +87,24 @@ export function EncyclopediaPanel() {
         )}
       </div>
     </aside>
+  );
+}
+
+/** Reads the open entry aloud, or stops reading. */
+function ReadAloud() {
+  const speaking = useSpeaking();
+  return (
+    <button
+      type="button"
+      className="encyclopedia__read"
+      aria-pressed={speaking}
+      aria-label={speaking ? 'Stop reading' : 'Read this entry aloud'}
+      title={speaking ? 'Stop reading' : 'Read this entry aloud'}
+      onClick={() => (speaking ? narrator.stop() : narrator.speak(entryScript(useAtlas.getState())))}
+    >
+      <span className={`lamp${speaking ? ' lamp--on' : ''}`} aria-hidden="true" />
+      {speaking ? 'Stop' : 'Read'}
+    </button>
   );
 }
 

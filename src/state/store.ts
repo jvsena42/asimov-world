@@ -28,6 +28,8 @@ interface AtlasState {
   realms: boolean;
   /** Ambient sound; off by default and never restored on load (browsers need a gesture). */
   sound: boolean;
+  /** Read entries and tour stops aloud with the browser's speech synthesis. */
+  narration: boolean;
 
   /** Current time on the internal axis (docs/DESIGN.md §4). */
   t: number;
@@ -57,6 +59,7 @@ interface AtlasState {
   setEffects(on: boolean): void;
   setRealms(on: boolean): void;
   setSound(on: boolean): void;
+  setNarration(on: boolean): void;
   setT(t: number): void;
   setPlaying(on: boolean): void;
   /** Jump to a part: its date, its main world, and the camera there. */
@@ -90,6 +93,7 @@ export const useAtlas = create<AtlasState>()(
       effects: true,
       realms: true,
       sound: false,
+      narration: false,
       t: START_T,
       playing: false,
       partId: null,
@@ -111,6 +115,7 @@ export const useAtlas = create<AtlasState>()(
       setEffects: (on) => set({ effects: on }),
       setRealms: (on) => set({ realms: on }),
       setSound: (on) => set({ sound: on }),
+      setNarration: (on) => set({ narration: on }),
       setT: (t) =>
         set((s) => {
           // Leaving the open part's years closes it (the book stays open).
@@ -171,6 +176,7 @@ export const useAtlas = create<AtlasState>()(
       partialize: (s) => ({
         effects: s.effects,
         realms: s.realms,
+        narration: s.narration,
         horizon: s.horizon,
         progress: s.progress,
         readingOrder: s.readingOrder,

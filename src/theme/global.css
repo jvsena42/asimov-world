@@ -427,6 +427,31 @@ input {
   font-size: 0.75rem;
 }
 
+.encyclopedia__read {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 3px var(--space-sm);
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-paper-ink);
+  background: transparent;
+  border: 1px solid rgba(42, 36, 32, 0.35);
+  border-radius: var(--radius-button);
+}
+.encyclopedia__read:hover {
+  border-color: var(--color-pulp-red);
+  color: var(--color-pulp-red);
+}
+.encyclopedia__read[aria-pressed='true'] {
+  color: var(--color-pulp-red);
+  border-color: var(--color-pulp-red);
+}
 .encyclopedia__close {
   display: grid;
   place-items: center;
@@ -1307,10 +1332,11 @@ input {
   .hud-select {
     width: 100%;
   }
+  /* Two switches to a row, so four fit on a narrow phone. */
   .toggles {
-    grid-auto-flow: column;
+    grid-template-columns: repeat(2, max-content);
     justify-content: start;
-    gap: var(--space-md);
+    gap: 6px var(--space-lg);
   }
   .toggle__text {
     font-size: 0.58rem;

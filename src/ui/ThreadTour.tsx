@@ -1,11 +1,16 @@
 import { useEffect } from 'react';
 import { useAtlas } from '../state/store';
+import { useSpeaking } from '../audio/useNarration';
 import { useThread } from '../state/useThread';
 import { atlas } from '../model/atlas';
 import { formatDate } from '../model/chronology';
 
 /** Seconds each stop stays on screen while the tour plays by itself. */
 const STOP_SECONDS = 8;
+/** With the voice on, the pause after a stop has been read before moving on. */
+const AFTER_READING_SECONDS = 1.5;
+/** Moves on anyway if the browser never reports the end of the reading. */
+const MAX_READING_SECONDS = 60;
 
 /** The guided tour of a thread: captions, stop by stop, with camera and slider moving together. */
 export function ThreadTour() {
@@ -16,6 +21,8 @@ export function ThreadTour() {
   const showStop = useAtlas((s) => s.showStop);
   const startThread = useAtlas((s) => s.startThread);
   const openPart = useAtlas((s) => s.openPart);
+  const narration = useAtlas((s) => s.narration);
+  const speaking = useSpeaking();
 
   const go = (i: number) => {
     const s = stops[i];
@@ -30,15 +37,17 @@ export function ThreadTour() {
   }, [threadId, first]);
 
   // Auto-advance while playing; stop at the last stop.
+  // With the voice on, each stop waits until it has been read.
   useEffect(() => {
     if (!touring) return;
+    const seconds = !narration ? STOP_SECONDS : speaking ? MAX_READING_SECONDS : AFTER_READING_SECONDS;
     const id = window.setTimeout(() => {
       const next = stops[index + 1];
       if (next) useAtlas.getState().showStop(index + 1, next.t, next.world);
       else setTouring(false);
-    }, STOP_SECONDS * 1000);
+    }, seconds * 1000);
     return () => window.clearTimeout(id);
-  }, [touring, index, stops, setTouring]);
+  }, [touring, index, stops, setTouring, narration, speaking]);
 
   if (!thread || stops.length === 0) return null;
   const stop = stops[Math.min(index, stops.length - 1)];
