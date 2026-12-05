@@ -155,6 +155,11 @@ Threads are cross-era storylines drawn as glowing paths through space and time.
 - **Hidden means gone.** Locked content is not shown as "???", because even a locked placeholder can
   give something away (for example, a blurred world next to Terminus). One deliberate exception is the
   count of unread books on the shelf.
+- A fact that several books reveal (Trantor is the Imperial capital) lists all of their parts and opens
+  with whichever the reader has read. A world or character is known once any read part features it.
+- Unread parts on the chronometer show only their number and date; their titles, summaries, worlds and
+  routes stay hidden. Part names on the shelf use the book's own titles; arc names we invented are shown
+  as "Arc N" in case they give something away.
 - Reveals can be about identity, not just existence. "Demerzel" exists from early in _Prelude_;
   the facet "Demerzel is R. Daneel Olivaw" is gated by its final part.
 - The on/off setting and the reading progress are saved in local storage. No account.
@@ -209,7 +214,7 @@ In short:
   `revealedBy`, and `facets`.
 - **Character**: `id`, `name`, `kind` (human/robot/other), gated `aliases`, `revealedBy`, `facets`.
 - **Facet**: one fact: `text` (in-universe voice), optional `ooc` note, in-universe `from`/`to`, and
-  `revealedBy`.
+  `revealedBy` (one part, or a list when several books reveal it).
 - **Date**: `{ era: 'AD' | 'GE' | 'FE', year, approx?, note? }`.
 
 A hidden identity is modelled as two characters (Demerzel and Daneel), joined by a gated facet or alias,
@@ -280,7 +285,7 @@ all dates convert.
 | M1 ✓ | Skeleton            | Vite/R3F app, galaxy rendering, camera presets, theme tokens                         |
 | M2 ✓ | Data and research   | schemas + chronology research; all books and parts; ~25 worlds; ~40 characters       |
 | M3 ✓ | Time                | chronometer, era segments, worlds appearing/disappearing, book bands and parts       |
-| M4   | Spoiler horizon     | shelf, gating everywhere, reading orders                                             |
+| M4 ✓ | Spoiler horizon     | shelf, gating everywhere, reading orders                                             |
 | M5   | Encyclopedia panel  | time-aware, gated entries with teletype styling                                      |
 | M6   | Threads             | path rendering + The Long Watch guided tour                                          |
 | M7   | Overlays and polish | polity overlays, retro effects, sound, accessibility, deploy                         |
