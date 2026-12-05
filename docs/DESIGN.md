@@ -45,22 +45,28 @@ level of **stories**. A collection is just a list of the stories in it.
 
 ## 3. Core experience (v1)
 
+The galaxy fills the whole screen. Every control floats over it as a small, translucent HUD plate,
+so the 3D view always has the most room.
+
 ```
 ┌──────────────────────────────────────────────────────────────────┐
-│  [ BOOKS I'VE READ ]        ASIMOV WORLD          [ THREADS ▾ ]  │
-│                                                  ┌──────────────┐│
-│                                                  │ ENCYCLOPEDIA ││
-│              ·  3D GALAXY  ·                     │  GALACTICA   ││
-│         (worlds, spheres of influence,           │  entry for   ││
-│          routes, thread paths)                   │  selected    ││
-│                                                  │  world/part  ││
-│                                                  └──────────────┘│
-│  ══ book bands ════════════════════════════════════════════════  │
-│  [Robots]  [Empire]          [Prelude][Fdn][F&E][2F]   [Edge][Earth]│
-│  ◄═══════════════════ TIME SLIDER (chronometer) ═══════════════► │
-│                         YEAR 12,067 G.E.                         │
+│ ┌────────────┐                                ┌────────────────┐ │
+│ │ASIMOV WORLD│                                │ ENCYCLOPEDIA   │ │
+│ ├────────────┤                                │ GALACTICA      │ │
+│ │ GALAXY     │        ·  3D GALAXY  ·         │ (only while a  │ │
+│ │ SOL        │     fills the whole screen     │  world is      │ │
+│ │ CORE       │                                │  selected;     │ │
+│ │ PERIPHERY  │                                │  × / Esc)      │ │
+│ │ ◐ GLOW     │                                └────────────────┘ │
+│ └────────────┘                                                   │
+│ ┌──────────────────────────────────────────────────────────────┐ │
+│ │ 12067 G.E. ══ book bands / time slider (chronometer) ═══════ │ │
+│ └──────────────────────────────────────────────────────────────┘ │
 └──────────────────────────────────────────────────────────────────┘
 ```
+
+On small screens the viewport buttons become one row under the nameplate and the encyclopedia
+becomes a bottom sheet above the chronometer.
 
 ### 3.1 The galaxy
 
