@@ -4,6 +4,11 @@ import { useAtlas } from '../state/store';
 import { atlas } from '../model/atlas';
 import { FOCUS_OFFSET, getPreset } from './cameraPresets';
 
+/** Same breakpoint as the mobile layout in global.css. */
+const NARROW = '(max-width: 720px)';
+/** How far to lift the view, as a share of the camera's distance (about a quarter screen). */
+const LIFT = 0.2;
+
 /** Orbit controls that fly to a preset whenever one is requested. */
 export function CameraRig({ animate }: { animate: boolean }) {
   const controls = useRef<CameraControlsImpl>(null);
@@ -13,6 +18,7 @@ export function CameraRig({ animate }: { animate: boolean }) {
   const focusWorldId = useAtlas((s) => s.focusWorldId);
   const focusNonce = useAtlas((s) => s.focusNonce);
   const flying = useRef(false);
+  const entryOpen = useAtlas((s) => !!s.selectedId && !s.threadId && !s.partId);
 
   useEffect(() => {
     const c = controls.current;
@@ -36,6 +42,18 @@ export function CameraRig({ animate }: { animate: boolean }) {
     });
     // `nonce` re-runs this when the same preset is chosen again.
   }, [presetId, nonce, animate]);
+
+  // On phones the encyclopedia covers the lower half of the screen: lift the view so the
+  // world it describes stays visible above it.
+  useEffect(() => {
+    const c = controls.current;
+    if (!c) return;
+    const narrow = window.matchMedia(NARROW).matches;
+    // Mid-flight to a world, use the distance the flight ends at.
+    const distance = flying.current ? Math.hypot(...FOCUS_OFFSET) : c.distance;
+    const lift = narrow && entryOpen ? distance * LIFT : 0;
+    void c.setFocalOffset(0, lift, 0, animate);
+  }, [entryOpen, focusNonce, animate]);
 
   return (
     <CameraControls
