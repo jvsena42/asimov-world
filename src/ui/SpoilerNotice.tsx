@@ -8,7 +8,7 @@ export function SpoilerNotice() {
   if (dismissed) return null;
 
   return (
-    <aside className="notice hud-plate" role="note" aria-label="Spoiler notice">
+    <aside className="notice hud-plate" aria-label="Spoiler notice">
       <p className="notice__text">
         <strong>This atlas contains spoilers for every book.</strong> Turn on the spoiler horizon to see only
         what you have read.
