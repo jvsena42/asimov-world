@@ -34,6 +34,7 @@ describe('data integrity', () => {
       if (w.revealedBy) gates.push([w.id, w.revealedBy]);
       gates.push(...w.facets.flatMap((f) => f.revealedBy.map((g) => [w.id, g] as [string, string])));
     }
+    for (const w of atlas.worlds) for (const g of w.sky?.revealedBy ?? []) gates.push([`${w.id} sky`, g]);
     for (const c of atlas.characters) {
       gates.push(
         [c.id, c.revealedBy],

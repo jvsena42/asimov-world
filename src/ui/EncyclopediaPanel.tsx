@@ -3,7 +3,14 @@ import { useAtlas } from '../state/store';
 import { useGate } from '../state/useGate';
 import { atlas, partsAtWorld, partsWithCharacter, type PartInfo } from '../model/atlas';
 import { formatDate, fromT } from '../model/chronology';
-import { chronologyNotes, facetsAt, peopleAtWorld, visibleAliases } from '../model/entries';
+import {
+  chronologyNotes,
+  facetsAt,
+  peopleAtWorld,
+  splitSkyFacets,
+  visibleAliases,
+  visibleSky,
+} from '../model/entries';
 import type { Character, Facet, PositionConfidence, World } from '../model/schemas';
 import { characterVisible, worldVisible, type Gate } from '../model/spoilers';
 
@@ -165,16 +172,46 @@ function AppearsIn({ parts }: { parts: PartInfo[] }) {
   );
 }
 
+const starWord = { red: 'red', orange: 'orange', yellow: 'yellow', white: 'white', blue: 'blue-white' };
+
+/** The world's sun, moons and sky, as far as the reader has read. */
+function SkySection({ world, facets, gate }: { world: World; facets: Facet[]; gate: Gate }) {
+  const t = useAtlas((s) => s.t);
+  const sky = visibleSky(gate, world);
+  const { current } = facetsAt(atlas, gate, facets, t);
+  if (!sky && current.length === 0) return null;
+  const star = sky && [sky.starName, sky.star && starWord[sky.star]].filter(Boolean).join(', ');
+  const readings = [
+    star && `Star: ${star}`,
+    sky?.moons !== undefined && `Moons: ${sky.moons === 0 ? 'none' : sky.moons}`,
+  ].filter(Boolean);
+  return (
+    <Section title="Sun and sky">
+      {readings.length > 0 && (
+        <p className="entry__meta entry__sky">
+          {sky?.star && <span className={`entry__star entry__star--${sky.star}`} aria-hidden="true" />}
+          {readings.join(' · ')}
+        </p>
+      )}
+      {current.map((f, i) => (
+        <FacetText key={i} facet={f} />
+      ))}
+    </Section>
+  );
+}
+
 function WorldEntry({ world, gate }: { world: World; gate: Gate }) {
   const openCharacter = useAtlas((s) => s.openCharacter);
   const parts = partsAtWorld(atlas, world.id).filter((p) => gate(p.id));
   const people = peopleAtWorld(atlas, gate, world.id);
+  const { general, sky: skyFacets } = splitSkyFacets(world.facets);
 
   return (
     <article key={world.id} className="entry">
       <h2 className="entry__title">{world.name.toUpperCase()}</h2>
       <AsOf />
-      <FacetBlock facets={world.facets} gate={gate} />
+      <FacetBlock facets={general} gate={gate} />
+      <SkySection world={world} facets={skyFacets} gate={gate} />
       <p className="entry__meta">{confidenceLabel[world.positionConfidence]}</p>
       {world.positionNote && <p className="entry__note">Out-of-universe note: {world.positionNote}</p>}
       {people.length > 0 && (

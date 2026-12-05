@@ -3,7 +3,7 @@
  * time, who appears where, and which dates need a chronology note.
  */
 import type { Atlas, PartInfo } from './atlas';
-import type { Character, Facet } from './schemas';
+import type { Character, Facet, Sky, World } from './schemas';
 import type { Gate } from './spoilers';
 import { characterVisible, visibleFacets } from './spoilers';
 
@@ -27,6 +27,19 @@ export function facetsAt(a: Atlas, gate: Gate, facets: Facet[], t: number): Face
     else current.push(f);
   }
   return { current, earlier };
+}
+
+/** Splits a world's facts into general ones and astronomical (`sky`) ones. */
+export function splitSkyFacets(facets: Facet[]): { general: Facet[]; sky: Facet[] } {
+  return {
+    general: facets.filter((f) => f.topic !== 'sky'),
+    sky: facets.filter((f) => f.topic === 'sky'),
+  };
+}
+
+/** The world's star and moons, once the reader has reached a part that describes them. */
+export function visibleSky(gate: Gate, w: World): Sky | undefined {
+  return w.sky && w.sky.revealedBy.some(gate) ? w.sky : undefined;
 }
 
 /** Characters the reader knows who appear in readable parts set on a world. */
