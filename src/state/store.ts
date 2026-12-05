@@ -19,6 +19,8 @@ interface AtlasState {
   focusWorldId: string | null;
   focusNonce: number;
   selectedId: string | null;
+  /** Character entry open in the encyclopedia (over the selected world's entry). */
+  characterId: string | null;
   hoveredId: string | null;
   /** Bloom, grain and scanlines. */
   effects: boolean;
@@ -41,6 +43,7 @@ interface AtlasState {
   goToPreset(id: string): void;
   clearPreset(): void;
   select(id: string | null): void;
+  openCharacter(id: string | null): void;
   hover(id: string | null): void;
   setEffects(on: boolean): void;
   setT(t: number): void;
@@ -66,6 +69,7 @@ export const useAtlas = create<AtlasState>()(
       focusWorldId: null,
       focusNonce: 0,
       selectedId: null,
+      characterId: null,
       hoveredId: null,
       effects: true,
       t: START_T,
@@ -80,7 +84,8 @@ export const useAtlas = create<AtlasState>()(
 
       goToPreset: (id) => set((s) => ({ presetId: id, presetNonce: s.presetNonce + 1 })),
       clearPreset: () => set({ presetId: null }),
-      select: (id) => set({ selectedId: id }),
+      select: (id) => set({ selectedId: id, characterId: null }),
+      openCharacter: (id) => set({ characterId: id }),
       hover: (id) => set({ hoveredId: id }),
       setEffects: (on) => set({ effects: on }),
       setT: (t) =>
@@ -102,6 +107,7 @@ export const useAtlas = create<AtlasState>()(
             t: part.t0,
             playing: false,
             selectedId: world,
+            characterId: null,
             presetId: null,
             focusWorldId: world,
             focusNonce: s.focusNonce + 1,
