@@ -61,7 +61,7 @@ const shadowFragment = /* glsl */ `
   }
 `;
 
-export function BlackHole({ animate }: { animate: boolean }) {
+export function BlackHole({ animate, position }: { animate: boolean; position: [number, number, number] }) {
   const disc = useRef<Group>(null);
   const discMat = useRef<ShaderMaterial>(null);
 
@@ -87,7 +87,7 @@ export function BlackHole({ animate }: { animate: boolean }) {
   });
 
   return (
-    <group name="black-hole">
+    <group name="black-hole" position={position}>
       {/* Tilted a little from the galactic plane, as real ones are. */}
       <group rotation={[-Math.PI / 2 + 0.35, 0, 0.2]}>
         <group ref={disc}>

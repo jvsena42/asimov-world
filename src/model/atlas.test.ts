@@ -54,6 +54,10 @@ describe('data integrity', () => {
     for (const w of atlas.worlds) if (w.kind === 'world') expect(used.has(w.id), w.id).toBe(true);
   });
 
+  it('gives every landmark, and only landmarks, a map feature', () => {
+    for (const w of atlas.worlds) expect(!!w.feature, w.id).toBe(w.kind === 'landmark');
+  });
+
   it('gates every book fact; only landmarks are common knowledge', () => {
     for (const w of atlas.worlds) {
       const ungated = !w.revealedBy || w.facets.some((f) => f.revealedBy.length === 0);

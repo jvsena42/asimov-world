@@ -90,6 +90,9 @@ becomes a bottom sheet above the chronometer.
   knowledge, so the landmark is always shown. What the books add is gated: _Prelude to Foundation_ keeps
   Trantor near the centre rather than at it, and _Forward the Foundation_ has ships go around the core to
   reach Santanni.
+- **The Horsehead Nebula** is a second landmark: a red glow of gas with a dark column of dust in front of
+  it, between Sol and the Nebular Kingdoms of _The Stars, Like Dust_ (Rhodia, Lingane, Tyrann), which lie
+  on its far side. The Nebular Kingdoms realm covers them while Tyrann rules.
 - Keyboard and screen-reader route to the map: a **Worlds** menu lists every world on the map at the
   current date (and spoiler horizon) and flies to it. The canvas itself is labelled as an image.
 - The 3D scene and the post-processing effects load as separate chunks, so the instrument panel
@@ -237,7 +240,8 @@ In short:
   travel `route`, `characters`, and a one-line original `summary`.
 - **World**: `id`, `name`, `position` (galaxy units), `positionConfidence` + `positionNote`,
   `prominence` (`major` worlds keep their label at galaxy scale), in-universe `from`/`to`,
-  `revealedBy`, and `facets`. `kind` is `world` (the default) or `landmark`: a landmark (the galactic
+  `revealedBy`, and `facets`. `kind` is `world` (the default) or `landmark`, and a landmark's
+  `feature` (`black-hole` or `nebula`) says how the map draws it: a landmark (the galactic
   core) has no `revealedBy` of its own and is always shown. Its facets may be ungated (common knowledge,
   such as the black hole itself) or gated like any other fact (what the books say about it). The data
   tests allow an ungated fact only on a landmark.

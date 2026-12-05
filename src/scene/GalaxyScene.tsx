@@ -6,7 +6,7 @@ import { useReducedMotion } from '../state/useReducedMotion';
 import { CameraRig } from './CameraRig';
 import { DiagramRings } from './DiagramRings';
 import { Galaxy } from './Galaxy';
-import { BlackHole } from './BlackHole';
+import { Landmarks } from './Landmarks';
 import { WorldMarkers } from './WorldMarkers';
 import { PartRoute } from './PartRoute';
 import { ThreadPath } from './ThreadPath';
@@ -56,7 +56,7 @@ export default function GalaxyScene() {
           <color attach="background" args={[palette.ink]} />
           <fog attach="fog" args={[palette.ink, 500, 1400]} />
           <Galaxy animate={animate} />
-          <BlackHole animate={animate} />
+          <Landmarks animate={animate} />
           <Suspense fallback={null}>
             <DiagramRings />
             <WorldMarkers animate={animate} />

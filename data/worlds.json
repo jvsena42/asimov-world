@@ -137,7 +137,7 @@
   {
     "id": "hesperus",
     "name": "Hesperus",
-    "position": [86.6, 0.5, 1.4],
+    "position": [87, 0.5, -0.6],
     "positionConfidence": "speculative",
     "positionNote": "Near Sol, as the books say; the exact offset is drawn to scale but the direction is ours.",
     "prominence": "minor",
@@ -242,7 +242,7 @@
   {
     "id": "rhodia",
     "name": "Rhodia",
-    "position": [89.5, 0.3, 3.8],
+    "position": [92.8, 0.3, 6.0],
     "positionConfidence": "inferred",
     "positionNote": "The Nebular Kingdoms lie beyond the Horsehead Nebula, which is in the direction of Orion from Sol.",
     "prominence": "minor",
@@ -263,7 +263,7 @@
   {
     "id": "tyrann",
     "name": "Tyrann",
-    "position": [91, 0.6, 5.5],
+    "position": [94.3, 0.6, 7.7],
     "positionConfidence": "inferred",
     "positionNote": "Beyond the Horsehead Nebula.",
     "prominence": "minor",
@@ -284,7 +284,7 @@
   {
     "id": "lingane",
     "name": "Lingane",
-    "position": [88.4, -0.4, 5.8],
+    "position": [91.7, -0.4, 8.0],
     "positionConfidence": "inferred",
     "positionNote": "Beyond the Horsehead Nebula.",
     "prominence": "minor",
@@ -747,6 +747,7 @@
     "position": [0, 0, 0],
     "positionConfidence": "stated",
     "positionNote": "The centre of the Galaxy, where the map is anchored.",
+    "feature": "black-hole",
     "prominence": "minor",
     "facets": [
       {
@@ -761,6 +762,30 @@
       {
         "text": "Ships cannot cut straight across the core. A journey from Trantor to a world on the far side, such as Santanni, has to go around it.",
         "revealedBy": "forward-the-foundation/wanda-seldon"
+      }
+    ]
+  },
+  {
+    "id": "horsehead-nebula",
+    "name": "Horsehead Nebula",
+    "kind": "landmark",
+    "feature": "nebula",
+    "position": [87.4, 0.4, 3.6],
+    "positionConfidence": "inferred",
+    "positionNote": "The real nebula is in Orion, about 400 parsecs from the Sun. Drawn a little farther out, between Sol and the Nebular Kingdoms.",
+    "prominence": "minor",
+    "facets": [
+      {
+        "text": "A dark cloud of dust, shaped like a horse's head, that stands out against the glowing gas behind it.",
+        "ooc": "A real dark nebula in the constellation Orion, about 1,400 light years from the Sun."
+      },
+      {
+        "text": "The Nebular Kingdoms lie on its far side, as seen from Earth.",
+        "revealedBy": "the-stars-like-dust/exile-from-earth"
+      },
+      {
+        "text": "Somewhere in its dark reaches, rebels are said to hide a world that plots against the Tyranni.",
+        "revealedBy": "the-stars-like-dust/the-rebellion-world"
       }
     ]
   }
