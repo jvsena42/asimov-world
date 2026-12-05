@@ -70,8 +70,27 @@ rim.
 Only worlds the books tie to Earth are drawn near Sol: Alpha Centauri, the Spacer worlds (Aurora,
 Solaria, Melpomenia, Hesperus), Baleyworld and Comporellon. The Horsehead Nebula is drawn about 650 parsecs
 from Sol (the real one is about 400), and the Nebular Kingdoms 1,200 to 1,500 parsecs out, on its far
-side. Helicon, Sayshell and Gaia used to be drawn in Sol's neighbourhood; the
-books do not place them there, so they now sit in empty parts of the disc and are marked speculative. Distances the text does
+side. Sayshell and Gaia used to be drawn in Sol's neighbourhood; the
+books do not place them there, so they now sit in empty parts of the disc and are marked speculative.
+Helicon is the exception: _Foundation_ puts it in the Arcturus sector, and Arcturus is a near neighbour
+of the Sun, so it is drawn in that region, a little farther from the core. Some distances the books give
+cannot be drawn to this map's scale and are kept in the world's position note instead: Anacreon is eight
+parsecs from Terminus, Rhodia about 500 light years from Earth, and Siwenna some 30,000 parsecs from
+Trantor (drawn at the Periphery's edge). Distances the text does
 give (Anacreon near Terminus, Kalgan about seven thousand parsecs inward, Neotrantor close to Trantor) are
 kept roughly in proportion. Everything else is a guess, marked `speculative` and drawn in teal. Worlds near
 Sol are spread out more than their real distances so that each marker can be read.
+
+## Suns and skies
+
+Star colours, star names, moons and sky facts were checked against the novels' text (archive.org
+scans of _The Stars, Like Dust_, _The Currents of Space_, _Pebble in the Sky_, the Foundation novels and
+_Foundation and Earth_, and search-inside snippets of _The Naked Sun_, _The Robots of Dawn_ and _Robots
+and Empire_). Each fact is gated to the part where it appears; when a snippet gave no chapter, the gate
+is a later part, to be safe. Left out:
+
+- Aurora's moons: the fan wiki names two, but no Asimov text checked mentions them, and _Foundation and
+  Earth_ finds none.
+- Hesperus and Baleyworld: no astronomical detail found in the text.
+- _Foundation and Earth_ gives Aurora's star as type G4, while _The Robots of Dawn_ calls it Tau Ceti (a
+  real G8) and orange; the map follows the orange colour both books describe.

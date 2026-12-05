@@ -98,6 +98,14 @@ becomes a bottom sheet above the chronometer.
 - **The Horsehead Nebula** is a second landmark: a red glow of gas with a dark column of dust in front of
   it, between Sol and the Nebular Kingdoms of _The Stars, Like Dust_ (Rhodia, Lingane, Tyrann), which lie
   on its far side. The Nebular Kingdoms realm covers them while Tyrann rules.
+- **Pelot's Nebula** (_Second Foundation_), a dark nebula on the way to Kalgan with a gap through it called
+  the Mouth, is a third landmark (`dark-nebula`). Unlike the core it is the books' own, so it has a
+  `revealedBy` and stays hidden until that part is read.
+- **Suns and skies.** A world may have a `sky` block: its star's colour (red, orange, yellow, white or
+  blue), its name and its number of moons, gated like a fact. The map tints the world's dot with the
+  star's colour and puts small moon dots round it; the encyclopedia shows a _Sun and sky_ section
+  with a colour swatch and the sky facts (facets with `topic: 'sky'`). Every one was checked against
+  the novels' text and is written in our own words.
 - Keyboard and screen-reader route to the map: a **Worlds** menu lists every world on the map at the
   current date (and spoiler horizon) and flies to it. The canvas itself is labelled as an image.
 - The 3D scene and the post-processing effects load as separate chunks, so the instrument panel
@@ -246,8 +254,10 @@ In short:
 - **World**: `id`, `name`, `position` (galaxy units), `positionConfidence` + `positionNote`,
   `prominence` (`major` worlds keep their label at galaxy scale), in-universe `from`/`to`,
   `revealedBy`, and `facets`. `kind` is `world` (the default) or `landmark`, and a landmark's
-  `feature` (`black-hole` or `nebula`) says how the map draws it: a landmark (the galactic
-  core) has no `revealedBy` of its own and is always shown. Its facets may be ungated (common knowledge,
+  `feature` (`black-hole`, `nebula` or `dark-nebula`) says how the map draws it. A landmark of common
+  knowledge (the galactic core) has no `revealedBy` of its own and is always shown; one the books
+  invent (Pelot's Nebula) is gated like a world. An optional `sky` block gives the star's colour,
+  name and moons. Its facets may be ungated (common knowledge,
   such as the black hole itself) or gated like any other fact (what the books say about it). The data
   tests allow an ungated fact only on a landmark.
 - **Character**: `id`, `name`, `kind` (human/robot/other), gated `aliases`, `revealedBy`, `facets`.

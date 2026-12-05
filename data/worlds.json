@@ -60,8 +60,54 @@
           "year": 1
         },
         "revealedBy": "foundations-edge/exile-from-terminus"
+      },
+      {
+        "text": "Its night sky is middling: about two thousand stars to the eye, more than out in the Periphery, far fewer than near the centre. Trantor's sun is lost in the Milky Way.",
+        "revealedBy": "pebble-in-the-sky/the-synapsifier",
+        "topic": "sky"
+      },
+      {
+        "text": "By the Empire's time most of its crust is radioactive and glows a faint, cold blue on the night horizon. Winters are mild, because the soil itself is warm.",
+        "from": {
+          "era": "AD",
+          "year": 3625,
+          "approx": true
+        },
+        "to": {
+          "era": "FE",
+          "year": 498,
+          "approx": true
+        },
+        "revealedBy": "pebble-in-the-sky/the-archaeologist",
+        "topic": "sky"
+      },
+      {
+        "text": "Its sun has ten planets; the ringed sixth still wears its rings, and a belt of asteroids lies beyond the fourth.",
+        "revealedBy": "pebble-in-the-sky/the-archaeologist",
+        "topic": "sky"
+      },
+      {
+        "text": "Its Moon is huge for a world like Earth, more than a quarter of its width: nearly a double planet, which no other inhabited world can claim.",
+        "revealedBy": "foundation-and-earth/earth",
+        "topic": "sky"
+      },
+      {
+        "text": "By the Foundation's time it is lifeless and deadly, hidden under thick cloud; with the sun behind it, its night side shows a thin orange rim.",
+        "from": {
+          "era": "FE",
+          "year": 498,
+          "approx": true
+        },
+        "revealedBy": "foundation-and-earth/earth",
+        "topic": "sky"
       }
-    ]
+    ],
+    "sky": {
+      "star": "yellow",
+      "starName": "the Sun",
+      "moons": 1,
+      "revealedBy": "i-robot/robbie"
+    }
   },
   {
     "id": "aurora",
@@ -94,8 +140,38 @@
           "approx": true
         },
         "revealedBy": "foundation-and-earth/aurora"
+      },
+      {
+        "text": "Its sun, which Earthpeople call Tau Ceti, is a little smaller and cooler than theirs, and its light looks orange to a newcomer.",
+        "revealedBy": "the-robots-of-dawn/interviews-on-aurora",
+        "topic": "sky"
+      },
+      {
+        "text": "It turns faster than Earth: a day is 22.3 old hours, split into ten Auroran hours.",
+        "revealedBy": "the-robots-of-dawn/interviews-on-aurora",
+        "topic": "sky"
+      },
+      {
+        "text": "It has no moon. It is the innermost of three small planets, with two gas giants farther out.",
+        "revealedBy": "foundation-and-earth/aurora",
+        "topic": "sky"
+      },
+      {
+        "text": "Twenty thousand years after its people left, it looks moth-eaten from the air: patchy forest and grass, small deserts, bare mountains. Under the orange sun, noon feels like late afternoon.",
+        "from": {
+          "era": "FE",
+          "year": 498,
+          "approx": true
+        },
+        "revealedBy": "foundation-and-earth/aurora",
+        "topic": "sky"
       }
-    ]
+    ],
+    "sky": {
+      "star": "orange",
+      "starName": "Tau Ceti",
+      "revealedBy": "the-robots-of-dawn/interviews-on-aurora"
+    }
   },
   {
     "id": "solaria",
@@ -131,8 +207,37 @@
       {
         "text": "The Solarians did not die out. They went underground and changed themselves.",
         "revealedBy": "foundation-and-earth/solaria"
+      },
+      {
+        "text": "Its sun shines with a harsh white light.",
+        "revealedBy": "the-naked-sun/summons-to-solaria",
+        "topic": "sky"
+      },
+      {
+        "text": "Nexon, the world it was first settled from, is only about two parsecs away: the closest pair of inhabited worlds.",
+        "revealedBy": "the-naked-sun/face-to-face",
+        "topic": "sky"
+      },
+      {
+        "text": "A day is nearly six hours longer than Aurora's, so its nights are long and cold.",
+        "revealedBy": "robots-and-empire/the-empty-world",
+        "topic": "sky"
+      },
+      {
+        "text": "From orbit: one warm ocean round the middle and two polar seas, green land with no deserts, and no city lights at night.",
+        "from": {
+          "era": "FE",
+          "year": 498,
+          "approx": true
+        },
+        "revealedBy": "foundation-and-earth/solaria",
+        "topic": "sky"
       }
-    ]
+    ],
+    "sky": {
+      "star": "white",
+      "revealedBy": "the-naked-sun/summons-to-solaria"
+    }
   },
   {
     "id": "hesperus",
@@ -201,8 +306,27 @@
         "text": "Its legends point to a first settler named Benbally: Comporellon may be what became of Baleyworld.",
         "ooc": "The identification is a strong hint, not a certainty.",
         "revealedBy": "foundation-and-earth/comporellon"
+      },
+      {
+        "text": "Its sun is cooler than Terminus's and plainly orange. It looks bigger in the sky but stays low and gives little warmth, and the wind is icy.",
+        "revealedBy": "foundation-and-earth/comporellon",
+        "topic": "sky"
+      },
+      {
+        "text": "Tilted 21 degrees, with broad white polar caps, it sits on the edge of an ice age.",
+        "revealedBy": "foundation-and-earth/comporellon",
+        "topic": "sky"
+      },
+      {
+        "text": "A gas giant in its system, Gallia, is soft orange with pale stripes and wide, bright rings.",
+        "revealedBy": "foundation-and-earth/comporellon",
+        "topic": "sky"
       }
-    ]
+    ],
+    "sky": {
+      "star": "orange",
+      "revealedBy": "foundation-and-earth/comporellon"
+    }
   },
   {
     "id": "melpomenia",
@@ -216,8 +340,22 @@
       {
         "text": "A Spacer world with a thin, dead atmosphere, abandoned for twenty thousand years.",
         "revealedBy": "foundation-and-earth/melpomenia"
+      },
+      {
+        "text": "Its air is a hundredth as thick as Terminus's and it has no ocean: cold at night, scorching and bright with ultraviolet by day, under a purplish sky at dawn.",
+        "revealedBy": "foundation-and-earth/melpomenia",
+        "topic": "sky"
+      },
+      {
+        "text": "A huge pale-yellow gas giant, almost a small star, with thin rings and two large moons, shares its system.",
+        "revealedBy": "foundation-and-earth/melpomenia",
+        "topic": "sky"
       }
     ],
+    "sky": {
+      "star": "yellow",
+      "revealedBy": "foundation-and-earth/melpomenia"
+    },
     "from": {
       "era": "AD",
       "year": 2300,
@@ -236,8 +374,28 @@
       {
         "text": "A small inhabited ocean world orbiting Alpha Centauri, settled from Earth late in its history.",
         "revealedBy": "foundation-and-earth/alpha"
+      },
+      {
+        "text": "Its sun is a yellow-white G2 star a shade heavier than Terminus's. An orange companion shines as a brilliant evening star, bright enough to see by day.",
+        "revealedBy": "foundation-and-earth/alpha",
+        "topic": "sky"
+      },
+      {
+        "text": "It is the second of four small planets: mostly ocean under cloud, with one green island, New Earth, kept clear by weather control.",
+        "revealedBy": "foundation-and-earth/alpha",
+        "topic": "sky"
+      },
+      {
+        "text": "In its night sky Cassiopeia is plain to see; its lowest, brightest star, about a parsec away, is the nearest sun of all.",
+        "revealedBy": "foundation-and-earth/alpha",
+        "topic": "sky"
       }
-    ]
+    ],
+    "sky": {
+      "star": "yellow",
+      "starName": "Alpha",
+      "revealedBy": "foundation-and-earth/alpha"
+    }
   },
   {
     "id": "rhodia",
