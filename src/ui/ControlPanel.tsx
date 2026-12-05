@@ -8,8 +8,7 @@ export function ControlPanel() {
   const setEffects = useAtlas((s) => s.setEffects);
 
   return (
-    <nav className="controls panel" aria-label="Viewport controls">
-      <h2 className="panel__label">Viewport</h2>
+    <nav className="controls hud-plate" aria-label="Viewport controls">
       <ul className="preset-list">
         {cameraPresets.map((p) => {
           const active = p.id === presetId;
@@ -19,29 +18,28 @@ export function ControlPanel() {
                 type="button"
                 className={`brass-button${active ? ' is-active' : ''}`}
                 aria-pressed={active}
+                title={p.caption}
                 onClick={() => goToPreset(p.id)}
               >
                 <span className={`lamp${active ? ' lamp--on' : ''}`} aria-hidden="true" />
-                <span className="brass-button__text">
-                  <span className="brass-button__label">{p.label}</span>
-                  <span className="brass-button__caption">{p.caption}</span>
-                </span>
+                {p.label}
               </button>
             </li>
           );
         })}
       </ul>
-
-      <h2 className="panel__label">Display</h2>
-      <label className="toggle">
-        <input type="checkbox" checked={effects} onChange={(e) => setEffects(e.target.checked)} />
+      <label className="toggle" title="Bloom, film grain and scanlines">
+        <input
+          type="checkbox"
+          aria-label="Glow and grain effects"
+          checked={effects}
+          onChange={(e) => setEffects(e.target.checked)}
+        />
         <span className="toggle__track" aria-hidden="true">
           <span className="toggle__lever" />
         </span>
-        <span className="toggle__text">Glow &amp; grain</span>
+        <span className="toggle__text">Glow</span>
       </label>
-
-      <p className="controls__hint">Drag to orbit · scroll to zoom · right-drag to pan</p>
     </nav>
   );
 }

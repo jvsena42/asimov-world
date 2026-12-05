@@ -8,10 +8,10 @@ const CURRENT_ERA = 1;
 
 export function Chronometer() {
   return (
-    <footer className="chronometer panel" aria-label="Chronometer (not yet active)">
+    <footer className="chronometer hud-plate" aria-label="Chronometer (not yet active)">
       <div className="nixie" aria-label={`Year ${PLACEHOLDER_YEAR} G.E.`}>
         {PLACEHOLDER_YEAR.split('').map((d, i) => (
-          <span key={i} className="nixie__tube">
+          <span key={i} className="nixie__tube" aria-hidden="true">
             {d}
           </span>
         ))}
@@ -26,8 +26,11 @@ export function Chronometer() {
       <div className="tape">
         <div className="tape__scale" aria-hidden="true" />
         <div className="tape__needle" aria-hidden="true" />
-        <span className="tape__status">Chronometer calibrating — time travel arrives in M3</span>
+        <span className="tape__status">Calibrating · time travel arrives in M3</span>
       </div>
+      <p className="fan-note">
+        Non-commercial fan project. All text is original; Isaac Asimov’s works belong to their rights holders.
+      </p>
     </footer>
   );
 }

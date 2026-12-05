@@ -5,24 +5,26 @@ import { ControlPanel } from './ui/ControlPanel';
 import { EncyclopediaPanel } from './ui/EncyclopediaPanel';
 import { Header } from './ui/Header';
 
+/**
+ * The galaxy fills the screen; every control floats above it as a compact overlay
+ * (the HUD), so the 3D view always has the most space.
+ */
 export function App() {
   const effects = useAtlas((s) => s.effects);
 
   return (
     <div className={`app${effects ? ' has-effects' : ''}`}>
-      <Header />
-      <ControlPanel />
       <main className="viewport">
-        <div className="viewport__screen">
-          <GalaxyScene />
-        </div>
+        <GalaxyScene />
       </main>
-      <EncyclopediaPanel />
-      <Chronometer />
-      <p className="fan-note">
-        A non-commercial fan project. All text is original; Isaac Asimov’s works belong to their rights
-        holders.
-      </p>
+      <div className="hud">
+        <div className="hud__top-left">
+          <Header />
+          <ControlPanel />
+        </div>
+        <EncyclopediaPanel />
+        <Chronometer />
+      </div>
     </div>
   );
 }
