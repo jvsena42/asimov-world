@@ -106,6 +106,9 @@ becomes a bottom sheet above the chronometer.
   star's colour and puts small moon dots round it; the encyclopedia shows a _Sun and sky_ section
   with a colour swatch and the sky facts (facets with `topic: 'sky'`). Every one was checked against
   the novels' text and is written in our own words.
+- On desktop, **double-clicking** a spot on the map glides the view so that spot of the galactic plane
+  is in the middle, keeping the zoom and angle; dragging orbits as before. A click above the horizon
+  does nothing, and a click near it stops at the Galaxy's edge. Phones keep their own double-tap zoom.
 - Keyboard and screen-reader route to the map: a **Worlds** menu lists every world on the map at the
   current date (and spoiler horizon) and flies to it. The canvas itself is labelled as an image.
 - The 3D scene and the post-processing effects load as separate chunks, so the instrument panel
