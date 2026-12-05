@@ -256,7 +256,7 @@ input {
   position: absolute;
   top: var(--space-md);
   right: var(--space-md);
-  bottom: 76px; /* clear the chronometer */
+  bottom: 112px; /* clear the chronometer */
   width: min(340px, calc(100% - 2 * var(--space-md)));
   display: flex;
   align-items: flex-start;
@@ -476,11 +476,74 @@ input {
   color: var(--color-paper);
 }
 
-.tape {
+.nixie__tube.is-off {
+  color: transparent;
+  text-shadow: none;
+}
+
+.play-button {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  justify-content: center;
+  font-size: 0.8rem;
+  letter-spacing: 0;
+}
+
+.dial {
   position: relative;
   flex: 1;
   min-width: 120px;
-  height: 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* Book bands: one thin bar per book across its time span, packed into lanes. */
+.bands {
+  position: relative;
+}
+.band {
+  position: absolute;
+  height: 7px;
+  padding: 0;
+  cursor: pointer;
+  border: none;
+  border-radius: 4px;
+  background: var(--band-color);
+  opacity: 0.75;
+  box-shadow: 0 0 4px color-mix(in srgb, var(--band-color) 60%, transparent);
+}
+.band:hover,
+.band:focus-visible,
+.band.is-open {
+  opacity: 1;
+  outline: 1px solid var(--color-filament);
+  outline-offset: 1px;
+}
+.band.is-flagged {
+  background: repeating-linear-gradient(90deg, var(--band-color) 0 4px, transparent 4px 6px);
+}
+.band--robots,
+.parts-card--robots {
+  --band-color: var(--color-series-robots);
+}
+.band--empire,
+.parts-card--empire {
+  --band-color: var(--color-series-empire);
+}
+.band--foundation,
+.parts-card--foundation {
+  --band-color: var(--color-series-foundation);
+}
+.band--bridge,
+.parts-card--bridge {
+  --band-color: var(--color-series-bridge);
+}
+
+.tape {
+  position: relative;
+  height: 40px;
   border-radius: var(--radius-button);
   overflow: hidden;
   background: linear-gradient(
@@ -499,29 +562,148 @@ input {
       no-repeat,
     repeating-linear-gradient(90deg, var(--color-paper-ink) 0 2px, transparent 2px 50px) 0 0 / 100% 13px
       no-repeat;
+  opacity: 0.4;
+}
+.tape__segment {
+  position: absolute;
+  top: 12px;
+  padding-left: 4px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border-left: 2px solid var(--color-paper-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-paper-ink);
   opacity: 0.55;
+}
+.tape__segment:first-of-type {
+  border-left: none;
+}
+.tape__segment.is-current {
+  opacity: 1;
+  color: var(--color-pulp-red);
 }
 .tape__needle {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 50%;
   width: 2px;
+  margin-left: -1px;
   background: var(--color-pulp-red);
   box-shadow: 0 0 4px var(--color-pulp-red);
+  pointer-events: none;
 }
 .tape__status {
   position: absolute;
   left: var(--space-sm);
-  bottom: 3px;
+  bottom: 1px;
   font-size: 0.65rem;
   color: var(--color-paper-ink);
-  background: var(--color-paper);
   padding: 0 4px;
   max-width: calc(100% - 2 * var(--space-sm));
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+  pointer-events: none;
+}
+/* The real control: an invisible range input over the whole tape. */
+.tape__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+.tape:has(.tape__input:focus-visible) {
+  outline: 2px solid var(--color-filament);
+  outline-offset: 2px;
+}
+
+/* Parts of the open book, above the chronometer. */
+.parts-card {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + var(--space-sm));
+  width: min(560px, 100%);
+  padding: var(--space-sm) var(--space-md) var(--space-md);
+  color: var(--color-paper-ink);
+  background: var(--color-paper);
+  border-top: 5px solid var(--band-color);
+  border-radius: var(--radius-button);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+}
+.parts-card__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+.parts-card__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: normal;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.parts-card__meta {
+  flex: 1;
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+.parts-card__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.part-chip {
+  display: grid;
+  padding: 3px 8px;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: var(--color-paper-ink);
+  background: var(--color-paper-shade);
+  border: 1px solid transparent;
+  border-radius: var(--radius-button);
+}
+.part-chip:hover,
+.part-chip:focus-visible {
+  border-color: var(--color-paper-ink);
+}
+.part-chip.is-open {
+  color: var(--color-paper);
+  background: var(--color-paper-ink);
+}
+.part-chip__title {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.part-chip__date {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  opacity: 0.75;
+}
+.parts-card__summary {
+  margin-top: var(--space-sm);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+.parts-card__summary p {
+  margin: 0 0 4px;
+}
+.parts-card__where {
+  font-size: 0.7rem;
+  color: var(--color-pulp-red);
 }
 
 .fan-note {
@@ -560,9 +742,9 @@ input {
     top: auto;
     left: var(--space-md);
     right: var(--space-md);
-    bottom: 104px;
+    bottom: 176px;
     width: auto;
-    height: 45%;
+    height: 40%;
     align-items: flex-end; /* a short entry sits on the chronometer like a sheet */
   }
 
@@ -573,6 +755,16 @@ input {
   .fan-note {
     flex-basis: 100%;
     text-align: center;
+  }
+  .tape__segment:not(.is-current) {
+    color: transparent;
+  }
+  .parts-card {
+    width: 100%;
+  }
+  /* One sheet at a time on a phone: an open book hides the entry. */
+  .hud:has(.parts-card) .encyclopedia {
+    display: none;
   }
 }
 
