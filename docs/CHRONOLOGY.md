@@ -68,7 +68,10 @@ and in _Forward the Foundation_ Santanni lies on the far side of the core from T
 rim.
 
 Only worlds the books tie to Earth are drawn near Sol: Alpha Centauri, the Spacer worlds (Aurora,
-Solaria, Melpomenia, Hesperus), Baleyworld and Comporellon. The Horsehead Nebula is drawn about 650 parsecs
+Solaria, Nexon, Euterpe, Melpomenia, Hesperus), Baleyworld and Comporellon. Nexon is two parsecs from
+Solaria (_The Naked Sun_); Euterpe, the rain-forest world of _Robots and Empire_, has no position in
+the text. Baleyworld is shown only from its founding to the start of the Empire; after that
+Comporellon, which may be the same world, takes its place. The Horsehead Nebula is drawn about 650 parsecs
 from Sol (the real one is about 400), and the Nebular Kingdoms 1,200 to 1,500 parsecs out, on its far
 side. Sayshell and Gaia used to be drawn in Sol's neighbourhood; the
 books do not place them there, so they now sit in empty parts of the disc and are marked speculative.
