@@ -31,12 +31,15 @@ describe('data integrity', () => {
   it('resolves every revealedBy gate', () => {
     const gates: [string, string][] = [];
     for (const w of atlas.worlds) {
-      gates.push([w.id, w.revealedBy], ...w.facets.map((f) => [w.id, f.revealedBy] as [string, string]));
+      gates.push(
+        [w.id, w.revealedBy],
+        ...w.facets.flatMap((f) => f.revealedBy.map((g) => [w.id, g] as [string, string])),
+      );
     }
     for (const c of atlas.characters) {
       gates.push(
         [c.id, c.revealedBy],
-        ...c.facets.map((f) => [c.id, f.revealedBy] as [string, string]),
+        ...c.facets.flatMap((f) => f.revealedBy.map((g) => [c.id, g] as [string, string])),
         ...c.aliases.map((a) => [c.id, a.revealedBy] as [string, string]),
       );
     }

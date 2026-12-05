@@ -10,7 +10,12 @@
     "facets": [
       {
         "text": "Third planet of Sol and, by most accounts, the world where humanity began.",
-        "revealedBy": "i-robot/robbie"
+        "revealedBy": [
+          "i-robot/robbie",
+          "the-caves-of-steel/a-murder-in-spacetown",
+          "pebble-in-the-sky/the-stranger",
+          "foundations-edge/exile-from-terminus"
+        ]
       },
       {
         "text": "Its people live packed into vast enclosed Cities and fear the open sky.",
@@ -74,7 +79,12 @@
     "facets": [
       {
         "text": "The first and strongest of the Spacer worlds, orbiting Tau Ceti. Its people live for centuries in a world run by robots.",
-        "revealedBy": "the-caves-of-steel/a-murder-in-spacetown"
+        "revealedBy": [
+          "the-caves-of-steel/a-murder-in-spacetown",
+          "mother-earth/mother-earth",
+          "the-robots-of-dawn/a-robots-death",
+          "foundation-and-earth/aurora"
+        ]
       },
       {
         "text": "Abandoned by its people; its cities are ruins and its robots are long gone.",
@@ -103,7 +113,11 @@
     "facets": [
       {
         "text": "The last Spacer world to be settled. A few thousand people live on huge estates and almost never meet in person.",
-        "revealedBy": "the-naked-sun/summons-to-solaria"
+        "revealedBy": [
+          "the-naked-sun/summons-to-solaria",
+          "robots-and-empire/the-empty-world",
+          "foundation-and-earth/solaria"
+        ]
       },
       {
         "text": "Its people vanished from the Galaxy's view, and the world was left to its robots.",
@@ -351,7 +365,13 @@
     "facets": [
       {
         "text": "Capital of the Galactic Empire, near the Galaxy's centre. Its whole land surface is one city of forty billion people.",
-        "revealedBy": "the-currents-of-space/the-man-without-a-memory"
+        "revealedBy": [
+          "the-currents-of-space/the-man-without-a-memory",
+          "pebble-in-the-sky/the-archaeologist",
+          "prelude-to-foundation/the-arrival",
+          "foundation/the-psychohistorians",
+          "blind-alley/blind-alley"
+        ]
       },
       {
         "text": "At its height it houses the Imperial Library and the Galactic University.",
@@ -364,7 +384,7 @@
           "year": 270,
           "approx": true
         },
-        "revealedBy": "prelude-to-foundation/the-arrival"
+        "revealedBy": ["prelude-to-foundation/the-arrival", "foundation/the-psychohistorians"]
       },
       {
         "text": "Sacked, its metal skin stripped away; its few survivors farm the ruins.",
@@ -484,7 +504,12 @@
     "facets": [
       {
         "text": "A small planet with no metals at the very edge of the Galaxy, chosen by Seldon for his Foundation.",
-        "revealedBy": "foundation/the-psychohistorians"
+        "revealedBy": [
+          "foundation/the-psychohistorians",
+          "foundation-and-empire/the-general",
+          "second-foundation/search-by-the-foundation",
+          "foundations-edge/exile-from-terminus"
+        ]
       },
       {
         "text": "Capital of the Foundation, and of its growing federation of worlds.",
@@ -492,7 +517,12 @@
           "era": "FE",
           "year": 1
         },
-        "revealedBy": "foundation/the-mayors"
+        "revealedBy": [
+          "foundation/the-mayors",
+          "foundation-and-empire/the-general",
+          "second-foundation/search-by-the-foundation",
+          "foundations-edge/exile-from-terminus"
+        ]
       }
     ]
   },
@@ -605,7 +635,7 @@
     "facets": [
       {
         "text": "A pleasure world, built to entertain the Galaxy's rich.",
-        "revealedBy": "foundation-and-empire/the-mule"
+        "revealedBy": ["foundation-and-empire/the-mule", "second-foundation/search-by-the-mule"]
       },
       {
         "text": "The Mule's capital, then the seat of his successors.",

@@ -31,7 +31,7 @@
     "facets": [
       {
         "text": "Robopsychologist of U.S. Robots and Mechanical Men, born the year the company was founded. Cold with people and fiercely loyal to robots, she shaped the first half-century of robotics.",
-        "revealedBy": "i-robot/robbie"
+        "revealedBy": ["i-robot/robbie", "robot-dreams/robot-dreams"]
       },
       {
         "text": "Her retirement interview frames the collected history of the early robots.",
@@ -200,7 +200,11 @@
     "facets": [
       {
         "text": "A New York plainclothes detective, raised in the enclosed Cities and afraid of open sky, who solves three murders that shape the future of Earth and the Spacer worlds.",
-        "revealedBy": "the-caves-of-steel/a-murder-in-spacetown"
+        "revealedBy": [
+          "the-caves-of-steel/a-murder-in-spacetown",
+          "the-naked-sun/summons-to-solaria",
+          "the-robots-of-dawn/a-robots-death"
+        ]
       },
       {
         "text": "Baley comes to believe that Earth's people must leave the Cities and settle the stars again.",
@@ -230,7 +234,12 @@
     "facets": [
       {
         "text": "A humaniform robot built on Aurora, indistinguishable from a man, assigned as Elijah Baley's partner.",
-        "revealedBy": "the-caves-of-steel/a-murder-in-spacetown"
+        "revealedBy": [
+          "the-caves-of-steel/a-murder-in-spacetown",
+          "the-naked-sun/summons-to-solaria",
+          "the-robots-of-dawn/a-robots-death",
+          "robots-and-empire/gladias-inheritance"
+        ]
       },
       {
         "text": "After Giskard's end, Daneel inherits his mental powers and his burden: to protect humanity as a whole.",
@@ -262,7 +271,7 @@
     "facets": [
       {
         "text": "Auroran roboticist, the greatest of his age and designer of humaniform robots, who wants Earth's people to expand into space.",
-        "revealedBy": "the-caves-of-steel/a-murder-in-spacetown"
+        "revealedBy": ["the-caves-of-steel/a-murder-in-spacetown", "the-robots-of-dawn/a-robots-death"]
       },
       {
         "text": "Dies of old age; his estate and his robots pass to Gladia.",
@@ -290,7 +299,11 @@
     "facets": [
       {
         "text": "Born on Solaria, where people almost never meet in person. She leaves for Aurora and lives there for centuries.",
-        "revealedBy": "the-naked-sun/a-world-of-viewing"
+        "revealedBy": [
+          "the-naked-sun/a-world-of-viewing",
+          "the-robots-of-dawn/a-robots-death",
+          "robots-and-empire/gladias-inheritance"
+        ]
       },
       {
         "text": "Late in her long life, she speaks for peace between Spacers and Settlers.",
@@ -306,7 +319,7 @@
     "facets": [
       {
         "text": "An old, ordinary-looking robot of Han Fastolfe's household.",
-        "revealedBy": "the-robots-of-dawn/a-robots-death"
+        "revealedBy": ["the-robots-of-dawn/a-robots-death", "robots-and-empire/gladias-inheritance"]
       },
       {
         "text": "Giskard can sense and adjust human minds, a power he keeps secret.",
@@ -326,7 +339,7 @@
     "facets": [
       {
         "text": "Head of Aurora's Robotics Institute and Fastolfe's political rival, determined that the Spacers, not Earth, should own the Galaxy.",
-        "revealedBy": "the-robots-of-dawn/a-robots-death"
+        "revealedBy": ["the-robots-of-dawn/a-robots-death", "robots-and-empire/gladias-inheritance"]
       }
     ]
   },
@@ -598,7 +611,7 @@
     "facets": [
       {
         "text": "A mathematician from Helicon who proved that the future of very large populations can, in principle, be predicted. He called the science psychohistory.",
-        "revealedBy": "prelude-to-foundation/the-arrival"
+        "revealedBy": ["prelude-to-foundation/the-arrival", "foundation/the-psychohistorians"]
       },
       {
         "text": "First Minister to Emperor Cleon I for ten years.",
@@ -615,7 +628,11 @@
       },
       {
         "text": "His recorded image appears in the Time Vault on Terminus at each crisis the Plan foresaw.",
-        "revealedBy": "foundation/the-encyclopedists"
+        "revealedBy": [
+          "foundation/the-encyclopedists",
+          "foundation-and-empire/the-general",
+          "foundation-and-empire/the-mule"
+        ]
       }
     ]
   },
@@ -627,7 +644,7 @@
     "facets": [
       {
         "text": "Last of the Entun emperors, remembered as the last Emperor to rule a Galaxy at peace.",
-        "revealedBy": "prelude-to-foundation/the-arrival"
+        "revealedBy": ["prelude-to-foundation/the-arrival", "forward-the-foundation/eto-demerzel"]
       }
     ]
   },
@@ -677,7 +694,7 @@
     "facets": [
       {
         "text": "A historian at Streeling University, assigned to protect Seldon. She later becomes his wife.",
-        "revealedBy": "prelude-to-foundation/streeling-and-upperside"
+        "revealedBy": ["prelude-to-foundation/streeling-and-upperside", "forward-the-foundation/eto-demerzel"]
       },
       {
         "text": "Dors is a humaniform robot.",
@@ -694,7 +711,7 @@
     "facets": [
       {
         "text": "A street boy from Dahl whom Seldon and Dors adopt.",
-        "revealedBy": "prelude-to-foundation/dahl"
+        "revealedBy": ["prelude-to-foundation/dahl", "forward-the-foundation/eto-demerzel"]
       },
       {
         "text": "Father of Wanda Seldon.",
@@ -710,7 +727,7 @@
     "facets": [
       {
         "text": "A heat-sink worker from Dahl with a natural genius for mathematics, who becomes Seldon's closest collaborator on psychohistory.",
-        "revealedBy": "prelude-to-foundation/dahl"
+        "revealedBy": ["prelude-to-foundation/dahl", "forward-the-foundation/eto-demerzel"]
       }
     ]
   },
@@ -988,11 +1005,11 @@
     "facets": [
       {
         "text": "A conqueror who appeared from nowhere, took Kalgan without a shot and then the Foundation itself. He was not foreseen by the Plan.",
-        "revealedBy": "foundation-and-empire/the-mule"
+        "revealedBy": ["foundation-and-empire/the-mule", "second-foundation/search-by-the-mule"]
       },
       {
         "text": "A mutant who can change the emotions of others: he does not defeat his enemies, he converts them.",
-        "revealedBy": "foundation-and-empire/the-mule"
+        "revealedBy": ["foundation-and-empire/the-mule", "second-foundation/search-by-the-mule"]
       },
       {
         "text": "Ruler of the Union of Worlds, about a tenth of the Galaxy, from Kalgan.",
@@ -1062,7 +1079,7 @@
       },
       {
         "text": "Converted by the Mule, he becomes his most loyal general.",
-        "revealedBy": "foundation-and-empire/the-mule"
+        "revealedBy": ["foundation-and-empire/the-mule", "second-foundation/search-by-the-mule"]
       }
     ]
   },
@@ -1206,7 +1223,7 @@
     "facets": [
       {
         "text": "A Councilman of Terminus with an intuition that is almost always right.",
-        "revealedBy": "foundations-edge/exile-from-terminus"
+        "revealedBy": ["foundations-edge/exile-from-terminus", "foundation-and-earth/gaia"]
       },
       {
         "text": "At Gaia he chooses the future of the Galaxy, and then sets out to learn why.",
@@ -1222,7 +1239,7 @@
     "facets": [
       {
         "text": "A gentle historian of myths whose life's work is the search for the origin of humanity.",
-        "revealedBy": "foundations-edge/exile-from-terminus"
+        "revealedBy": ["foundations-edge/exile-from-terminus", "foundation-and-earth/gaia"]
       }
     ]
   },
@@ -1286,7 +1303,7 @@
     "facets": [
       {
         "text": "A young woman of Gaia, and Gaia itself, since every person, stone and tree there shares one mind.",
-        "revealedBy": "foundations-edge/gaia"
+        "revealedBy": ["foundations-edge/gaia", "foundation-and-earth/gaia"]
       }
     ]
   },
