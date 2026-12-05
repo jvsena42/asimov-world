@@ -40,6 +40,11 @@ interface AtlasState {
   noticeDismissed: boolean;
   shelfOpen: boolean;
 
+  /** Thread being toured, the current stop, and whether the tour advances by itself. */
+  threadId: string | null;
+  stopIndex: number;
+  touring: boolean;
+
   goToPreset(id: string): void;
   clearPreset(): void;
   select(id: string | null): void;
@@ -59,6 +64,11 @@ interface AtlasState {
   setReadingOrder(id: ReadingOrderId): void;
   dismissNotice(): void;
   setShelfOpen(open: boolean): void;
+  /** Start a thread's tour (or end it with `null`). */
+  startThread(id: string | null): void;
+  /** Show one stop: its date and its world. */
+  showStop(index: number, t: number, worldId: string): void;
+  setTouring(on: boolean): void;
 }
 
 export const useAtlas = create<AtlasState>()(
@@ -81,6 +91,9 @@ export const useAtlas = create<AtlasState>()(
       readingOrder: 'asimov',
       noticeDismissed: false,
       shelfOpen: false,
+      threadId: null,
+      stopIndex: 0,
+      touring: false,
 
       goToPreset: (id) => set((s) => ({ presetId: id, presetNonce: s.presetNonce + 1 })),
       clearPreset: () => set({ presetId: null }),
@@ -104,6 +117,9 @@ export const useAtlas = create<AtlasState>()(
           return {
             partId: part.id,
             bookId: part.book.id,
+            // Opening a part ends any tour.
+            threadId: null,
+            touring: false,
             t: part.t0,
             playing: false,
             selectedId: world,
@@ -119,6 +135,23 @@ export const useAtlas = create<AtlasState>()(
       setReadingOrder: (readingOrder) => set({ readingOrder }),
       dismissNotice: () => set({ noticeDismissed: true }),
       setShelfOpen: (shelfOpen) => set({ shelfOpen }),
+      startThread: (id) =>
+        set(
+          id
+            ? { threadId: id, stopIndex: 0, touring: false, bookId: null, partId: null, playing: false }
+            : { threadId: null, touring: false },
+        ),
+      showStop: (index, t, worldId) =>
+        set((s) => ({
+          stopIndex: index,
+          t,
+          playing: false,
+          partId: null,
+          presetId: null,
+          focusWorldId: worldId,
+          focusNonce: s.focusNonce + 1,
+        })),
+      setTouring: (touring) => set({ touring }),
       flyTo: (worldId) =>
         set((s) => ({ presetId: null, focusWorldId: worldId, focusNonce: s.focusNonce + 1 })),
     }),
