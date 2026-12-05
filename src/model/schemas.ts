@@ -28,6 +28,14 @@ const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'ids are kebab-case');
 export const PartId = z.string().regex(/^[a-z0-9-]+\/[a-z0-9-]+$/, 'part ids are "book/part"');
 export type PartId = z.infer<typeof PartId>;
 
+/**
+ * One part, or several: a fact many books mention is revealed by whichever the reader
+ * reaches first. Always normalised to a list.
+ */
+export const Reveal = z
+  .union([PartId, z.array(PartId).min(1)])
+  .transform((v) => (Array.isArray(v) ? v : [v]));
+
 export const Facet = z.object({
   /** Original text in the in-universe encyclopedia voice. */
   text: z.string().min(1),
@@ -36,7 +44,7 @@ export const Facet = z.object({
   /** When the fact is true in-universe. Omitted = always. */
   from: DateRef.optional(),
   to: DateRef.optional(),
-  revealedBy: PartId,
+  revealedBy: Reveal,
 });
 export type Facet = z.infer<typeof Facet>;
 

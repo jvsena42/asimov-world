@@ -3,6 +3,7 @@ import { useAtlas } from '../state/store';
 import { atlas, type PartInfo } from '../model/atlas';
 import { eraLabel, formatDate, fromT } from '../model/chronology';
 import type { Book, Era } from '../model/schemas';
+import { useGate } from '../state/useGate';
 import {
   bookSpan,
   defaultSegments,
@@ -69,8 +70,10 @@ function usePlayback() {
 function PartsCard({ book, onClose }: { book: Book; onClose: () => void }) {
   const partId = useAtlas((s) => s.partId);
   const openPart = useAtlas((s) => s.openPart);
+  const setT = useAtlas((s) => s.setT);
+  const gate = useGate();
   const parts = atlas.parts.filter((p) => p.book.id === book.id);
-  const open = parts.find((p) => p.id === partId);
+  const open = parts.find((p) => p.id === partId && gate(p.id));
 
   return (
     <section className={`parts-card parts-card--${book.series}`} aria-label={`Parts of ${book.title}`}>
@@ -85,19 +88,37 @@ function PartsCard({ book, onClose }: { book: Book; onClose: () => void }) {
         </button>
       </header>
       <ol className="parts-card__list">
-        {parts.map((p) => (
-          <li key={p.id}>
-            <button
-              type="button"
-              className={`part-chip${p.id === partId ? ' is-open' : ''}`}
-              aria-pressed={p.id === partId}
-              onClick={() => openPart(p.id)}
-            >
-              <span className="part-chip__title">{p.title}</span>
-              <span className="part-chip__date">{formatDate(p.start)}</span>
-            </button>
-          </li>
-        ))}
+        {parts.map((p, i) =>
+          gate(p.id) ? (
+            <li key={p.id}>
+              <button
+                type="button"
+                className={`part-chip${p.id === partId ? ' is-open' : ''}`}
+                aria-pressed={p.id === partId}
+                onClick={() => openPart(p.id)}
+              >
+                <span className="part-chip__title">{p.title}</span>
+                <span className="part-chip__date">{formatDate(p.start)}</span>
+              </button>
+            </li>
+          ) : (
+            // Beyond the spoiler horizon: only the date, so the slider can still go there.
+            <li key={p.id}>
+              <button
+                type="button"
+                className="part-chip is-locked"
+                aria-label={`Unread part ${i + 1}, go to its date`}
+                onClick={() => {
+                  openPart(null);
+                  setT(p.t0);
+                }}
+              >
+                <span className="part-chip__title">Part {i + 1} · unread</span>
+                <span className="part-chip__date">{formatDate(p.start)}</span>
+              </button>
+            </li>
+          ),
+        )}
       </ol>
       {open && <PartSummary part={open} />}
     </section>
@@ -126,6 +147,7 @@ export function Chronometer() {
   const setPlaying = useAtlas((s) => s.setPlaying);
   const openPart = useAtlas((s) => s.openPart);
   const bookId = useAtlas((s) => s.bookId);
+  const gate = useGate();
   const openBook = useAtlas((s) => s.openBook);
   const book = bookId ? atlas.bookById.get(bookId) : undefined;
 
@@ -135,9 +157,14 @@ export function Chronometer() {
   const segment = segmentAt(scale, t);
   const now = useMemo(() => partsAt(atlas, t, 1), [t]);
   const status = now.length
-    ? now
+    ? [
+        ...new Set(
+          now.map((p) =>
+            p.book.parts.length > 1 && gate(p.id) ? `${p.book.title}: ${p.title}` : p.book.title,
+          ),
+        ),
+      ]
         .slice(0, 2)
-        .map((p) => (p.book.parts.length > 1 ? `${p.book.title}: ${p.title}` : p.book.title))
         .join(' · ')
     : 'No book is set in this year';
 
@@ -191,7 +218,11 @@ export function Chronometer() {
                 onClick={() => {
                   if (b.book.id === bookId) return openBook(null);
                   const first = atlas.parts.find((p) => p.book.id === b.book.id);
-                  if (first) openPart(first.id);
+                  if (!first) return;
+                  if (gate(first.id)) return openPart(first.id);
+                  openPart(null);
+                  openBook(b.book.id);
+                  setT(first.t0);
                 }}
               />
             )),
