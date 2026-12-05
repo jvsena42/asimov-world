@@ -7,6 +7,17 @@ beyond the books you've read.
 
 Retrofuturistic style. Web first, VR second.
 
-See [docs/DESIGN.md](docs/DESIGN.md) for the design.
+**Live site:** https://jvsena42.github.io/asimov-world/ (published from `main`)
 
-*A non-commercial fan project. All text is original; Asimov's works remain the property of their rights holders.*
+See [docs/DESIGN.md](docs/DESIGN.md) for the design and [CONTRIBUTING.md](CONTRIBUTING.md) for code and git rules.
+
+## Run it locally
+
+```bash
+npm ci
+npm run dev
+```
+
+`npm run check` runs everything CI runs (format, lint, typecheck, tests, build).
+
+_A non-commercial fan project. All text is original; Asimov's works remain the property of their rights holders._
