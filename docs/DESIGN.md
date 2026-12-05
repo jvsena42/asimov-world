@@ -311,6 +311,25 @@ all dates convert.
 | M7 ✓ | Overlays and polish | polity overlays, retro effects, sound, accessibility, deploy                         |
 | v2   | VR                  | WebXR mode: stand inside the galaxy, a physical chronometer lever, the tour narrated |
 
+### v2 preview (shipped early)
+
+A first WebXR mode is in place (`src/xr/`, using `@react-three/xr`):
+
+- **Enter VR · preview** appears only when the browser reports `immersive-vr` support.
+- The viewer stands just above the galactic plane outside the Sol neighbourhood, facing the core, at
+  1 galaxy unit per metre. The same markers, realms, routes and threads are drawn; they were built
+  in-scene from the start so that they would work here.
+- Point at a world and pull the trigger to select it. A plate that follows the head shows the date and
+  the selected world's current entry, because the DOM panels are not visible in a headset.
+- The right thumbstick scrubs time, like the chronometer.
+- The orbit camera and post-processing are switched off inside a session.
+- Not yet: the physical chronometer lever, narrated tours, and in-headset shelf and spoiler settings
+  (the current settings apply). The headset emulator bundled with the library is stubbed out of the
+  build to keep the site small.
+
+This has only been checked without a headset (the button and the normal view); it needs a test on a
+real device.
+
 ## 10. Decisions and open questions
 
 ### Decided
