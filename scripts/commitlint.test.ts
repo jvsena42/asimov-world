@@ -34,6 +34,11 @@ describe('commitlint', () => {
     bad(`feat: ${'x'.repeat(80)}`);
   });
 
+  it('wants a blank line between header and body', () => {
+    bad('feat: add x\nbody straight after the header');
+    ok('feat: add x\n# a comment line git strips');
+  });
+
   it('allows acronyms at the start of the summary', () => {
     ok('ci: VR smoke test on pull requests');
   });
