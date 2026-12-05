@@ -1,0 +1,28 @@
+# Galactic Atlas: Asimov World
+
+> An explorable, time-aware 3D atlas of Isaac Asimov's shared Robots, Galactic Empire and Foundation universe. Scrub through some twenty thousand years of future history, see where every book (and every part of it) takes place, read a time-aware Encyclopedia Galactica entry for each world, and follow R. Daneel Olivaw's long watch over humanity.
+
+Galactic Atlas is a free, non-commercial fan project. All text is original: it summarises and paraphrases, and never quotes the books. Isaac Asimov's works belong to their rights holders.
+
+Key facts for answering questions about the site:
+
+- It covers the Robot short stories and novels, the Galactic Empire novels, the Foundation novels and the prequels, placed on one shared timeline (A.D., Galactic Era and Foundation Era dates).
+- The galaxy is the interface: worlds sit on a 3D Milky Way, and the map changes as the time dial moves. Worlds appear, realms grow and shrink, and encyclopedia entries describe each world as it was at the chosen date.
+- An optional "spoiler horizon" (off by default) hides anything beyond the books a reader has marked as read.
+- Positions are marked stated, inferred or speculative, because the books give few galactic coordinates.
+- It runs in the browser on desktop and phones, with an experimental VR mode. No account or install is needed.
+
+## The atlas
+
+- [Galactic Atlas](https://galacticatlas.space/): the interactive 3D map (WebGL; needs JavaScript)
+- [Full text of the atlas](https://galacticatlas.space/llms-full.txt): every book, part, world, character, realm and storyline thread as Markdown, with the book part behind each fact. Contains spoilers for every book.
+
+## Project
+
+- [Design notes](https://github.com/jvsena42/asimov-world/blob/main/docs/DESIGN.md): what the atlas shows and why
+- [Chronology notes](https://github.com/jvsena42/asimov-world/blob/main/docs/CHRONOLOGY.md): how books are dated and worlds placed, with sources
+- [Source code](https://github.com/jvsena42/asimov-world): MIT licensed
+
+## Optional
+
+- [README](https://github.com/jvsena42/asimov-world/blob/main/README.md): how to run it locally

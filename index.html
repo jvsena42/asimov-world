@@ -3,14 +3,84 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Galactic Atlas: a 3D map of Asimov's Robots, Empire and Foundation universe</title>
     <meta
       name="description"
-      content="A time-aware 3D atlas of Isaac Asimov's Robots, Empire and Foundation universe. A fan project."
+      content="Explore Isaac Asimov's Robots, Galactic Empire and Foundation universe on a time-aware 3D map of the Milky Way: every world, book and era, with an optional spoiler horizon. A free fan project."
     />
-    <title>Asimov World</title>
+    <link rel="canonical" href="https://galacticatlas.space/" />
+    <meta name="theme-color" content="#07090f" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Plain-text versions for language models (https://llmstxt.org). -->
+    <link rel="alternate" type="text/plain" title="LLM summary" href="https://galacticatlas.space/llms.txt" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="LLM full text"
+      href="https://galacticatlas.space/llms-full.txt"
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Galactic Atlas" />
+    <meta property="og:url" content="https://galacticatlas.space/" />
+    <meta property="og:title" content="Galactic Atlas: Asimov's universe in 3D" />
+    <meta
+      property="og:description"
+      content="Twenty thousand years of future history on one map of the Milky Way: the Robots, Galactic Empire and Foundation books, world by world and era by era."
+    />
+    <meta property="og:image" content="https://galacticatlas.space/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="A retrofuturistic instrument panel around a glowing spiral galaxy, with Trantor, Kalgan and Earth marked."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Galactic Atlas",
+        "alternateName": "Asimov World",
+        "url": "https://galacticatlas.space/",
+        "description": "A time-aware 3D atlas of Isaac Asimov's shared Robots, Galactic Empire and Foundation universe. A non-commercial fan project; all text is original.",
+        "applicationCategory": "ReferenceApplication",
+        "operatingSystem": "Any (web browser with WebGL)",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "image": "https://galacticatlas.space/og-image.jpg",
+        "license": "https://opensource.org/licenses/MIT",
+        "codeRepository": "https://github.com/jvsena42/asimov-world",
+        "about": [
+          {
+            "@type": "BookSeries",
+            "name": "Robot series",
+            "author": { "@type": "Person", "name": "Isaac Asimov" }
+          },
+          {
+            "@type": "BookSeries",
+            "name": "Galactic Empire series",
+            "author": { "@type": "Person", "name": "Isaac Asimov" }
+          },
+          {
+            "@type": "BookSeries",
+            "name": "Foundation series",
+            "author": { "@type": "Person", "name": "Isaac Asimov" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p>
+        Galactic Atlas is an interactive 3D map and needs JavaScript and WebGL. A plain-text version of
+        everything it shows is at <a href="https://galacticatlas.space/llms-full.txt">llms-full.txt</a>.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
