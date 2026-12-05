@@ -5,6 +5,7 @@ import { eraLabel, formatDate, fromT } from '../model/chronology';
 import type { Book, Character, Era } from '../model/schemas';
 import { characterVisible } from '../model/spoilers';
 import { useGate } from '../state/useGate';
+import { ThreadTour } from './ThreadTour';
 import {
   bookSpan,
   defaultSegments,
@@ -164,6 +165,7 @@ export function Chronometer() {
   const setPlaying = useAtlas((s) => s.setPlaying);
   const openPart = useAtlas((s) => s.openPart);
   const bookId = useAtlas((s) => s.bookId);
+  const threadId = useAtlas((s) => s.threadId);
   const gate = useGate();
   const openBook = useAtlas((s) => s.openBook);
   const book = bookId ? atlas.bookById.get(bookId) : undefined;
@@ -187,7 +189,8 @@ export function Chronometer() {
 
   return (
     <footer className="chronometer hud-plate" aria-label="Chronometer">
-      {book && <PartsCard book={book} onClose={() => openBook(null)} />}
+      {book && !threadId && <PartsCard book={book} onClose={() => openBook(null)} />}
+      <ThreadTour />
       <div className="nixie" aria-hidden="true">
         {digits.split('').map((d, i) => (
           <span key={i} className={`nixie__tube${d === ' ' ? ' is-off' : ''}`}>
