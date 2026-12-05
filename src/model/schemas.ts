@@ -122,3 +122,24 @@ export const Chronology = z.object({
   notes: z.array(z.string()),
 });
 export type Chronology = z.infer<typeof Chronology>;
+
+export const ThreadStop = z.object({
+  at: DateRef,
+  world: id,
+  /** Original caption shown during the tour. */
+  caption: z.string().min(1),
+  /** Book parts this stop draws on. */
+  parts: z.array(PartId).min(1),
+  revealedBy: Reveal,
+});
+export type ThreadStop = z.infer<typeof ThreadStop>;
+
+/** A storyline across eras, drawn as a path and played as a guided tour (docs/DESIGN.md §3.5). */
+export const Thread = z.object({
+  id,
+  title: z.string().min(1),
+  /** One-line description, safe to show before any stop is unlocked. */
+  summary: z.string().min(1),
+  stops: z.array(ThreadStop).min(2),
+});
+export type Thread = z.infer<typeof Thread>;
