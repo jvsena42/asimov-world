@@ -12,17 +12,30 @@ const vertexShader = /* glsl */ `
   uniform float uTwinkle;
   varying vec3 vColor;
   varying float vFade;
+  varying float vBlink;
+
+  float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 
   void main() {
     vec4 mv = modelViewMatrix * vec4(position, 1.0);
     gl_Position = projectionMatrix * mv;
 
     // Cheap per-star twinkle derived from position.
-    float phase = fract(sin(dot(position.xz, vec2(12.9898, 78.233))) * 43758.5453) * 6.2831;
+    float phase = hash(position.xz) * 6.2831;
     float tw = 1.0 + uTwinkle * 0.18 * sin(uTime * 1.6 + phase);
 
+    // A few stars blink: now and then a short, sharp flare, each on its own slow beat.
+    float pick = hash(position.zx + 3.7);
+    float blink = 0.0;
+    if (pick > 0.985) {
+      float rate = 0.35 + 0.6 * fract(pick * 97.3);
+      blink = uTwinkle * pow(max(sin(uTime * rate + phase * 5.0), 0.0), 60.0);
+    }
+    vBlink = blink;
+
     float dist = -mv.z;
-    gl_PointSize = clamp(size * tw * uPixelRatio * (220.0 / dist), 1.0, 12.0 * uPixelRatio);
+    float maxSize = (12.0 + 16.0 * blink) * uPixelRatio;
+    gl_PointSize = clamp(size * tw * (1.0 + 2.2 * blink) * uPixelRatio * (220.0 / dist), 1.0, maxSize);
     // Very distant points fade a little so the disc reads as a disc.
     vFade = clamp(1.25 - dist / 900.0, 0.35, 1.0);
     // Dim points the closer the camera gets: up close each point covers more pixels and
@@ -35,15 +48,21 @@ const vertexShader = /* glsl */ `
 const fragmentShader = /* glsl */ `
   varying vec3 vColor;
   varying float vFade;
+  varying float vBlink;
 
   void main() {
     // Soft round dot with a hard-ish core: reads like a printed halftone dot under glow.
-    float d = length(gl_PointCoord - 0.5);
+    vec2 p = gl_PointCoord - 0.5;
+    float d = length(p);
     if (d > 0.5) discard;
     float core = smoothstep(0.22, 0.0, d);
     float halo = smoothstep(0.5, 0.0, d) * 0.35;
-    float a = (core + halo) * vFade;
-    gl_FragColor = vec4(vColor * a, a);
+    // While a star flares it grows four thin rays, like a lens catching it.
+    float rays = (smoothstep(0.05, 0.0, abs(p.x)) + smoothstep(0.05, 0.0, abs(p.y))) * smoothstep(0.5, 0.05, d);
+    // Capped: past 1 the half-float buffer and the bloom pass turn the centre dark.
+    float a = min(((core + halo) * (1.0 + 0.8 * vBlink) + rays * vBlink) * vFade, 1.0);
+    vec3 color = mix(vColor, vec3(1.0, 0.96, 0.88), 0.5 * vBlink);
+    gl_FragColor = vec4(color * a, a);
   }
 `;
 
