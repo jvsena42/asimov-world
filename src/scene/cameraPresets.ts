@@ -53,6 +53,9 @@ export const cameraPresets: CameraPreset[] = [
 
 export const DEFAULT_PRESET = 'galaxy';
 
+/** Where the camera sits relative to a world it flies to. */
+export const FOCUS_OFFSET: Vec3 = [10, 12, 20];
+
 export function getPreset(id: string): CameraPreset {
   return cameraPresets.find((p) => p.id === id) ?? cameraPresets[0];
 }

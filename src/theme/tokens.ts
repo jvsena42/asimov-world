@@ -34,6 +34,11 @@ export const palette = {
   armWhite: '#fff4e0',
   nebulaTeal: '#5fd6c8',
   nebulaRed: '#ff6a55',
+  /** Book bands on the chronometer, by series */
+  seriesRobots: '#e0a43a',
+  seriesEmpire: '#3fb8af',
+  seriesFoundation: '#d6452f',
+  seriesBridge: '#8f7cc9',
 } as const;
 
 export const fonts = {

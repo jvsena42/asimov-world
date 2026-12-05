@@ -7,6 +7,7 @@ import { palette } from '../theme/tokens';
 import { useAtlas } from '../state/store';
 import { atlas } from '../model/atlas';
 import type { World } from '../model/schemas';
+import { worldExistsAt } from '../model/timeline';
 
 /**
  * Markers are drawn inside the 3D scene (not as DOM overlays) so they also work in VR.
@@ -17,8 +18,18 @@ const MIN_SCALE = 0.35;
 /** Minor worlds crowd each other at galaxy scale; their labels show only up close. */
 const MINOR_LABEL_DISTANCE = 90;
 
+/** Only worlds that exist at the chosen time are drawn (a selected one stays). */
+function TimedMarker({ world, animate }: { world: World; animate: boolean }) {
+  const shown = useAtlas((s) => s.selectedId === world.id || worldExistsAt(atlas, world, s.t));
+  return shown ? <Marker world={world} animate={animate} /> : null;
+}
+
 function Marker({ world, animate }: { world: World; animate: boolean }) {
   const selected = useAtlas((s) => s.selectedId === world.id);
+  const inPart = useAtlas((s) => {
+    const p = s.partId ? atlas.partById.get(s.partId) : undefined;
+    return !!p && (p.worlds.includes(world.id) || !!p.route?.includes(world.id));
+  });
   const hovered = useAtlas((s) => s.hoveredId === world.id);
   const select = useAtlas((s) => s.select);
   const hover = useAtlas((s) => s.hover);
@@ -26,7 +37,7 @@ function Marker({ world, animate }: { world: World; animate: boolean }) {
   const root = useRef<Group>(null);
   const label = useRef<Object3D>(null);
 
-  const active = selected || hovered;
+  const active = selected || hovered || inPart;
   const major = world.prominence === 'major';
 
   useFrame(({ camera }, delta) => {
@@ -97,7 +108,7 @@ export function WorldMarkers({ animate }: { animate: boolean }) {
   return (
     <>
       {atlas.worlds.map((w) => (
-        <Marker key={w.id} world={w} animate={animate} />
+        <TimedMarker key={w.id} world={w} animate={animate} />
       ))}
     </>
   );
