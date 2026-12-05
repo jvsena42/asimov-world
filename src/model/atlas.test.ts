@@ -62,7 +62,8 @@ describe('data integrity', () => {
   it('gates every book fact; only landmarks are common knowledge', () => {
     for (const w of atlas.worlds) {
       const ungated = !w.revealedBy || w.facets.some((f) => f.revealedBy.length === 0);
-      expect(ungated, w.id).toBe(w.kind === 'landmark');
+      // A landmark from real astronomy is ungated; one that exists only in the books is not.
+      if (w.kind === 'world') expect(ungated, w.id).toBe(false);
     }
     for (const c of atlas.characters)
       for (const f of c.facets) expect(f.revealedBy.length, c.id).toBeGreaterThan(0);

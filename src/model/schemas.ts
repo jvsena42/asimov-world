@@ -110,7 +110,7 @@ export const World = z.object({
   /** A landmark (the galactic core) is a place, not a world: it is always shown. */
   kind: z.enum(['world', 'landmark']).default('world'),
   /** What a landmark looks like on the map; worlds have none. */
-  feature: z.enum(['black-hole', 'nebula']).optional(),
+  feature: z.enum(['black-hole', 'nebula', 'dark-nebula']).optional(),
   /** Galaxy units: 1 unit = 100 parsecs, core at the origin, Sol at (82, 0, 0). */
   position: z.tuple([z.number(), z.number(), z.number()]),
   positionConfidence: PositionConfidence,
