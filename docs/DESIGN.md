@@ -26,21 +26,21 @@ open halfway through the saga.
 
 Only books written by Asimov. Each book has a `canonStatus`:
 
-| Group | Works | Status |
-|---|---|---|
-| Robot short stories | *I, Robot*; *The Rest of the Robots*; *The Complete Robot*; *Robot Dreams*; *Robot Visions*; *The Bicentennial Man*; *Mirror Image* | core |
-| Robot novels | *The Caves of Steel*; *The Naked Sun*; *The Robots of Dawn*; *Robots and Empire* | core |
-| Bridge | *Mother Earth* (novella) | core |
-| Empire | *The Stars, Like Dust*; *The Currents of Space*; *Pebble in the Sky*; *Blind Alley* (story) | core |
-| Foundation prequels | *Prelude to Foundation*; *Forward the Foundation* | core |
-| Foundation | *Foundation*; *Foundation and Empire*; *Second Foundation* | core |
-| Foundation sequels | *Foundation's Edge*; *Foundation and Earth* | core |
-| Edge cases | *The End of Eternity* (hinted link); *The Positronic Man* (co-written with Robert Silverberg) | flagged |
+| Group               | Works                                                                                                                               | Status  |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Robot short stories | _I, Robot_; _The Rest of the Robots_; _The Complete Robot_; _Robot Dreams_; _Robot Visions_; _The Bicentennial Man_; _Mirror Image_ | core    |
+| Robot novels        | _The Caves of Steel_; _The Naked Sun_; _The Robots of Dawn_; _Robots and Empire_                                                    | core    |
+| Bridge              | _Mother Earth_ (novella)                                                                                                            | core    |
+| Empire              | _The Stars, Like Dust_; _The Currents of Space_; _Pebble in the Sky_; _Blind Alley_ (story)                                         | core    |
+| Foundation prequels | _Prelude to Foundation_; _Forward the Foundation_                                                                                   | core    |
+| Foundation          | _Foundation_; _Foundation and Empire_; _Second Foundation_                                                                          | core    |
+| Foundation sequels  | _Foundation's Edge_; _Foundation and Earth_                                                                                         | core    |
+| Edge cases          | _The End of Eternity_ (hinted link); _The Positronic Man_ (co-written with Robert Silverberg)                                       | flagged |
 
-Not included: the *Second Foundation Trilogy* (Benford/Bear/Brin), other authorized pastiches,
+Not included: the _Second Foundation Trilogy_ (Benford/Bear/Brin), other authorized pastiches,
 and the TV and film adaptations.
 
-Story collections overlap (*The Complete Robot* reprints most of *I, Robot*), so the atlas works at the
+Story collections overlap (_The Complete Robot_ reprints most of _I, Robot_), so the atlas works at the
 level of **stories**. A collection is just a list of the stories in it.
 
 ## 3. Core experience (v1)
@@ -89,20 +89,20 @@ level of **stories**. A collection is just a list of the stories in it.
 - Above the slider, each book is a band across its time span, colored by series.
 - Clicking a band expands it into its **parts** (stories, sections or major arcs), each with its own date.
   Examples:
-  - *I, Robot* → 9 stories, *Robbie* to *The Evitable Conflict*
-  - *Foundation* → *The Psychohistorians*, *The Encyclopedists*, *The Mayors*, *The Traders*,
-    *The Merchant Princes*
-  - *Foundation and Empire* → *The General*, *The Mule*
-  - *Second Foundation* → *Search by the Mule*, *Search by the Foundation*
+  - _I, Robot_ → 9 stories, _Robbie_ to _The Evitable Conflict_
+  - _Foundation_ → _The Psychohistorians_, _The Encyclopedists_, _The Mayors_, _The Traders_,
+    _The Merchant Princes_
+  - _Foundation and Empire_ → _The General_, _The Mule_
+  - _Second Foundation_ → _Search by the Mule_, _Search by the Foundation_
 - Selecting a part moves the slider to its date, flies the camera to its worlds, draws its route, and fills
   the panel.
 
 ### 3.4 Encyclopedia Galactica panel
 
 - The info panel is written as an in-universe reference terminal, a nod to the encyclopedia quotes that
-  open chapters of *Foundation*.
+  open chapters of _Foundation_.
 - An entry can **change with time**: Trantor's entry at 10,000 G.E. (imperial capital) is different from
-  its entry at 300 F.E. (after the Sack). Entries are built from dated, spoiler-gated *facets* (§6).
+  its entry at 300 F.E. (after the Sack). Entries are built from dated, spoiler-gated _facets_ (§6).
 - Each entry has an "Appears in" list (books and parts, linked) and a "Chronology note" where dates are
   disputed.
 - Text is original. A short "out-of-universe note" can follow the in-universe text.
@@ -111,13 +111,13 @@ level of **stories**. A collection is just a list of the stories in it.
 
 Threads are cross-era storylines drawn as glowing paths through space and time.
 
-| Thread | Path (simplified) |
-|---|---|
-| **The Long Watch** (R. Daneel Olivaw) | Earth → Solaria / Aurora → Earth → Trantor (as Demerzel) → … → Moon |
-| **The fate of Earth** | radioactivity plot → Earth forgotten → *Pebble in the Sky* → the search for Earth |
-| **Mentalics** | Giskard → Second Foundation → the Mule → Gaia |
-| **The Three Laws → Zeroth Law** | *Runaround* → *The Evitable Conflict* → *Robots and Empire* → psychohistory |
-| **Seldon Crises** | the first four crises in *Foundation* → the Mule breaking the Plan → the Second Foundation |
+| Thread                                | Path (simplified)                                                                          |
+| ------------------------------------- | ------------------------------------------------------------------------------------------ |
+| **The Long Watch** (R. Daneel Olivaw) | Earth → Solaria / Aurora → Earth → Trantor (as Demerzel) → … → Moon                        |
+| **The fate of Earth**                 | radioactivity plot → Earth forgotten → _Pebble in the Sky_ → the search for Earth          |
+| **Mentalics**                         | Giskard → Second Foundation → the Mule → Gaia                                              |
+| **The Three Laws → Zeroth Law**       | _Runaround_ → _The Evitable Conflict_ → _Robots and Empire_ → psychohistory                |
+| **Seldon Crises**                     | the first four crises in _Foundation_ → the Mule breaking the Plan → the Second Foundation |
 
 - Selecting a thread dims everything else and plays it as a **guided tour** with stops, captions,
   and the camera and slider moving together. **The Long Watch** is the flagship tour.
@@ -132,18 +132,18 @@ Threads are cross-era storylines drawn as glowing paths through space and time.
 - A **SPOILER HORIZON: OFF / ON** switch is always in the header (styled as a toggle switch on the
   instrument panel). Turning it on opens the shelf; turning it off shows everything again without
   losing the shelf settings.
-- When on, the "Books I've read" shelf applies. For each book, choose *unread*, *read*, or *reading — up to
-  part N*. Shortcuts: "I've read the original trilogy", "I've read everything".
+- When on, the "Books I've read" shelf applies. For each book, choose _unread_, _read_, or _reading — up to
+  part N_. Shortcuts: "I've read the original trilogy", "I've read everything".
 - Every entity and every facet carries a `revealedBy` reference (book + part). It is visible only if that
   part is read.
 - **Hidden means gone.** Locked content is not shown as "???", because even a locked placeholder can
   give something away (for example, a blurred world next to Terminus). One deliberate exception is the
   count of unread books on the shelf.
-- Reveals can be about identity, not just existence. "Demerzel" exists from early in *Prelude*;
+- Reveals can be about identity, not just existence. "Demerzel" exists from early in _Prelude_;
   the facet "Demerzel is R. Daneel Olivaw" is gated by its final part.
 - The on/off setting and the reading progress are saved in local storage. No account.
 - Also provides **reading orders** on the shelf: publication order, internal chronological order, and
-  the order Asimov himself suggested (in his author's note to *Prelude to Foundation*).
+  the order Asimov himself suggested (in his author's note to _Prelude to Foundation_).
 
 ## 4. Chronology
 
@@ -159,8 +159,8 @@ Asimov's dates do not fully agree with each other, and the gaps between eras are
   converted to `t`. This keeps the original figures auditable.
 - Uncertainty is first-class: `{ approx: true, range: [from, to] }` and a `note`.
 - Disputed dates show a small ⚠ marker linking to the chronology note. Known examples to research:
-  the date of *Pebble in the Sky* relative to the Empire; the length of the gap between *Robots and
-  Empire* and the founding of the Empire; where *The Stars, Like Dust* and *The Currents of Space* fall.
+  the date of _Pebble in the Sky_ relative to the Empire; the length of the gap between _Robots and
+  Empire_ and the founding of the Empire; where _The Stars, Like Dust_ and _The Currents of Space_ fall.
 
 All dates go through a **research pass** before being treated as data. The examples in this document
 are illustrations, not final figures.
@@ -180,73 +180,83 @@ are illustrations, not final figures.
 All content is static JSON under `data/`, validated at build time with Zod schemas.
 
 ```ts
-type BookId = string;                 // "foundation", "i-robot"
-type PartId = string;                 // "foundation/the-mayors"
+type BookId = string; // "foundation", "i-robot"
+type PartId = string; // "foundation/the-mayors"
 type PartRef = { book: BookId; part?: PartId }; // no part = the whole book
 
-type Date =
-  | { era: "AD" | "GE" | "FE"; year: number; approx?: boolean;
-      range?: [number, number]; note?: string };
+type Date = {
+  era: 'AD' | 'GE' | 'FE';
+  year: number;
+  approx?: boolean;
+  range?: [number, number];
+  note?: string;
+};
 
 interface Book {
   id: BookId;
   title: string;
-  published: number;                   // year of first publication
-  kind: "novel" | "collection" | "story" | "novella";
-  series: "robots" | "empire" | "foundation" | "bridge";
-  canonStatus: "core" | "flagged";
-  parts: Part[];                       // ordered
-  contains?: PartId[];                 // for collections: the stories it reprints
+  published: number; // year of first publication
+  kind: 'novel' | 'collection' | 'story' | 'novella';
+  series: 'robots' | 'empire' | 'foundation' | 'bridge';
+  canonStatus: 'core' | 'flagged';
+  parts: Part[]; // ordered
+  contains?: PartId[]; // for collections: the stories it reprints
 }
 
 interface Part {
   id: PartId;
   title: string;
   order: number;
-  start: Date; end?: Date;
-  worlds: WorldId[];                   // where it happens
-  route?: WorldId[];                   // travel, in order
+  start: Date;
+  end?: Date;
+  worlds: WorldId[]; // where it happens
+  route?: WorldId[]; // travel, in order
   characters: CharacterId[];
-  synopsis: Gated<string>[];           // original text, spoiler-gated paragraphs
+  synopsis: Gated<string>[]; // original text, spoiler-gated paragraphs
 }
 
 interface World {
   id: WorldId;
   name: string;
-  position: [number, number, number];  // galaxy units
-  positionConfidence: "stated" | "inferred" | "speculative";
-  existsFrom?: Date; existsTo?: Date;  // settlement / destruction
-  revealedBy: PartRef;                 // first appearance in the canon
-  facets: Facet[];                     // time-dependent, gated encyclopedia text
+  position: [number, number, number]; // galaxy units
+  positionConfidence: 'stated' | 'inferred' | 'speculative';
+  existsFrom?: Date;
+  existsTo?: Date; // settlement / destruction
+  revealedBy: PartRef; // first appearance in the canon
+  facets: Facet[]; // time-dependent, gated encyclopedia text
 }
 
 interface Character {
   id: CharacterId;
   name: string;
-  aliases: Gated<string>[];            // "Demerzel" → gated identity reveal
+  aliases: Gated<string>[]; // "Demerzel" → gated identity reveal
   revealedBy: PartRef;
   facets: Facet[];
 }
 
-interface Facet {                      // one dated, gated fact
-  text: string;                        // original, in-universe voice
-  oocNote?: string;                    // out-of-universe note
-  validFrom?: Date; validTo?: Date;    // when the fact is true in-universe
-  revealedBy: PartRef;                 // when the reader learns it
+interface Facet {
+  // one dated, gated fact
+  text: string; // original, in-universe voice
+  oocNote?: string; // out-of-universe note
+  validFrom?: Date;
+  validTo?: Date; // when the fact is true in-universe
+  revealedBy: PartRef; // when the reader learns it
 }
 
 type Gated<T> = { value: T; revealedBy: PartRef };
 
-interface Polity {                     // political overlay
-  id: string; name: string;
+interface Polity {
+  // political overlay
+  id: string;
+  name: string;
   extent: { at: Date; center: WorldId; radius: number }[]; // keyframes
   revealedBy: PartRef;
 }
 
 interface Thread {
-  id: string; title: string;
-  stops: { at: Date; world: WorldId; caption: string;
-           parts: PartRef[]; revealedBy: PartRef }[];
+  id: string;
+  title: string;
+  stops: { at: Date; world: WorldId; caption: string; parts: PartRef[]; revealedBy: PartRef }[];
 }
 ```
 
@@ -258,37 +268,37 @@ two separate checks.
 ## 7. Visual style: retrofuturism
 
 The idea: **the galaxy as a 1950s observatory instrument might show it**. It's the kind of future
-Asimov's first readers imagined, the era of *Astounding Science Fiction*, pulp covers and atomic-age
+Asimov's first readers imagined, the era of _Astounding Science Fiction_, pulp covers and atomic-age
 design.
 
-| Element | Treatment |
-|---|---|
-| Overall | A dark control room. Instrument panels around the edges, with the galaxy in a round "viewport" |
-| Palette | Deep navy and ink-black space; **amber/orange phosphor** for readouts; cream and paper for the encyclopedia; teal and red accents from pulp covers; brushed-brass trim |
-| Typography | A geometric sans in the Futura style for titles (e.g. **Jost**); a monospace typewriter or terminal face for data (e.g. **IBM Plex Mono** or **VT323** for readouts). All open-licensed |
-| Time slider | A brass **chronometer**: a long tape-reel scale with a needle, the year on **Nixie-tube** digits, and the era (AD / G.E. / F.E.) on a rotating drum |
-| Encyclopedia panel | A teletype printout: paper texture, typed text, a faint carriage return when new text appears |
-| Book bands | Pulp-magazine **spines** with original illustrations, not real covers |
-| Galaxy rendering | Glowing additive particles, plus faint **halftone/ink grain**, **orbit-diagram rings**, and dotted routes like the diagrams in 1950s popular-science magazines |
-| Effects (subtle, can be turned off) | CRT scanlines and vignette on readouts, slight bloom, analog dial needles that wobble and settle |
-| Sound (optional, off by default) | Relay clicks, a soft theremin pad, a teletype clatter for the encyclopedia |
-| Era tinting | A subtle shift by era: chrome and atomic for Robots, gilded and imperial for the Empire, a frontier/Terminus feel for Foundation |
+| Element                             | Treatment                                                                                                                                                                               |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Overall                             | A dark control room. Instrument panels around the edges, with the galaxy in a round "viewport"                                                                                          |
+| Palette                             | Deep navy and ink-black space; **amber/orange phosphor** for readouts; cream and paper for the encyclopedia; teal and red accents from pulp covers; brushed-brass trim                  |
+| Typography                          | A geometric sans in the Futura style for titles (e.g. **Jost**); a monospace typewriter or terminal face for data (e.g. **IBM Plex Mono** or **VT323** for readouts). All open-licensed |
+| Time slider                         | A brass **chronometer**: a long tape-reel scale with a needle, the year on **Nixie-tube** digits, and the era (AD / G.E. / F.E.) on a rotating drum                                     |
+| Encyclopedia panel                  | A teletype printout: paper texture, typed text, a faint carriage return when new text appears                                                                                           |
+| Book bands                          | Pulp-magazine **spines** with original illustrations, not real covers                                                                                                                   |
+| Galaxy rendering                    | Glowing additive particles, plus faint **halftone/ink grain**, **orbit-diagram rings**, and dotted routes like the diagrams in 1950s popular-science magazines                          |
+| Effects (subtle, can be turned off) | CRT scanlines and vignette on readouts, slight bloom, analog dial needles that wobble and settle                                                                                        |
+| Sound (optional, off by default)    | Relay clicks, a soft theremin pad, a teletype clatter for the encyclopedia                                                                                                              |
+| Era tinting                         | A subtle shift by era: chrome and atomic for Robots, gilded and imperial for the Empire, a frontier/Terminus feel for Foundation                                                        |
 
 Accessibility: an option to turn off effects (reduced motion, no scanlines, high contrast);
 all text at least 16px equivalent; no information carried by color alone.
 
 ## 8. Tech stack
 
-| Concern | Choice | Why |
-|---|---|---|
-| Build | **Vite + TypeScript** | fast, simple |
-| UI | **React** | panel, shelf and slider UI |
-| 3D | **React Three Fiber + drei** | declarative three.js; post-processing for bloom and scanlines |
-| VR (v2) | **@react-three/xr** | the same scene runs in WebXR, so v2 builds on v1 |
-| State | **Zustand** | time, selection, reader state |
-| Data | JSON + **Zod** | validated at build time |
-| Tests | Vitest (data integrity, chronology conversion, spoiler rules) + Playwright (smoke) | |
-| Hosting | static (e.g. GitHub Pages) | no backend needed |
+| Concern | Choice                                                                             | Why                                                           |
+| ------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Build   | **Vite + TypeScript**                                                              | fast, simple                                                  |
+| UI      | **React**                                                                          | panel, shelf and slider UI                                    |
+| 3D      | **React Three Fiber + drei**                                                       | declarative three.js; post-processing for bloom and scanlines |
+| VR (v2) | **@react-three/xr**                                                                | the same scene runs in WebXR, so v2 builds on v1              |
+| State   | **Zustand**                                                                        | time, selection, reader state                                 |
+| Data    | JSON + **Zod**                                                                     | validated at build time                                       |
+| Tests   | Vitest (data integrity, chronology conversion, spoiler rules) + Playwright (smoke) |                                                               |
+| Hosting | static (e.g. GitHub Pages)                                                         | no backend needed                                             |
 
 ### Proposed layout
 
@@ -308,27 +318,36 @@ all dates convert.
 
 ## 9. Milestones
 
-| # | Milestone | Done when |
-|---|---|---|
-| M0 | Design doc | this document is agreed |
-| M1 | Skeleton | Vite/R3F app, galaxy rendering, camera presets, theme tokens |
-| M2 | Data and research | schemas + chronology research; all books and parts; ~25 worlds; ~40 characters |
-| M3 | Time | chronometer, era segments, worlds appearing/disappearing, book bands and parts |
-| M4 | Spoiler horizon | shelf, gating everywhere, reading orders |
-| M5 | Encyclopedia panel | time-aware, gated entries with teletype styling |
-| M6 | Threads | path rendering + The Long Watch guided tour |
-| M7 | Overlays and polish | polity overlays, retro effects, sound, accessibility, deploy |
-| v2 | VR | WebXR mode: stand inside the galaxy, a physical chronometer lever, the tour narrated |
+| #    | Milestone           | Done when                                                                            |
+| ---- | ------------------- | ------------------------------------------------------------------------------------ |
+| M0   | Design doc          | this document is agreed                                                              |
+| M1 ✓ | Skeleton            | Vite/R3F app, galaxy rendering, camera presets, theme tokens                         |
+| M2   | Data and research   | schemas + chronology research; all books and parts; ~25 worlds; ~40 characters       |
+| M3   | Time                | chronometer, era segments, worlds appearing/disappearing, book bands and parts       |
+| M4   | Spoiler horizon     | shelf, gating everywhere, reading orders                                             |
+| M5   | Encyclopedia panel  | time-aware, gated entries with teletype styling                                      |
+| M6   | Threads             | path rendering + The Long Watch guided tour                                          |
+| M7   | Overlays and polish | polity overlays, retro effects, sound, accessibility, deploy                         |
+| v2   | VR                  | WebXR mode: stand inside the galaxy, a physical chronometer lever, the tour narrated |
 
-## 10. Open questions
+## 10. Decisions and open questions
+
+### Decided
+
+- **Novels without named parts are split into arcs.** Each such novel (e.g. _The Caves of Steel_) gets
+  2–4 arcs with descriptive names, following its major story beats. Arcs are ordinary `Part`s.
+- **Book spines use original illustrations.** Each book gets an original pulp-style spine illustration
+  made for this project (no real covers). Until the art exists, spines fall back to typography.
+- **The spoiler horizon is off by default** (§3.6).
+- **The info panel uses the in-universe encyclopedia style** (§3.4).
+
+### Open
 
 1. **Epoch constants.** Which best-fit dates to use for 1 G.E. and the Robot → Empire gap.
-2. **Part granularity for novels without named parts** (e.g. *The Caves of Steel*): split by major
-   story beat, or keep as one part? Proposal: 2–4 arcs per novel, named descriptively.
-3. **Short stories in other collections.** Which non-*I, Robot* stories make the cut
+2. **Short stories in other collections.** Which non-_I, Robot_ stories make the cut
    (proposal: only ones with a clear link to the shared universe).
-4. **The End of Eternity.** Show as a dotted "possible link" outside the main timeline?
-5. **Illustrations.** Commission or generate original pulp-style art, or stick to typographic spines?
+3. **The End of Eternity.** Show as a dotted "possible link" outside the main timeline?
+4. **Illustration pipeline.** Who makes the spine art, in what format, and how it is credited.
 
 ## 11. Content and copyright policy
 
