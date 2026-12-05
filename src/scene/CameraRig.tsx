@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { CameraControls, type CameraControlsImpl } from '@react-three/drei';
 import { useAtlas } from '../state/store';
-import { getPreset } from './cameraPresets';
+import { atlas } from '../model/atlas';
+import { FOCUS_OFFSET, getPreset } from './cameraPresets';
 
 /** Orbit controls that fly to a preset whenever one is requested. */
 export function CameraRig({ animate }: { animate: boolean }) {
@@ -9,7 +10,21 @@ export function CameraRig({ animate }: { animate: boolean }) {
   const presetId = useAtlas((s) => s.presetId);
   const nonce = useAtlas((s) => s.presetNonce);
   const clearPreset = useAtlas((s) => s.clearPreset);
+  const focusWorldId = useAtlas((s) => s.focusWorldId);
+  const focusNonce = useAtlas((s) => s.focusNonce);
   const flying = useRef(false);
+
+  useEffect(() => {
+    const c = controls.current;
+    const w = focusWorldId ? atlas.worldById.get(focusWorldId) : undefined;
+    if (!c || !w) return;
+    const [x, y, z] = w.position;
+    const [dx, dy, dz] = FOCUS_OFFSET;
+    flying.current = true;
+    void c.setLookAt(x + dx, y + dy, z + dz, x, y, z, animate).then(() => {
+      flying.current = false;
+    });
+  }, [focusWorldId, focusNonce, animate]);
 
   useEffect(() => {
     const c = controls.current;

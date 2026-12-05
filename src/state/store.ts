@@ -1,22 +1,47 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { DEFAULT_PRESET } from '../scene/cameraPresets';
+import { atlas } from '../model/atlas';
+
+/** Seldon's trial: a moment most readers know. */
+export const START_T = atlas.t({ era: 'GE', year: 12067 });
+
+/** Years either side of a part that still count as "in" it. */
+const PART_SLACK = 2;
 
 interface AtlasState {
   /** Active camera preset; `null` once the user moves the camera freely. */
   presetId: string | null;
   /** Bumped on every preset request so re-selecting the same preset flies back. */
   presetNonce: number;
+  /** World the camera should fly to; bumped with `focusNonce`. */
+  focusWorldId: string | null;
+  focusNonce: number;
   selectedId: string | null;
   hoveredId: string | null;
   /** Bloom, grain and scanlines. */
   effects: boolean;
+
+  /** Current time on the internal axis (docs/DESIGN.md §4). */
+  t: number;
+  playing: boolean;
+  /** The book part being shown (route, highlighted worlds). */
+  partId: string | null;
+  /** The book whose parts are listed above the chronometer. */
+  bookId: string | null;
 
   goToPreset(id: string): void;
   clearPreset(): void;
   select(id: string | null): void;
   hover(id: string | null): void;
   setEffects(on: boolean): void;
+  setT(t: number): void;
+  setPlaying(on: boolean): void;
+  /** Jump to a part: its date, its main world, and the camera there. */
+  openPart(id: string | null): void;
+  flyTo(worldId: string): void;
+  /** Show a book's parts; `null` closes the book and its part. */
+  openBook(id: string | null): void;
 }
 
 export const useAtlas = create<AtlasState>()(
@@ -24,15 +49,48 @@ export const useAtlas = create<AtlasState>()(
     (set) => ({
       presetId: DEFAULT_PRESET,
       presetNonce: 0,
+      focusWorldId: null,
+      focusNonce: 0,
       selectedId: null,
       hoveredId: null,
       effects: true,
+      t: START_T,
+      playing: false,
+      partId: null,
+      bookId: null,
 
       goToPreset: (id) => set((s) => ({ presetId: id, presetNonce: s.presetNonce + 1 })),
       clearPreset: () => set({ presetId: null }),
       select: (id) => set({ selectedId: id }),
       hover: (id) => set({ hoveredId: id }),
       setEffects: (on) => set({ effects: on }),
+      setT: (t) =>
+        set((s) => {
+          // Leaving the open part's years closes it (the book stays open).
+          const p = s.partId ? atlas.partById.get(s.partId) : undefined;
+          const away = p && (t < p.t0 - PART_SLACK || t > p.t1 + PART_SLACK);
+          return away ? { t, partId: null } : { t };
+        }),
+      setPlaying: (on) => set({ playing: on }),
+      openPart: (id) =>
+        set((s) => {
+          const part = id ? atlas.partById.get(id) : undefined;
+          if (!part) return { partId: null };
+          const world = part.worlds[0];
+          return {
+            partId: part.id,
+            bookId: part.book.id,
+            t: part.t0,
+            playing: false,
+            selectedId: world,
+            presetId: null,
+            focusWorldId: world,
+            focusNonce: s.focusNonce + 1,
+          };
+        }),
+      openBook: (id) => set(id ? { bookId: id } : { bookId: null, partId: null }),
+      flyTo: (worldId) =>
+        set((s) => ({ presetId: null, focusWorldId: worldId, focusNonce: s.focusNonce + 1 })),
     }),
     {
       name: 'asimov-world:settings',
