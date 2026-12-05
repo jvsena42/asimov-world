@@ -1,0 +1,3 @@
+#!/bin/sh
+# Rejects commit messages that don't follow Conventional Commits. Enabled by `npm install`.
+exec node "$(git rev-parse --show-toplevel)/scripts/commitlint.mjs" --file "$1"

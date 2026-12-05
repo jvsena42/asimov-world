@@ -8,8 +8,12 @@ The design lives in [docs/DESIGN.md](docs/DESIGN.md); read the relevant section 
 ```bash
 npm ci          # install exactly what the lockfile says
 npm run dev     # local dev server
-npm run check   # everything CI runs: format, lint, typecheck, tests, build
+npm run check   # everything CI runs: lint (Prettier + ESLint), typecheck, tests, build
+npm run lint:fix  # auto-fix formatting and lint problems
 ```
+
+`npm install` / `npm ci` also enables a `commit-msg` git hook (`.githooks/`) that rejects commit
+messages that don't follow [Conventional Commits](#commits).
 
 Node 22 or newer.
 
@@ -76,8 +80,10 @@ Rules:
 ### Pull requests
 
 - Open a PR into `main`. Keep it reviewable: aim for under ~400 changed lines excluding data files.
-- CI must be green before merging.
-- **Squash-merge** with a Conventional Commit title, so `main` reads as one entry per change.
+- The **PR title must be a Conventional Commit** (`feat(scene): add camera presets`): it becomes the
+  squash-commit message on `main`. CI checks the title and every commit in the PR.
+- Turn on **auto-merge (squash)** when you open the PR; it merges by itself once every required check passes.
+- **Squash-merge** only, so `main` reads as one entry per change. The branch is deleted after merging.
 - Visual changes include before/after screenshots.
 
 ### Releases
@@ -153,7 +159,18 @@ Each milestone from the design doc (M1, M2, …) is tagged when it lands on `mai
 
 ## CI/CD
 
-- **CI** (`.github/workflows/ci.yml`) runs `npm run check` on every pull request and on pushes to
-  branches other than `main`.
+Every pull request runs these checks. All are **required** by branch protection on `main`:
+
+| Check                  | Workflow                                     | What it does                                |
+| ---------------------- | -------------------------------------------- | ------------------------------------------- |
+| `Lint`                 | `.github/workflows/ci.yml`                   | Prettier formatting + ESLint, zero warnings |
+| `Typecheck`            | `.github/workflows/ci.yml`                   | `tsc` in strict mode                        |
+| `Test`                 | `.github/workflows/ci.yml`                   | Vitest unit tests                           |
+| `Build`                | `.github/workflows/ci.yml`                   | production build                            |
+| `Conventional commits` | `.github/workflows/conventional-commits.yml` | PR title and every commit follow the format |
+
+`main` is protected: changes arrive only through pull requests with all checks green; no force-pushes
+or deletion.
+
 - **Deploy** (`.github/workflows/deploy.yml`) runs the same checks on every push to `main` and, if they
   pass, publishes `dist/` to GitHub Pages. It can also be run by hand from the Actions tab.
