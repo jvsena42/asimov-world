@@ -260,9 +260,58 @@
     ]
   },
   {
+    "id": "nexon",
+    "name": "Nexon",
+    "position": [79.2, -0.1, 4.9],
+    "positionConfidence": "inferred",
+    "positionNote": "Two parsecs from Solaria, as The Naked Sun says; spread out so both markers can be read.",
+    "prominence": "minor",
+    "from": {
+      "era": "AD",
+      "year": 2300,
+      "approx": true
+    },
+    "revealedBy": "the-naked-sun/summons-to-solaria",
+    "facets": [
+      {
+        "text": "A Spacer world only about two parsecs from Solaria: the closest pair of inhabited worlds anywhere. Solaria was first settled from Nexon.",
+        "revealedBy": "the-naked-sun/summons-to-solaria"
+      }
+    ]
+  },
+  {
+    "id": "euterpe",
+    "name": "Euterpe",
+    "position": [88.6, 0.2, -3.2],
+    "positionConfidence": "speculative",
+    "positionNote": "Near Sol, as the books say; the exact offset is drawn to scale but the direction is ours.",
+    "prominence": "minor",
+    "from": {
+      "era": "AD",
+      "year": 2300,
+      "approx": true
+    },
+    "revealedBy": "robots-and-empire/gladias-inheritance",
+    "facets": [
+      {
+        "text": "A Spacer world whose rain forests are famous across the Spacer worlds; Aurorans travel there to see them.",
+        "revealedBy": "robots-and-empire/gladias-inheritance"
+      },
+      {
+        "text": "Its moon is only 150 kilometres across, but so close that it shines like a brilliant, sparkling point of light.",
+        "revealedBy": "robots-and-empire/gladias-inheritance",
+        "topic": "sky"
+      }
+    ],
+    "sky": {
+      "moons": 1,
+      "revealedBy": "robots-and-empire/gladias-inheritance"
+    }
+  },
+  {
     "id": "baleyworld",
     "name": "Baleyworld",
-    "position": [80.5, 0.3, -3.6],
+    "position": [81.0, 0.3, -2.8],
     "positionConfidence": "speculative",
     "positionNote": "Near Sol, as the books say; the exact offset is drawn to scale but the direction is ours.",
     "prominence": "minor",

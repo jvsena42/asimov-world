@@ -357,7 +357,7 @@
           "approx": true,
           "note": "About a year after The Caves of Steel. Year from the widely used fan chronology (Johnny Pez); the book gives only relative clues."
         },
-        "worlds": ["solaria", "earth"],
+        "worlds": ["solaria", "earth", "nexon"],
         "route": ["earth", "solaria"],
         "characters": ["elijah-baley", "daneel-olivaw"],
         "summary": "Baley is sent off Earth for the first time, to a Spacer world where a murder has happened for the first time in memory."
@@ -498,7 +498,7 @@
           "approx": true,
           "note": "About two centuries after The Robots of Dawn. Year from the widely used fan chronology (Johnny Pez); the book gives only relative clues."
         },
-        "worlds": ["aurora"],
+        "worlds": ["aurora", "euterpe"],
         "characters": ["gladia", "daneel-olivaw", "giskard", "dg-baley", "kelden-amadiro"],
         "summary": "Two centuries after Elijah Baley, Gladia inherits two remarkable robots, and a Settler trader comes calling."
       },
