@@ -1,0 +1,392 @@
+[
+  {
+    "id": "spacer-worlds",
+    "name": "The Spacer Worlds",
+    "summary": "Fifty long-lived, robot-served worlds settled from Earth in the first wave.",
+    "center": "aurora",
+    "color": "teal",
+    "keyframes": [
+      {
+        "at": {
+          "era": "AD",
+          "year": 2250,
+          "approx": true
+        },
+        "radius": 0
+      },
+      {
+        "at": {
+          "era": "AD",
+          "year": 2700,
+          "approx": true
+        },
+        "radius": 7
+      },
+      {
+        "at": {
+          "era": "AD",
+          "year": 3624,
+          "approx": true
+        },
+        "radius": 7
+      },
+      {
+        "at": {
+          "era": "AD",
+          "year": 3800,
+          "approx": true
+        },
+        "radius": 3
+      },
+      {
+        "at": {
+          "era": "GE",
+          "year": 1,
+          "approx": true
+        },
+        "radius": 0
+      }
+    ],
+    "revealedBy": [
+      "the-caves-of-steel/a-murder-in-spacetown",
+      "mother-earth/mother-earth",
+      "foundation-and-earth/aurora"
+    ]
+  },
+  {
+    "id": "settler-worlds",
+    "name": "The Settler Worlds",
+    "summary": "The second wave from Earth, without robots, that went on to fill the Galaxy.",
+    "center": "earth",
+    "color": "amber",
+    "keyframes": [
+      {
+        "at": {
+          "era": "AD",
+          "year": 3450,
+          "approx": true
+        },
+        "radius": 0
+      },
+      {
+        "at": {
+          "era": "AD",
+          "year": 3624,
+          "approx": true
+        },
+        "radius": 6
+      },
+      {
+        "at": {
+          "era": "AD",
+          "year": 4200,
+          "approx": true
+        },
+        "radius": 30
+      },
+      {
+        "at": {
+          "era": "AD",
+          "year": 4600,
+          "approx": true
+        },
+        "radius": 0
+      }
+    ],
+    "revealedBy": ["robots-and-empire/gladias-inheritance"]
+  },
+  {
+    "id": "nebular-kingdoms",
+    "name": "The Tyranni Domain",
+    "summary": "Tyrann's rule over the Nebular Kingdoms beyond the Horsehead Nebula.",
+    "center": "tyrann",
+    "color": "seriesBridge",
+    "keyframes": [
+      {
+        "at": {
+          "era": "AD",
+          "year": 4750,
+          "approx": true
+        },
+        "radius": 0
+      },
+      {
+        "at": {
+          "era": "AD",
+          "year": 4800,
+          "approx": true
+        },
+        "radius": 5
+      },
+      {
+        "at": {
+          "era": "AD",
+          "year": 4851,
+          "approx": true
+        },
+        "radius": 5
+      },
+      {
+        "at": {
+          "era": "AD",
+          "year": 4900,
+          "approx": true
+        },
+        "radius": 0
+      }
+    ],
+    "revealedBy": ["the-stars-like-dust/exile-from-earth"]
+  },
+  {
+    "id": "trantorian-empire",
+    "name": "Trantor and the Galactic Empire",
+    "summary": "A republic on one world that grew into an Empire of twenty-five million planets, then broke apart.",
+    "center": "trantor",
+    "color": "brassLight",
+    "keyframes": [
+      {
+        "at": {
+          "era": "AD",
+          "year": 8500,
+          "approx": true
+        },
+        "radius": 0
+      },
+      {
+        "at": {
+          "era": "AD",
+          "year": 11129,
+          "approx": true
+        },
+        "radius": 55
+      },
+      {
+        "at": {
+          "era": "GE",
+          "year": 1,
+          "approx": true
+        },
+        "radius": 140
+      },
+      {
+        "at": {
+          "era": "GE",
+          "year": 12067
+        },
+        "radius": 145
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 50
+        },
+        "radius": 115
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 195,
+          "approx": true
+        },
+        "radius": 95
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 270,
+          "approx": true
+        },
+        "radius": 0
+      }
+    ],
+    "revealedBy": [
+      "the-currents-of-space/the-man-without-a-memory",
+      "pebble-in-the-sky/the-archaeologist",
+      "prelude-to-foundation/the-arrival",
+      "foundation/the-psychohistorians"
+    ]
+  },
+  {
+    "id": "the-foundation",
+    "name": "The Foundation",
+    "summary": "From a scholars' colony on Terminus to a trading power in the Periphery.",
+    "center": "terminus",
+    "color": "pulpRed",
+    "keyframes": [
+      {
+        "at": {
+          "era": "GE",
+          "year": 12069
+        },
+        "radius": 0
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 50
+        },
+        "radius": 3
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 80
+        },
+        "radius": 10
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 155,
+          "approx": true
+        },
+        "radius": 22
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 195,
+          "approx": true
+        },
+        "radius": 28
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 310,
+          "approx": true
+        },
+        "radius": 35
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 311,
+          "approx": true
+        },
+        "radius": 0
+      }
+    ],
+    "revealedBy": ["foundation/the-psychohistorians"]
+  },
+  {
+    "id": "union-of-worlds",
+    "name": "The Union of Worlds",
+    "summary": "The Mule's realm, ruled from Kalgan: about a tenth of the Galaxy.",
+    "center": "kalgan",
+    "color": "nebulaTeal",
+    "keyframes": [
+      {
+        "at": {
+          "era": "FE",
+          "year": 305,
+          "approx": true
+        },
+        "radius": 0
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 311,
+          "approx": true
+        },
+        "radius": 40
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 315,
+          "approx": true
+        },
+        "radius": 65
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 320,
+          "approx": true
+        },
+        "radius": 60
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 330,
+          "approx": true
+        },
+        "radius": 0
+      }
+    ],
+    "revealedBy": ["foundation-and-empire/the-mule"]
+  },
+  {
+    "id": "foundation-federation",
+    "name": "The Foundation Federation",
+    "summary": "The Foundation restored after the Mule, growing towards a second Empire.",
+    "center": "terminus",
+    "color": "pulpRed",
+    "keyframes": [
+      {
+        "at": {
+          "era": "FE",
+          "year": 340,
+          "approx": true
+        },
+        "radius": 0
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 377
+        },
+        "radius": 40
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 498
+        },
+        "radius": 75
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 510
+        },
+        "radius": 78
+      }
+    ],
+    "revealedBy": ["second-foundation/search-by-the-foundation", "foundations-edge/exile-from-terminus"]
+  },
+  {
+    "id": "gaia",
+    "name": "Gaia",
+    "summary": "A world that is a single mind, with a plan for the whole Galaxy.",
+    "center": "gaia",
+    "color": "teal",
+    "keyframes": [
+      {
+        "at": {
+          "era": "FE",
+          "year": 490
+        },
+        "radius": 0
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 498
+        },
+        "radius": 4
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 510
+        },
+        "radius": 4
+      }
+    ],
+    "revealedBy": ["foundations-edge/gaia"]
+  }
+]

@@ -143,3 +143,23 @@ export const Thread = z.object({
   stops: z.array(ThreadStop).min(2),
 });
 export type Thread = z.infer<typeof Thread>;
+
+export const PolityKeyframe = z.object({
+  at: DateRef,
+  /** Galaxy units; 0 means the realm does not exist yet (or any more). */
+  radius: z.number().min(0),
+});
+
+/** A political realm drawn as a translucent region that changes with time (docs/DESIGN.md §3.1). */
+export const Polity = z.object({
+  id,
+  name: z.string().min(1),
+  summary: z.string().min(1),
+  /** The world it is centred on. */
+  center: id,
+  /** Colour token, from the palette in src/theme/tokens.ts. */
+  color: z.enum(['teal', 'amber', 'pulpRed', 'brassLight', 'seriesBridge', 'nebulaTeal']),
+  keyframes: z.array(PolityKeyframe).min(2),
+  revealedBy: Reveal,
+});
+export type Polity = z.infer<typeof Polity>;
