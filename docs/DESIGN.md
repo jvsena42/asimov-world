@@ -86,8 +86,10 @@ becomes a bottom sheet above the chronometer.
   overlay can be switched off.
 - **The galactic core** holds a supermassive black hole: a dark shadow in the glow of the core stars, a
   photon ring and a slowly turning accretion disc, drawn larger than scale and well inside Trantor's
-  distance. It is the _Galactic Core_ landmark in the encyclopedia. Landmarks are common knowledge, not
-  something a book reveals, so they have no spoiler gate and are always shown.
+  distance. It is the _Galactic Core_ landmark in the encyclopedia. The black hole itself is common
+  knowledge, so the landmark is always shown. What the books add is gated: _Prelude to Foundation_ keeps
+  Trantor near the centre rather than at it, and _Forward the Foundation_ has ships go around the core to
+  reach Santanni.
 - Keyboard and screen-reader route to the map: a **Worlds** menu lists every world on the map at the
   current date (and spoiler horizon) and flies to it. The canvas itself is labelled as an image.
 - The 3D scene and the post-processing effects load as separate chunks, so the instrument panel
@@ -236,8 +238,9 @@ In short:
 - **World**: `id`, `name`, `position` (galaxy units), `positionConfidence` + `positionNote`,
   `prominence` (`major` worlds keep their label at galaxy scale), in-universe `from`/`to`,
   `revealedBy`, and `facets`. `kind` is `world` (the default) or `landmark`: a landmark (the galactic
-  core) has no `revealedBy` on itself or its facets and is always shown. The data tests allow an ungated
-  fact only on a landmark.
+  core) has no `revealedBy` of its own and is always shown. Its facets may be ungated (common knowledge,
+  such as the black hole itself) or gated like any other fact (what the books say about it). The data
+  tests allow an ungated fact only on a landmark.
 - **Character**: `id`, `name`, `kind` (human/robot/other), gated `aliases`, `revealedBy`, `facets`.
 - **Facet**: one fact: `text` (in-universe voice), optional `ooc` note, in-universe `from`/`to`, and
   `revealedBy` (one part, or a list when several books reveal it).
