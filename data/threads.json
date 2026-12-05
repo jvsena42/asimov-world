@@ -1,0 +1,356 @@
+[
+  {
+    "id": "the-long-watch",
+    "title": "The Long Watch",
+    "summary": "The robot R. Daneel Olivaw, across twenty thousand years.",
+    "stops": [
+      {
+        "at": {
+          "era": "AD",
+          "year": 3421,
+          "approx": true
+        },
+        "world": "earth",
+        "caption": "A humaniform robot arrives in New York as a detective's partner, and passes for a man.",
+        "parts": ["the-caves-of-steel/a-murder-in-spacetown"],
+        "revealedBy": ["the-caves-of-steel/a-murder-in-spacetown"]
+      },
+      {
+        "at": {
+          "era": "AD",
+          "year": 3422,
+          "approx": true
+        },
+        "world": "solaria",
+        "caption": "With Baley again, on a world where people cannot bear each other's presence.",
+        "parts": ["the-naked-sun/summons-to-solaria"],
+        "revealedBy": ["the-naked-sun/summons-to-solaria"]
+      },
+      {
+        "at": {
+          "era": "AD",
+          "year": 3424,
+          "approx": true
+        },
+        "world": "aurora",
+        "caption": "On Aurora, Daneel meets the old robot Giskard, who is more than he seems.",
+        "parts": ["the-robots-of-dawn/a-robots-death"],
+        "revealedBy": ["the-robots-of-dawn/a-robots-death"]
+      },
+      {
+        "at": {
+          "era": "AD",
+          "year": 3624,
+          "approx": true
+        },
+        "world": "earth",
+        "caption": "Two centuries on, the robots fail to save Earth from slow poisoning, and Daneel inherits the Zeroth Law: protect humanity as a whole.",
+        "parts": ["robots-and-empire/the-plot-against-earth"],
+        "revealedBy": ["robots-and-empire/the-plot-against-earth"]
+      },
+      {
+        "at": {
+          "era": "GE",
+          "year": 12020
+        },
+        "world": "trantor",
+        "caption": "Nearly twenty thousand years later, as the First Minister Demerzel and the journalist Hummin, he steers a young Hari Seldon towards psychohistory.",
+        "parts": ["prelude-to-foundation/the-arrival", "prelude-to-foundation/wye"],
+        "revealedBy": ["prelude-to-foundation/wye"]
+      },
+      {
+        "at": {
+          "era": "GE",
+          "year": 12028,
+          "approx": true
+        },
+        "world": "trantor",
+        "caption": "A rumour that the First Minister is a robot forces Demerzel to step aside, leaving Seldon in his place.",
+        "parts": ["forward-the-foundation/eto-demerzel"],
+        "revealedBy": ["forward-the-foundation/eto-demerzel"]
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 499,
+          "approx": true
+        },
+        "world": "earth",
+        "caption": "At the end of the search for Earth, the travellers find him on the Moon, worn out and still keeping watch.",
+        "parts": ["foundation-and-earth/earth"],
+        "revealedBy": ["foundation-and-earth/earth"]
+      }
+    ]
+  },
+  {
+    "id": "the-fate-of-earth",
+    "title": "The Fate of Earth",
+    "summary": "How humanity's first world was poisoned, scorned and forgotten.",
+    "stops": [
+      {
+        "at": {
+          "era": "AD",
+          "year": 3421,
+          "approx": true
+        },
+        "world": "earth",
+        "caption": "Eight billion people in enclosed Cities, afraid of the sky and of the Spacers.",
+        "parts": ["the-caves-of-steel/a-murder-in-spacetown"],
+        "revealedBy": ["the-caves-of-steel/a-murder-in-spacetown"]
+      },
+      {
+        "at": {
+          "era": "AD",
+          "year": 3624,
+          "approx": true
+        },
+        "world": "earth",
+        "caption": "A Spacer plot starts Earth's crust on a slow slide into radioactivity.",
+        "parts": ["robots-and-empire/the-plot-against-earth"],
+        "revealedBy": ["robots-and-empire/the-plot-against-earth"]
+      },
+      {
+        "at": {
+          "era": "AD",
+          "year": 4850,
+          "approx": true
+        },
+        "world": "earth",
+        "caption": "In the Kingdom era Earth is a radioactive backwater, though its archives still draw students.",
+        "parts": ["the-stars-like-dust/exile-from-earth"],
+        "revealedBy": ["the-stars-like-dust/exile-from-earth"]
+      },
+      {
+        "at": {
+          "era": "GE",
+          "year": 827
+        },
+        "world": "earth",
+        "caption": "Under the Empire, Earth is a poor, resented province, and its few people plot revenge.",
+        "parts": ["pebble-in-the-sky/the-stranger"],
+        "revealedBy": ["pebble-in-the-sky/the-stranger"]
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 498
+        },
+        "world": "terminus",
+        "caption": "Five centuries into the Foundational Era, nobody knows where Earth was. A historian wants to find it.",
+        "parts": ["foundations-edge/exile-from-terminus"],
+        "revealedBy": ["foundations-edge/exile-from-terminus"]
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 499,
+          "approx": true
+        },
+        "world": "earth",
+        "caption": "Found at last: a dead, glowing world with a secret on its moon.",
+        "parts": ["foundation-and-earth/earth"],
+        "revealedBy": ["foundation-and-earth/earth"]
+      }
+    ]
+  },
+  {
+    "id": "mentalics",
+    "title": "Mentalics",
+    "summary": "Minds that can read and shape other minds.",
+    "stops": [
+      {
+        "at": {
+          "era": "AD",
+          "year": 2021,
+          "approx": true
+        },
+        "world": "earth",
+        "caption": "A robot built by accident can read thoughts, and cannot bear to hurt anyone with the truth.",
+        "parts": ["i-robot/liar"],
+        "revealedBy": ["i-robot/liar"]
+      },
+      {
+        "at": {
+          "era": "AD",
+          "year": 3424,
+          "approx": true
+        },
+        "world": "aurora",
+        "caption": "Giskard's secret: he can sense and nudge human minds.",
+        "parts": ["the-robots-of-dawn/before-the-chairman"],
+        "revealedBy": ["the-robots-of-dawn/before-the-chairman"]
+      },
+      {
+        "at": {
+          "era": "GE",
+          "year": 12058
+        },
+        "world": "trantor",
+        "caption": "Seldon's granddaughter Wanda can hear thoughts. Minds like hers become the seed of a second Foundation.",
+        "parts": ["forward-the-foundation/wanda-seldon"],
+        "revealedBy": ["forward-the-foundation/wanda-seldon"]
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 310,
+          "approx": true
+        },
+        "world": "kalgan",
+        "caption": "A mutant who can change people's feelings takes the Foundation without a real fight.",
+        "parts": ["foundation-and-empire/the-mule"],
+        "revealedBy": ["foundation-and-empire/the-mule"]
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 376
+        },
+        "world": "trantor",
+        "caption": "The Second Foundation is found where it always was, guarding the Plan with trained minds.",
+        "parts": ["second-foundation/search-by-the-foundation"],
+        "revealedBy": ["second-foundation/search-by-the-foundation"]
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 498
+        },
+        "world": "gaia",
+        "caption": "A whole world that shares one mind meets the Second Foundation's best Speaker.",
+        "parts": ["foundations-edge/gaia"],
+        "revealedBy": ["foundations-edge/gaia"]
+      }
+    ]
+  },
+  {
+    "id": "the-zeroth-law",
+    "title": "The Three Laws and the Zeroth",
+    "summary": "From a robot stuck between two laws to robots that guard all of humanity.",
+    "stops": [
+      {
+        "at": {
+          "era": "AD",
+          "year": 2015
+        },
+        "world": "earth",
+        "caption": "On Mercury, a robot caught between two of the Three Laws runs in circles.",
+        "parts": ["i-robot/runaround"],
+        "revealedBy": ["i-robot/runaround"]
+      },
+      {
+        "at": {
+          "era": "AD",
+          "year": 2052
+        },
+        "world": "earth",
+        "caption": "The Machines that run Earth's economy have begun to protect humanity as a whole, quietly.",
+        "parts": ["i-robot/the-evitable-conflict"],
+        "revealedBy": ["i-robot/the-evitable-conflict"]
+      },
+      {
+        "at": {
+          "era": "AD",
+          "year": 3624,
+          "approx": true
+        },
+        "world": "earth",
+        "caption": "Giskard and Daneel reason their way to a law above the First: a robot may not harm humanity.",
+        "parts": ["robots-and-empire/the-plot-against-earth"],
+        "revealedBy": ["robots-and-empire/the-plot-against-earth"]
+      },
+      {
+        "at": {
+          "era": "GE",
+          "year": 12021,
+          "approx": true
+        },
+        "world": "trantor",
+        "caption": "Psychohistory is, among other things, a robot's tool for keeping the Zeroth Law.",
+        "parts": ["prelude-to-foundation/wye"],
+        "revealedBy": ["prelude-to-foundation/wye"]
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 499,
+          "approx": true
+        },
+        "world": "earth",
+        "caption": "Gaia and its planned Galaxia are the Zeroth Law carried to its end.",
+        "parts": ["foundation-and-earth/earth"],
+        "revealedBy": ["foundation-and-earth/earth"]
+      }
+    ]
+  },
+  {
+    "id": "seldon-crises",
+    "title": "Seldon Crises",
+    "summary": "The turning points Seldon foresaw, and the one he did not.",
+    "stops": [
+      {
+        "at": {
+          "era": "FE",
+          "year": 50
+        },
+        "world": "terminus",
+        "caption": "First crisis: Anacreon wants Terminus, and the Encyclopedists cannot see that the encyclopedia is not the point.",
+        "parts": ["foundation/the-encyclopedists"],
+        "revealedBy": ["foundation/the-encyclopedists"]
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 80
+        },
+        "world": "anacreon",
+        "caption": "Second crisis: Anacreon attacks a Foundation that rules its neighbours through religion.",
+        "parts": ["foundation/the-mayors"],
+        "revealedBy": ["foundation/the-mayors"]
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 155,
+          "approx": true
+        },
+        "world": "korell",
+        "caption": "Third crisis: trade, not faith, becomes the Foundation's weapon.",
+        "parts": ["foundation/the-merchant-princes"],
+        "revealedBy": ["foundation/the-merchant-princes"]
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 195,
+          "approx": true
+        },
+        "world": "siwenna",
+        "caption": "Fourth crisis: the dying Empire sends its last great general.",
+        "parts": ["foundation-and-empire/the-general"],
+        "revealedBy": ["foundation-and-empire/the-general"]
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 310,
+          "approx": true
+        },
+        "world": "kalgan",
+        "caption": "The Mule: a crisis the Plan never foresaw.",
+        "parts": ["foundation-and-empire/the-mule"],
+        "revealedBy": ["foundation-and-empire/the-mule"]
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 377
+        },
+        "world": "trantor",
+        "caption": "The Second Foundation repairs the Plan, and makes sure nobody looks for it again.",
+        "parts": ["second-foundation/search-by-the-foundation"],
+        "revealedBy": ["second-foundation/search-by-the-foundation"]
+      }
+    ]
+  }
+]

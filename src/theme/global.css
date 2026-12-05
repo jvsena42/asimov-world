@@ -991,6 +991,87 @@ input {
   font-style: italic;
 }
 
+/* ---------- Thread tours ---------- */
+
+.thread-select {
+  width: 120px;
+  padding: 4px 6px;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-amber);
+  background: var(--color-navy);
+  border: 1px solid var(--color-amber-dim);
+  border-radius: var(--radius-button);
+}
+
+.tour {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + var(--space-sm));
+  width: min(460px, 100%);
+  padding: var(--space-sm) var(--space-md) var(--space-md);
+  color: var(--color-paper);
+  background: rgba(7, 9, 15, 0.88);
+  border: 1px solid var(--color-amber-dim);
+  border-left: 4px solid var(--color-amber);
+  border-radius: var(--radius-button);
+  box-shadow: 0 0 24px rgba(255, 154, 31, 0.15);
+}
+.tour__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.tour__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-amber);
+}
+.tour__count {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--color-paper-shade);
+}
+.tour .encyclopedia__close {
+  color: var(--color-paper);
+  border-color: var(--color-amber-dim);
+}
+.tour__where {
+  margin: var(--space-sm) 0 2px;
+  font-family: var(--font-crt);
+  font-size: 1.05rem;
+  color: var(--color-amber);
+  text-shadow: 0 0 6px var(--color-amber-glow);
+}
+.tour__caption {
+  margin: 0 0 var(--space-sm);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.tour__parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 0 0 var(--space-sm);
+  font-size: 0.72rem;
+  color: var(--color-paper-shade);
+}
+.tour__controls {
+  display: flex;
+  gap: var(--space-sm);
+}
+.text-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
 /* ---------- Small screens ---------- */
 
 @media (max-width: 720px) {
@@ -1036,8 +1117,21 @@ input {
   .tape__segment:not(.is-current) {
     color: transparent;
   }
-  .parts-card {
+  .parts-card,
+  .tour {
     width: 100%;
+  }
+  .controls:has(.thread-select) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-sm);
+  }
+  .thread-select {
+    order: 3;
+    width: 100%;
+  }
+  .hud:has(.tour) .encyclopedia {
+    display: none;
   }
   .shelf {
     max-height: calc(100vh - 360px);

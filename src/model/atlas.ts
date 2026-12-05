@@ -6,9 +6,10 @@ import { z } from 'zod';
 import booksJson from '../../data/books.json';
 import charactersJson from '../../data/characters.json';
 import chronologyJson from '../../data/chronology.json';
+import threadsJson from '../../data/threads.json';
 import worldsJson from '../../data/worlds.json';
 import { epochsOf, toT, type Epochs } from './chronology';
-import { Book, Character, Chronology, World, type DateRef, type Part } from './schemas';
+import { Book, Character, Chronology, Thread, World, type DateRef, type Part } from './schemas';
 
 export interface PartInfo extends Part {
   book: Book;
@@ -24,6 +25,7 @@ export interface Atlas {
   parts: PartInfo[];
   worlds: World[];
   characters: Character[];
+  threads: Thread[];
   partById: Map<string, PartInfo>;
   bookById: Map<string, Book>;
   worldById: Map<string, World>;
@@ -36,11 +38,13 @@ export function buildAtlas(raw: {
   worlds: unknown;
   characters: unknown;
   chronology: unknown;
+  threads?: unknown;
 }): Atlas {
   const chronology = Chronology.parse(raw.chronology);
   const books = z.array(Book).parse(raw.books);
   const worlds = z.array(World).parse(raw.worlds);
   const characters = z.array(Character).parse(raw.characters);
+  const threads = z.array(Thread).parse(raw.threads ?? []);
   const epochs = epochsOf(chronology);
   const t = (d: DateRef) => toT(d, epochs);
 
@@ -58,6 +62,7 @@ export function buildAtlas(raw: {
     parts,
     worlds,
     characters,
+    threads,
     partById: new Map(parts.map((p) => [p.id, p])),
     bookById: new Map(books.map((b) => [b.id, b])),
     worldById: new Map(worlds.map((w) => [w.id, w])),
@@ -71,6 +76,7 @@ export const atlas: Atlas = buildAtlas({
   worlds: worldsJson,
   characters: charactersJson,
   chronology: chronologyJson,
+  threads: threadsJson,
 });
 
 /** Parts set on a world, in story-time order. */

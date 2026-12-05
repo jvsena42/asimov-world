@@ -10,6 +10,7 @@ import { DiagramRings } from './DiagramRings';
 import { Galaxy } from './Galaxy';
 import { WorldMarkers } from './WorldMarkers';
 import { PartRoute } from './PartRoute';
+import { ThreadPath } from './ThreadPath';
 import { getPreset, DEFAULT_PRESET } from './cameraPresets';
 
 export function GalaxyScene() {
@@ -34,6 +35,7 @@ export function GalaxyScene() {
         <DiagramRings />
         <WorldMarkers animate={animate} />
         <PartRoute />
+        <ThreadPath />
       </Suspense>
       <CameraRig animate={animate} />
       {effects && (

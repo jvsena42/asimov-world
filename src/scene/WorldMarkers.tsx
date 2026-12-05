@@ -10,6 +10,7 @@ import type { World } from '../model/schemas';
 import { worldExistsAt } from '../model/timeline';
 import { worldVisible } from '../model/spoilers';
 import { useGate } from '../state/useGate';
+import { useThread } from '../state/useThread';
 
 /**
  * Markers are drawn inside the 3D scene (not as DOM overlays) so they also work in VR.
@@ -28,10 +29,13 @@ function TimedMarker({ world, animate }: { world: World; animate: boolean }) {
   const gate = useGate();
   const known = worldVisible(atlas, gate, world);
   const shown = useAtlas((s) => s.selectedId === world.id || worldExistsAt(atlas, world, s.t));
-  return known && shown ? <Marker world={world} animate={animate} /> : null;
+  const { thread, stops } = useThread();
+  const dim = !!thread && !stops.some((s) => s.world === world.id);
+  return known && shown ? <Marker world={world} animate={animate} dim={dim} /> : null;
 }
 
-function Marker({ world, animate }: { world: World; animate: boolean }) {
+/** `dim`: a tour is running and this world is not on it. */
+function Marker({ world, animate, dim }: { world: World; animate: boolean; dim: boolean }) {
   const selected = useAtlas((s) => s.selectedId === world.id);
   const inPart = useAtlas((s) => {
     const p = s.partId ? atlas.partById.get(s.partId) : undefined;
@@ -52,7 +56,7 @@ function Marker({ world, animate }: { world: World; animate: boolean }) {
     if (!root.current) return;
     const d = camera.position.distanceTo(root.current.position);
     root.current.scale.setScalar(Math.max(d * SCREEN_SCALE, MIN_SCALE) * (major ? 1 : 0.75));
-    if (label.current) label.current.visible = major || active || d < MINOR_LABEL_DISTANCE;
+    if (label.current) label.current.visible = active || (!dim && (major || d < MINOR_LABEL_DISTANCE));
   });
 
   const color = world.positionConfidence === 'speculative' ? palette.teal : palette.amber;
@@ -81,12 +85,22 @@ function Marker({ world, animate }: { world: World; animate: boolean }) {
         </mesh>
         <mesh>
           <circleGeometry args={[0.45, 24]} />
-          <meshBasicMaterial color={color} toneMapped={false} />
+          <meshBasicMaterial
+            color={color}
+            transparent
+            opacity={dim && !active ? 0.3 : 1}
+            toneMapped={false}
+          />
         </mesh>
         <group ref={ring}>
           <mesh>
             <ringGeometry args={[active ? 1.3 : 1.0, active ? 1.45 : 1.1, 40, 1, 0, Math.PI * 1.6]} />
-            <meshBasicMaterial color={color} transparent opacity={active ? 0.95 : 0.6} toneMapped={false} />
+            <meshBasicMaterial
+              color={color}
+              transparent
+              opacity={active ? 0.95 : dim ? 0.15 : 0.6}
+              toneMapped={false}
+            />
           </mesh>
         </group>
         <Text
