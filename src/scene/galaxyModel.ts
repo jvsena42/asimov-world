@@ -7,6 +7,7 @@ import { createRandom, type Random } from './random';
  * and Sol sits about 82 units (8.2 kpc) from the core.
  */
 export const GALAXY_RADIUS = 150;
+
 export const UNITS_PER_KPC = 10;
 
 export interface GalaxyOptions {
@@ -24,6 +25,19 @@ export const defaultGalaxyOptions: GalaxyOptions = {
   arms: 4,
   // Wider than the real Milky Way (~12°) so the arms read clearly at a glance.
   pitchDeg: 19,
+};
+
+/** Sol's distance from the core, in units. */
+const SOL_R = 82;
+
+/**
+ * The Orion Spur (the Local Arm): a short arm segment between two major arms that the Sun
+ * lies in. `offset` puts its spine through Sol, at angle 0.
+ */
+export const SPUR = {
+  offset: -Math.log(SOL_R / 12) / Math.tan((defaultGalaxyOptions.pitchDeg * Math.PI) / 180),
+  rMin: 62,
+  rMax: 104,
 };
 
 export interface GalaxyPoints {
@@ -88,6 +102,7 @@ export function generateGalaxy(opts: Partial<GalaxyOptions> = {}): GalaxyPoints 
     disc: Math.round(7000 * o.density),
     halo: Math.round(2500 * o.density),
     nebulae: Math.round(600 * o.density),
+    spur: Math.round(4000 * o.density),
   };
   const total = Object.values(counts).reduce((a, b) => a + b, 0);
   const w = createWriter(total);
@@ -128,7 +143,10 @@ export function generateGalaxy(opts: Partial<GalaxyOptions> = {}): GalaxyPoints 
     const y = rand.normal() * (0.8 + r * 0.006);
     const t = Math.min(r / GALAXY_RADIUS, 1);
     mix.copy(warm).lerp(t < 0.5 ? white : cool, t < 0.5 ? t * 2 : (t - 0.5) * 2);
-    w.push(x, y, z, jitterColor(mix, rand, 1), rand.range(0.8, 2.2));
+    // Young, hot blue-white stars crowd the spines of the arms.
+    const young = Math.abs(across) < spread * 0.6 && rand.next() < 0.3;
+    if (young) mix.lerp(cool, 0.7);
+    w.push(x, y, z, jitterColor(mix, rand, 1), young ? rand.range(1.4, 2.6) : rand.range(0.8, 2.2));
   }
 
   // Disc of field stars between the arms.
@@ -152,6 +170,22 @@ export function generateGalaxy(opts: Partial<GalaxyOptions> = {}): GalaxyPoints 
     w.push(r * s * Math.cos(phi), r * u * 0.55, r * s * Math.sin(phi), white, rand.range(0.3, 0.8));
   }
 
+  // The Orion Spur, thinner than an arm and fading at both ends.
+  for (let i = 0; i < counts.spur; i++) {
+    const r = rand.range(SPUR.rMin, SPUR.rMax);
+    const fade = Math.sin(((r - SPUR.rMin) / (SPUR.rMax - SPUR.rMin)) * Math.PI);
+    if (rand.next() > fade) continue;
+    const theta = spiralAngle(r, SPUR.offset, o.pitchDeg);
+    const spread = 1.2 + r * 0.03;
+    const across = rand.normal() * spread;
+    const along = rand.normal() * spread * 0.6;
+    const x = Math.cos(theta) * (r + across) - Math.sin(theta) * along;
+    const z = Math.sin(theta) * (r + across) + Math.cos(theta) * along;
+    const y = rand.normal() * 0.9;
+    mix.copy(white).lerp(cool, rand.range(0.2, 0.8));
+    w.push(x, y, z, jitterColor(mix, rand, 1), rand.range(0.7, 2));
+  }
+
   // Nebula knots: small bright clusters along the major arms.
   for (let i = 0; i < counts.nebulae; i++) {
     const arm = (Math.floor(rand.next() * (o.arms / 2)) * 2) % o.arms;
@@ -160,7 +194,8 @@ export function generateGalaxy(opts: Partial<GalaxyOptions> = {}): GalaxyPoints 
     const x = Math.cos(theta) * r + rand.normal() * 2.5;
     const z = Math.sin(theta) * r + rand.normal() * 2.5;
     const y = rand.normal() * 0.6;
-    w.push(x, y, z, rand.next() < 0.6 ? teal : red, rand.range(2, 4.5));
+    // Mostly glowing pink-red star-forming clouds; some teal, the pulp-cover accent.
+    w.push(x, y, z, rand.next() < 0.35 ? teal : red, rand.range(2, 4.5));
   }
 
   return w.finish();

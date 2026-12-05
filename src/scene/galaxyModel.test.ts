@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GALAXY_RADIUS, generateGalaxy, spiralAngle } from './galaxyModel';
+import { GALAXY_RADIUS, SPUR, defaultGalaxyOptions, generateGalaxy, spiralAngle } from './galaxyModel';
 
 describe('generateGalaxy', () => {
   it('is deterministic for the same seed', () => {
@@ -42,5 +42,11 @@ describe('generateGalaxy', () => {
 describe('spiralAngle', () => {
   it('winds outward monotonically', () => {
     expect(spiralAngle(100, 0, 13)).toBeGreaterThan(spiralAngle(50, 0, 13));
+  });
+});
+
+describe('SPUR', () => {
+  it('runs through Sol at angle 0', () => {
+    expect(spiralAngle(82, SPUR.offset, defaultGalaxyOptions.pitchDeg)).toBeCloseTo(0, 6);
   });
 });

@@ -71,6 +71,11 @@ becomes a bottom sheet above the chronometer.
 ### 3.1 The galaxy
 
 - A stylized spiral galaxy with Sol placed realistically and the core at the center.
+- The Milky Way is drawn in two layers. Star points (bulge, bar, four arms, field stars, halo and
+  star-forming knots) sit over a diffuse glow of unresolved stars that follows the same arms, from the
+  same spiral formula in a shader. Dark dust lanes run along the inner edge of the two major arms, the
+  bar is warm and the arms are blue-white with young stars. Sol lies in the Orion Spur, a short faint
+  arm segment between two major arms, as the real Sun does.
 - Worlds are glowing markers. Only worlds that exist (and are unlocked) at the current time are shown.
 - **Political overlays** change with time and are drawn as translucent spheres or regions:
   - the Spacer worlds (about 50) around Sol

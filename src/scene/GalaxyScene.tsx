@@ -6,6 +6,7 @@ import { useReducedMotion } from '../state/useReducedMotion';
 import { CameraRig } from './CameraRig';
 import { DiagramRings } from './DiagramRings';
 import { Galaxy } from './Galaxy';
+import { GalaxyGlow } from './GalaxyGlow';
 import { Landmarks } from './Landmarks';
 import { WorldMarkers } from './WorldMarkers';
 import { PartRoute } from './PartRoute';
@@ -55,6 +56,7 @@ export default function GalaxyScene() {
         <XR store={xrStore}>
           <color attach="background" args={[palette.ink]} />
           <fog attach="fog" args={[palette.ink, 500, 1400]} />
+          <GalaxyGlow />
           <Galaxy animate={animate} />
           <Landmarks animate={animate} />
           <Suspense fallback={null}>
