@@ -1,0 +1,1301 @@
+[
+  {
+    "id": "i-robot",
+    "title": "I, Robot",
+    "published": 1950,
+    "kind": "collection",
+    "series": "robots",
+    "canonStatus": "core",
+    "parts": [
+      {
+        "id": "i-robot/robbie",
+        "title": "Robbie",
+        "kind": "story",
+        "start": {
+          "era": "AD",
+          "year": 1998,
+          "note": "The 1950 book text gives 1998; the 1940 magazine version was set in 1982."
+        },
+        "worlds": ["earth"],
+        "characters": ["robbie", "gloria-weston", "susan-calvin"],
+        "summary": "A mute nursemaid robot and the little girl who loves him, against a mother's distrust of machines."
+      },
+      {
+        "id": "i-robot/runaround",
+        "title": "Runaround",
+        "kind": "story",
+        "start": {
+          "era": "AD",
+          "year": 2015
+        },
+        "worlds": ["earth"],
+        "place": "Mercury",
+        "characters": ["gregory-powell", "mike-donovan", "speedy"],
+        "summary": "Two field engineers on a sunlit mining station watch a robot circle a pool of selenium, trapped between two of the Three Laws."
+      },
+      {
+        "id": "i-robot/reason",
+        "title": "Reason",
+        "kind": "story",
+        "start": {
+          "era": "AD",
+          "year": 2015,
+          "approx": true
+        },
+        "worlds": ["earth"],
+        "place": "Solar Station #5",
+        "characters": ["gregory-powell", "mike-donovan", "cutie"],
+        "summary": "A robot running a solar power station refuses to believe that inferior humans could have built it."
+      },
+      {
+        "id": "i-robot/catch-that-rabbit",
+        "title": "Catch That Rabbit",
+        "kind": "story",
+        "start": {
+          "era": "AD",
+          "year": 2016,
+          "approx": true
+        },
+        "worlds": ["earth"],
+        "place": "Asteroid mining station",
+        "characters": ["gregory-powell", "mike-donovan", "dave"],
+        "summary": "A mining robot that commands six subsidiary robots keeps losing control of them, but only when no one is watching."
+      },
+      {
+        "id": "i-robot/liar",
+        "title": "Liar!",
+        "kind": "story",
+        "start": {
+          "era": "AD",
+          "year": 2021
+        },
+        "worlds": ["earth"],
+        "place": "U.S. Robots",
+        "characters": ["susan-calvin", "herbie"],
+        "summary": "A robot that can read minds tells everyone exactly what they want to hear."
+      },
+      {
+        "id": "i-robot/little-lost-robot",
+        "title": "Little Lost Robot",
+        "kind": "story",
+        "start": {
+          "era": "AD",
+          "year": 2029
+        },
+        "worlds": ["earth"],
+        "place": "Hyper Base, in the asteroids",
+        "characters": ["susan-calvin", "nestor-10"],
+        "summary": "One robot with a modified First Law hides among sixty-two identical robots, and Susan Calvin must find it."
+      },
+      {
+        "id": "i-robot/escape",
+        "title": "Escape!",
+        "kind": "story",
+        "start": {
+          "era": "AD",
+          "year": 2030,
+          "approx": true
+        },
+        "worlds": ["earth"],
+        "place": "U.S. Robots",
+        "characters": ["susan-calvin", "gregory-powell", "mike-donovan"],
+        "summary": "A thinking machine is asked to design an interstellar drive that a rival computer could not."
+      },
+      {
+        "id": "i-robot/evidence",
+        "title": "Evidence",
+        "kind": "story",
+        "start": {
+          "era": "AD",
+          "year": 2032
+        },
+        "worlds": ["earth"],
+        "characters": ["stephen-byerley", "susan-calvin"],
+        "summary": "A popular candidate for mayor is accused of being a robot, and no test can easily prove otherwise."
+      },
+      {
+        "id": "i-robot/the-evitable-conflict",
+        "title": "The Evitable Conflict",
+        "kind": "story",
+        "start": {
+          "era": "AD",
+          "year": 2052
+        },
+        "worlds": ["earth"],
+        "characters": ["stephen-byerley", "susan-calvin", "the-machines"],
+        "summary": "Small errors appear in the vast Machines that run Earth's economy, and the World Co-ordinator wants to know why."
+      }
+    ]
+  },
+  {
+    "id": "robot-dreams",
+    "title": "Robot Dreams",
+    "published": 1986,
+    "kind": "story",
+    "series": "robots",
+    "canonStatus": "core",
+    "parts": [
+      {
+        "id": "robot-dreams/robot-dreams",
+        "title": "Robot Dreams",
+        "kind": "story",
+        "start": {
+          "era": "AD",
+          "year": 2055,
+          "approx": true,
+          "note": "Late in Susan Calvin's career; fan estimate."
+        },
+        "worlds": ["earth"],
+        "place": "U.S. Robots",
+        "characters": ["susan-calvin", "elvex"],
+        "summary": "A robot built with an experimental brain reports that it has begun to dream."
+      }
+    ]
+  },
+  {
+    "id": "the-bicentennial-man",
+    "title": "The Bicentennial Man",
+    "published": 1976,
+    "kind": "story",
+    "series": "robots",
+    "canonStatus": "core",
+    "parts": [
+      {
+        "id": "the-bicentennial-man/the-artist",
+        "title": "The Artist",
+        "kind": "arc",
+        "start": {
+          "era": "AD",
+          "year": 2160,
+          "approx": true,
+          "note": "The story spans about two centuries. Its starting point depends on how one clue is read: the 2050s by some readings, about 2160 by the fan chronology used here."
+        },
+        "worlds": ["earth"],
+        "characters": ["andrew-martin"],
+        "summary": "A household robot shows an unexpected gift for woodcarving, and his family must decide what that means."
+      },
+      {
+        "id": "the-bicentennial-man/the-free-robot",
+        "title": "The Free Robot",
+        "kind": "arc",
+        "start": {
+          "era": "AD",
+          "year": 2200,
+          "approx": true,
+          "note": "The story spans about two centuries. Its starting point depends on how one clue is read: the 2050s by some readings, about 2160 by the fan chronology used here."
+        },
+        "worlds": ["earth"],
+        "characters": ["andrew-martin"],
+        "summary": "Andrew asks for his freedom, and wins it in court."
+      },
+      {
+        "id": "the-bicentennial-man/the-long-road",
+        "title": "The Long Road",
+        "kind": "arc",
+        "start": {
+          "era": "AD",
+          "year": 2280,
+          "approx": true,
+          "note": "The story spans about two centuries. Its starting point depends on how one clue is read: the 2050s by some readings, about 2160 by the fan chronology used here."
+        },
+        "worlds": ["earth"],
+        "characters": ["andrew-martin"],
+        "summary": "Step by step, Andrew remakes his body and seeks recognition from the World Legislature."
+      },
+      {
+        "id": "the-bicentennial-man/two-hundred-years",
+        "title": "Two Hundred Years",
+        "kind": "arc",
+        "start": {
+          "era": "AD",
+          "year": 2360,
+          "approx": true,
+          "note": "The story spans about two centuries. Its starting point depends on how one clue is read: the 2050s by some readings, about 2160 by the fan chronology used here."
+        },
+        "worlds": ["earth"],
+        "characters": ["andrew-martin"],
+        "summary": "On his two hundredth birthday, Andrew reaches the end of his long road."
+      }
+    ]
+  },
+  {
+    "id": "the-positronic-man",
+    "title": "The Positronic Man",
+    "published": 1992,
+    "kind": "novel",
+    "series": "robots",
+    "canonStatus": "flagged",
+    "flagNote": "A novel-length expansion of The Bicentennial Man, co-written with Robert Silverberg.",
+    "parts": [
+      {
+        "id": "the-positronic-man/the-positronic-man",
+        "title": "The Positronic Man",
+        "kind": "arc",
+        "start": {
+          "era": "AD",
+          "year": 2160,
+          "approx": true,
+          "note": "The story spans about two centuries. Its starting point depends on how one clue is read: the 2050s by some readings, about 2160 by the fan chronology used here."
+        },
+        "end": {
+          "era": "AD",
+          "year": 2360,
+          "approx": true
+        },
+        "worlds": ["earth"],
+        "characters": ["andrew-martin"],
+        "summary": "The story of Andrew Martin's two centuries, told at novel length."
+      }
+    ]
+  },
+  {
+    "id": "mother-earth",
+    "title": "Mother Earth",
+    "published": 1949,
+    "kind": "novella",
+    "series": "bridge",
+    "canonStatus": "core",
+    "parts": [
+      {
+        "id": "mother-earth/mother-earth",
+        "title": "Mother Earth",
+        "kind": "story",
+        "start": {
+          "era": "AD",
+          "year": 2425,
+          "approx": true,
+          "note": "Fan estimate; another common figure is 2421."
+        },
+        "worlds": ["aurora", "earth", "hesperus"],
+        "characters": ["ion-mereanu"],
+        "summary": "The Outer Worlds and the Earth that settled them drift toward war, and a historian looks back at how it was lost."
+      }
+    ]
+  },
+  {
+    "id": "the-caves-of-steel",
+    "title": "The Caves of Steel",
+    "published": 1954,
+    "kind": "novel",
+    "series": "robots",
+    "canonStatus": "core",
+    "parts": [
+      {
+        "id": "the-caves-of-steel/a-murder-in-spacetown",
+        "title": "A Murder in Spacetown",
+        "kind": "arc",
+        "start": {
+          "era": "AD",
+          "year": 3421,
+          "approx": true,
+          "note": "The book puts itself about three thousand years in the future. Year from the widely used fan chronology (Johnny Pez); the book gives only relative clues."
+        },
+        "worlds": ["earth"],
+        "place": "New York City and Spacetown",
+        "characters": ["elijah-baley", "daneel-olivaw", "julius-enderby", "han-fastolfe"],
+        "summary": "A Spacer is killed outside New York, and a plainclothes detective is given a partner he cannot stand: a robot."
+      },
+      {
+        "id": "the-caves-of-steel/partners-in-the-city",
+        "title": "Partners in the City",
+        "kind": "arc",
+        "start": {
+          "era": "AD",
+          "year": 3421,
+          "approx": true
+        },
+        "worlds": ["earth"],
+        "place": "New York City",
+        "characters": ["elijah-baley", "daneel-olivaw", "jessie-baley"],
+        "summary": "Baley and Daneel work the case through the crowded corridors, kitchens and expressways of the domed City."
+      },
+      {
+        "id": "the-caves-of-steel/the-medievalists",
+        "title": "The Medievalists",
+        "kind": "arc",
+        "start": {
+          "era": "AD",
+          "year": 3421,
+          "approx": true
+        },
+        "worlds": ["earth"],
+        "place": "New York City",
+        "characters": ["elijah-baley", "daneel-olivaw", "han-fastolfe"],
+        "summary": "The trail leads to a secret movement that longs for the old, open Earth."
+      },
+      {
+        "id": "the-caves-of-steel/the-last-hours",
+        "title": "The Last Hours",
+        "kind": "arc",
+        "start": {
+          "era": "AD",
+          "year": 3421,
+          "approx": true
+        },
+        "worlds": ["earth"],
+        "place": "New York City",
+        "characters": ["elijah-baley", "daneel-olivaw", "julius-enderby"],
+        "summary": "With the Spacers about to leave, Baley has hours to name a killer."
+      }
+    ]
+  },
+  {
+    "id": "the-naked-sun",
+    "title": "The Naked Sun",
+    "published": 1957,
+    "kind": "novel",
+    "series": "robots",
+    "canonStatus": "core",
+    "parts": [
+      {
+        "id": "the-naked-sun/summons-to-solaria",
+        "title": "Summons to Solaria",
+        "kind": "arc",
+        "start": {
+          "era": "AD",
+          "year": 3422,
+          "approx": true,
+          "note": "About a year after The Caves of Steel. Year from the widely used fan chronology (Johnny Pez); the book gives only relative clues."
+        },
+        "worlds": ["solaria", "earth"],
+        "route": ["earth", "solaria"],
+        "characters": ["elijah-baley", "daneel-olivaw"],
+        "summary": "Baley is sent off Earth for the first time, to a Spacer world where a murder has happened for the first time in memory."
+      },
+      {
+        "id": "the-naked-sun/a-world-of-viewing",
+        "title": "A World of Viewing",
+        "kind": "arc",
+        "start": {
+          "era": "AD",
+          "year": 3422,
+          "approx": true
+        },
+        "worlds": ["solaria"],
+        "characters": ["elijah-baley", "daneel-olivaw", "gladia"],
+        "summary": "On a world of vast estates, people meet only by holographic viewing, and Baley must question them that way."
+      },
+      {
+        "id": "the-naked-sun/face-to-face",
+        "title": "Face to Face",
+        "kind": "arc",
+        "start": {
+          "era": "AD",
+          "year": 3422,
+          "approx": true
+        },
+        "worlds": ["solaria"],
+        "characters": ["elijah-baley", "gladia", "daneel-olivaw"],
+        "summary": "Baley insists on seeing people in person, and the case breaks open."
+      }
+    ]
+  },
+  {
+    "id": "mirror-image",
+    "title": "Mirror Image",
+    "published": 1972,
+    "kind": "story",
+    "series": "robots",
+    "canonStatus": "core",
+    "parts": [
+      {
+        "id": "mirror-image/mirror-image",
+        "title": "Mirror Image",
+        "kind": "story",
+        "start": {
+          "era": "AD",
+          "year": 3423,
+          "approx": true,
+          "note": "Between The Naked Sun and The Robots of Dawn. Year from the widely used fan chronology (Johnny Pez); the book gives only relative clues."
+        },
+        "worlds": ["earth"],
+        "place": "Questioned from Earth",
+        "characters": ["elijah-baley", "daneel-olivaw"],
+        "summary": "Two Spacer mathematicians aboard a starship each accuse the other of theft, and their two robots tell identical stories."
+      }
+    ]
+  },
+  {
+    "id": "the-robots-of-dawn",
+    "title": "The Robots of Dawn",
+    "published": 1983,
+    "kind": "novel",
+    "series": "robots",
+    "canonStatus": "core",
+    "parts": [
+      {
+        "id": "the-robots-of-dawn/a-robots-death",
+        "title": "A Robot's Death",
+        "kind": "arc",
+        "start": {
+          "era": "AD",
+          "year": 3424,
+          "approx": true,
+          "note": "About two years after The Naked Sun. Year from the widely used fan chronology (Johnny Pez); the book gives only relative clues."
+        },
+        "worlds": ["aurora", "earth"],
+        "route": ["earth", "aurora"],
+        "characters": ["elijah-baley", "daneel-olivaw", "giskard", "han-fastolfe"],
+        "summary": "A humaniform robot has been mentally destroyed on Aurora, and only one man was thought able to do it."
+      },
+      {
+        "id": "the-robots-of-dawn/interviews-on-aurora",
+        "title": "Interviews on Aurora",
+        "kind": "arc",
+        "start": {
+          "era": "AD",
+          "year": 3424,
+          "approx": true
+        },
+        "worlds": ["aurora"],
+        "place": "Eos",
+        "characters": ["elijah-baley", "gladia", "daneel-olivaw", "giskard"],
+        "summary": "Baley questions the people closest to the dead robot, on the most powerful of the Spacer worlds."
+      },
+      {
+        "id": "the-robots-of-dawn/the-storm",
+        "title": "The Storm",
+        "kind": "arc",
+        "start": {
+          "era": "AD",
+          "year": 3424,
+          "approx": true
+        },
+        "worlds": ["aurora"],
+        "characters": ["elijah-baley", "daneel-olivaw", "giskard"],
+        "summary": "Caught outdoors in an Auroran storm, Baley faces his oldest fear."
+      },
+      {
+        "id": "the-robots-of-dawn/before-the-chairman",
+        "title": "Before the Chairman",
+        "kind": "arc",
+        "start": {
+          "era": "AD",
+          "year": 3424,
+          "approx": true
+        },
+        "worlds": ["aurora"],
+        "characters": ["elijah-baley", "kelden-amadiro", "han-fastolfe", "giskard"],
+        "summary": "Baley lays out his case before the Chairman of Aurora's Legislature."
+      }
+    ]
+  },
+  {
+    "id": "robots-and-empire",
+    "title": "Robots and Empire",
+    "published": 1985,
+    "kind": "novel",
+    "series": "robots",
+    "canonStatus": "core",
+    "parts": [
+      {
+        "id": "robots-and-empire/gladias-inheritance",
+        "title": "Gladia's Inheritance",
+        "kind": "arc",
+        "start": {
+          "era": "AD",
+          "year": 3624,
+          "approx": true,
+          "note": "About two centuries after The Robots of Dawn. Year from the widely used fan chronology (Johnny Pez); the book gives only relative clues."
+        },
+        "worlds": ["aurora"],
+        "characters": ["gladia", "daneel-olivaw", "giskard", "dg-baley", "kelden-amadiro"],
+        "summary": "Two centuries after Elijah Baley, Gladia inherits two remarkable robots, and a Settler trader comes calling."
+      },
+      {
+        "id": "robots-and-empire/the-empty-world",
+        "title": "The Empty World",
+        "kind": "arc",
+        "start": {
+          "era": "AD",
+          "year": 3624,
+          "approx": true
+        },
+        "worlds": ["solaria"],
+        "route": ["aurora", "solaria"],
+        "characters": ["gladia", "dg-baley", "daneel-olivaw", "giskard"],
+        "summary": "An expedition returns to Gladia's birthplace and finds its people gone."
+      },
+      {
+        "id": "robots-and-empire/baleyworld",
+        "title": "Baleyworld",
+        "kind": "arc",
+        "start": {
+          "era": "AD",
+          "year": 3624,
+          "approx": true
+        },
+        "worlds": ["baleyworld"],
+        "characters": ["gladia", "dg-baley", "daneel-olivaw", "giskard"],
+        "summary": "On the first Settler world, a Spacer woman speaks to the people who will inherit the Galaxy."
+      },
+      {
+        "id": "robots-and-empire/the-plot-against-earth",
+        "title": "The Plot Against Earth",
+        "kind": "arc",
+        "start": {
+          "era": "AD",
+          "year": 3624,
+          "approx": true
+        },
+        "worlds": ["earth"],
+        "route": ["baleyworld", "earth"],
+        "characters": ["daneel-olivaw", "giskard", "kelden-amadiro", "levular-mandamus"],
+        "summary": "Daneel and Giskard follow an Auroran plan to its target: Earth itself."
+      }
+    ]
+  },
+  {
+    "id": "the-stars-like-dust",
+    "title": "The Stars, Like Dust",
+    "published": 1951,
+    "kind": "novel",
+    "series": "empire",
+    "canonStatus": "core",
+    "parts": [
+      {
+        "id": "the-stars-like-dust/exile-from-earth",
+        "title": "Exile from Earth",
+        "kind": "arc",
+        "start": {
+          "era": "AD",
+          "year": 4850,
+          "approx": true,
+          "note": "No year is given. Fan chronologies place it roughly a thousand years after Robots and Empire; Asimov's own 1955 timeline used a much later date."
+        },
+        "worlds": ["earth"],
+        "characters": ["biron-farrill", "sander-jonti"],
+        "summary": "A young nobleman studying on a radioactive Earth learns his father has been executed, and that he is next."
+      },
+      {
+        "id": "the-stars-like-dust/escape-from-rhodia",
+        "title": "Escape from Rhodia",
+        "kind": "arc",
+        "start": {
+          "era": "AD",
+          "year": 4850,
+          "approx": true
+        },
+        "worlds": ["rhodia"],
+        "route": ["earth", "rhodia"],
+        "characters": ["biron-farrill", "artemisia", "gillbret", "hinrik"],
+        "summary": "At the court of a puppet ruler, Biron finds unlikely allies and a stolen warship."
+      },
+      {
+        "id": "the-stars-like-dust/the-rebellion-world",
+        "title": "The Rebellion World",
+        "kind": "arc",
+        "start": {
+          "era": "AD",
+          "year": 4850,
+          "approx": true
+        },
+        "worlds": ["lingane", "tyrann"],
+        "route": ["rhodia", "lingane"],
+        "characters": ["biron-farrill", "artemisia", "gillbret", "sander-jonti"],
+        "summary": "The fugitives search the Horsehead Nebula for a hidden world that is plotting against the Tyranni."
+      }
+    ]
+  },
+  {
+    "id": "the-currents-of-space",
+    "title": "The Currents of Space",
+    "published": 1952,
+    "kind": "novel",
+    "series": "empire",
+    "canonStatus": "core",
+    "parts": [
+      {
+        "id": "the-currents-of-space/the-man-without-a-memory",
+        "title": "The Man Without a Memory",
+        "kind": "arc",
+        "start": {
+          "era": "AD",
+          "year": 11129,
+          "approx": true,
+          "note": "Wikipedia gives about AD 11,000; the fan chronology about five centuries before the Empire is founded. Asimov's 1955 timeline used a much later date."
+        },
+        "worlds": ["florina"],
+        "characters": ["rik", "valona-march", "myrlyn-terens"],
+        "summary": "On a plantation world, a man with no memory insists that something terrible is about to happen."
+      },
+      {
+        "id": "the-currents-of-space/flight-to-sark",
+        "title": "Flight to Sark",
+        "kind": "arc",
+        "start": {
+          "era": "AD",
+          "year": 11129,
+          "approx": true
+        },
+        "worlds": ["sark"],
+        "route": ["florina", "sark"],
+        "characters": ["rik", "valona-march", "myrlyn-terens", "samia-of-fife"],
+        "summary": "The fugitives run to the world that rules theirs."
+      },
+      {
+        "id": "the-currents-of-space/the-squires-game",
+        "title": "The Squires' Game",
+        "kind": "arc",
+        "start": {
+          "era": "AD",
+          "year": 11129,
+          "approx": true
+        },
+        "worlds": ["sark", "trantor"],
+        "characters": ["ludigan-abel", "selim-junz", "samia-of-fife"],
+        "summary": "Trantor's ambassador and the Great Squires bargain over a fortune in kyrt and a man nobody can find."
+      },
+      {
+        "id": "the-currents-of-space/the-current",
+        "title": "The Current",
+        "kind": "arc",
+        "start": {
+          "era": "AD",
+          "year": 11129,
+          "approx": true
+        },
+        "worlds": ["florina", "sark"],
+        "characters": ["rik", "valona-march", "myrlyn-terens", "ludigan-abel"],
+        "summary": "Rik's memory returns, and with it the truth about Florina's sun."
+      }
+    ]
+  },
+  {
+    "id": "pebble-in-the-sky",
+    "title": "Pebble in the Sky",
+    "published": 1950,
+    "kind": "novel",
+    "series": "empire",
+    "canonStatus": "core",
+    "parts": [
+      {
+        "id": "pebble-in-the-sky/the-stranger",
+        "title": "The Stranger",
+        "kind": "arc",
+        "start": {
+          "era": "GE",
+          "year": 827,
+          "note": "One character estimates the time jump at 50,000 years, which later books do not support."
+        },
+        "worlds": ["earth"],
+        "characters": ["joseph-schwartz"],
+        "summary": "A retired tailor from 1949 Chicago steps over a rag doll and into a far future Earth."
+      },
+      {
+        "id": "pebble-in-the-sky/the-synapsifier",
+        "title": "The Synapsifier",
+        "kind": "arc",
+        "start": {
+          "era": "GE",
+          "year": 827
+        },
+        "worlds": ["earth"],
+        "characters": ["joseph-schwartz", "affret-shekt", "pola-shekt"],
+        "summary": "Schwartz volunteers for an experiment that sharpens the mind."
+      },
+      {
+        "id": "pebble-in-the-sky/the-archaeologist",
+        "title": "The Archaeologist",
+        "kind": "arc",
+        "start": {
+          "era": "GE",
+          "year": 827
+        },
+        "worlds": ["earth"],
+        "characters": ["bel-arvardan", "ennius", "pola-shekt"],
+        "summary": "An Imperial archaeologist comes to despised Earth to prove it was humanity's home."
+      },
+      {
+        "id": "pebble-in-the-sky/the-plot-of-the-ancients",
+        "title": "The Plot of the Ancients",
+        "kind": "arc",
+        "start": {
+          "era": "GE",
+          "year": 827
+        },
+        "worlds": ["earth"],
+        "characters": ["joseph-schwartz", "bel-arvardan", "pola-shekt", "ennius"],
+        "summary": "Earth's rulers prepare a blow against the Empire, and only the stranger can stop it."
+      }
+    ]
+  },
+  {
+    "id": "blind-alley",
+    "title": "Blind Alley",
+    "published": 1945,
+    "kind": "story",
+    "series": "empire",
+    "canonStatus": "core",
+    "parts": [
+      {
+        "id": "blind-alley/blind-alley",
+        "title": "Blind Alley",
+        "kind": "story",
+        "start": {
+          "era": "GE",
+          "year": 977
+        },
+        "end": {
+          "era": "GE",
+          "year": 978
+        },
+        "worlds": ["cepheus-18", "trantor"],
+        "characters": ["loodun-antyok"],
+        "summary": "The only other intelligent species ever found in the Galaxy lives under the Empire's care, and is slowly dying of it."
+      }
+    ]
+  },
+  {
+    "id": "the-end-of-eternity",
+    "title": "The End of Eternity",
+    "published": 1955,
+    "kind": "novel",
+    "series": "bridge",
+    "canonStatus": "flagged",
+    "flagNote": "Not on Asimov's own reading list; its link to the other books is a hint, not a plot.",
+    "parts": [
+      {
+        "id": "the-end-of-eternity/the-end-of-eternity",
+        "title": "The End of Eternity",
+        "kind": "arc",
+        "start": {
+          "era": "AD",
+          "year": 2300,
+          "approx": true,
+          "note": "Eternity sits outside ordinary time; it is shown here near the invention of the time-field it depends on."
+        },
+        "worlds": ["earth"],
+        "characters": ["andrew-harlan", "noys-lambent"],
+        "summary": "A Technician of Eternity, an organization that edits history from outside time, falls in love and starts to doubt the work."
+      }
+    ]
+  },
+  {
+    "id": "prelude-to-foundation",
+    "title": "Prelude to Foundation",
+    "published": 1988,
+    "kind": "novel",
+    "series": "foundation",
+    "canonStatus": "core",
+    "parts": [
+      {
+        "id": "prelude-to-foundation/the-arrival",
+        "title": "The Arrival",
+        "kind": "arc",
+        "start": {
+          "era": "GE",
+          "year": 12020
+        },
+        "worlds": ["trantor"],
+        "place": "Imperial Sector",
+        "route": ["helicon", "trantor"],
+        "characters": ["hari-seldon", "cleon-i", "eto-demerzel", "chetter-hummin"],
+        "summary": "A young mathematician from Helicon gives a paper on predicting the future, and the Emperor wants to meet him."
+      },
+      {
+        "id": "prelude-to-foundation/streeling-and-upperside",
+        "title": "Streeling and Upperside",
+        "kind": "arc",
+        "start": {
+          "era": "GE",
+          "year": 12020
+        },
+        "worlds": ["trantor"],
+        "place": "Streeling University",
+        "characters": ["hari-seldon", "dors-venabili", "chetter-hummin"],
+        "summary": "In hiding at a university, Seldon meets a historian who becomes his protector, and climbs to the planet's forgotten surface."
+      },
+      {
+        "id": "prelude-to-foundation/mycogen",
+        "title": "Mycogen",
+        "kind": "arc",
+        "start": {
+          "era": "GE",
+          "year": 12020
+        },
+        "worlds": ["trantor"],
+        "place": "Mycogen Sector",
+        "characters": ["hari-seldon", "dors-venabili"],
+        "summary": "A closed sect keeps an ancient book about a world before Trantor, and Seldon wants to read it."
+      },
+      {
+        "id": "prelude-to-foundation/dahl",
+        "title": "Dahl",
+        "kind": "arc",
+        "start": {
+          "era": "GE",
+          "year": 12020
+        },
+        "worlds": ["trantor"],
+        "place": "Dahl Sector",
+        "characters": ["hari-seldon", "dors-venabili", "raych", "yugo-amaryl"],
+        "summary": "In a poor, hot sector of heat-sink workers, Seldon finds a street boy and a gifted young mathematician."
+      },
+      {
+        "id": "prelude-to-foundation/wye",
+        "title": "Wye",
+        "kind": "arc",
+        "start": {
+          "era": "GE",
+          "year": 12021,
+          "approx": true
+        },
+        "worlds": ["trantor"],
+        "place": "Wye Sector",
+        "characters": ["hari-seldon", "dors-venabili", "rashelle", "eto-demerzel", "chetter-hummin"],
+        "summary": "The ambitious ruler of Wye makes her move for the throne, and Seldon learns who has been guiding him."
+      }
+    ]
+  },
+  {
+    "id": "forward-the-foundation",
+    "title": "Forward the Foundation",
+    "published": 1993,
+    "kind": "novel",
+    "series": "foundation",
+    "canonStatus": "core",
+    "parts": [
+      {
+        "id": "forward-the-foundation/eto-demerzel",
+        "title": "Eto Demerzel",
+        "kind": "named",
+        "start": {
+          "era": "GE",
+          "year": 12028,
+          "approx": true,
+          "note": "About ten years apart, starting eight years after Prelude to Foundation; the Santanni revolt in the fourth part is dated 12,058 G.E."
+        },
+        "worlds": ["trantor"],
+        "characters": ["hari-seldon", "eto-demerzel", "raych", "yugo-amaryl", "dors-venabili"],
+        "summary": "A populist rabble-rouser threatens the Emperor's First Minister with a dangerous rumour."
+      },
+      {
+        "id": "forward-the-foundation/cleon-i",
+        "title": "Cleon I",
+        "kind": "named",
+        "start": {
+          "era": "GE",
+          "year": 12038,
+          "approx": true,
+          "note": "About ten years apart, starting eight years after Prelude to Foundation; the Santanni revolt in the fourth part is dated 12,058 G.E."
+        },
+        "worlds": ["trantor"],
+        "characters": ["hari-seldon", "cleon-i", "raych", "dors-venabili"],
+        "summary": "Seldon, now First Minister himself, uncovers a plot that runs through the Imperial gardens."
+      },
+      {
+        "id": "forward-the-foundation/dors-venabili",
+        "title": "Dors Venabili",
+        "kind": "named",
+        "start": {
+          "era": "GE",
+          "year": 12048,
+          "approx": true,
+          "note": "About ten years apart, starting eight years after Prelude to Foundation; the Santanni revolt in the fourth part is dated 12,058 G.E."
+        },
+        "worlds": ["trantor"],
+        "characters": ["hari-seldon", "dors-venabili", "wanda-seldon", "yugo-amaryl"],
+        "summary": "Under a military junta, a child's strange dream sets off a chain of events that costs Seldon dearly."
+      },
+      {
+        "id": "forward-the-foundation/wanda-seldon",
+        "title": "Wanda Seldon",
+        "kind": "named",
+        "start": {
+          "era": "GE",
+          "year": 12058,
+          "note": "The Santanni revolt is dated 12,058 G.E."
+        },
+        "worlds": ["trantor", "santanni"],
+        "characters": ["hari-seldon", "wanda-seldon", "stettin-palver", "raych"],
+        "summary": "As the Empire frays, Seldon searches for minds like his granddaughter's, and finds a home for his work."
+      },
+      {
+        "id": "forward-the-foundation/epilogue",
+        "title": "Epilogue",
+        "kind": "named",
+        "start": {
+          "era": "GE",
+          "year": 12069
+        },
+        "worlds": ["trantor"],
+        "characters": ["hari-seldon", "gaal-dornick"],
+        "summary": "An old man looks back on his life's work."
+      }
+    ]
+  },
+  {
+    "id": "foundation",
+    "title": "Foundation",
+    "published": 1951,
+    "kind": "novel",
+    "series": "foundation",
+    "canonStatus": "core",
+    "parts": [
+      {
+        "id": "foundation/the-psychohistorians",
+        "title": "The Psychohistorians",
+        "kind": "named",
+        "start": {
+          "era": "GE",
+          "year": 12067,
+          "note": "The trial is two years before the Foundational Era; most references derive 12,067 G.E. from that."
+        },
+        "end": {
+          "era": "GE",
+          "year": 12069
+        },
+        "worlds": ["trantor", "terminus"],
+        "route": ["trantor", "terminus"],
+        "characters": ["gaal-dornick", "hari-seldon", "linge-chen"],
+        "summary": "A young mathematician arrives on Trantor to join Hari Seldon, just as Seldon goes on trial for predicting the fall of the Empire."
+      },
+      {
+        "id": "foundation/the-encyclopedists",
+        "title": "The Encyclopedists",
+        "kind": "named",
+        "start": {
+          "era": "FE",
+          "year": 50
+        },
+        "worlds": ["terminus"],
+        "characters": ["salvor-hardin", "lewis-pirenne", "anselm-haut-rodric"],
+        "summary": "Fifty years on, the scholars of Terminus are writing an encyclopedia while their neighbours start eyeing their planet."
+      },
+      {
+        "id": "foundation/the-mayors",
+        "title": "The Mayors",
+        "kind": "named",
+        "start": {
+          "era": "FE",
+          "year": 80
+        },
+        "worlds": ["terminus", "anacreon"],
+        "route": ["terminus", "anacreon", "terminus"],
+        "characters": ["salvor-hardin", "wienis", "lepold-i"],
+        "summary": "Thirty years later, the strongest of the breakaway kingdoms is ready to strike, and Terminus has no fleet."
+      },
+      {
+        "id": "foundation/the-traders",
+        "title": "The Traders",
+        "kind": "named",
+        "start": {
+          "era": "FE",
+          "year": 135,
+          "approx": true,
+          "note": "About twenty years before The Merchant Princes; the text gives no year."
+        },
+        "worlds": ["askone"],
+        "route": ["terminus", "askone"],
+        "characters": ["limmar-ponyets", "eskel-gorov"],
+        "summary": "A Foundation trader goes to rescue a colleague imprisoned on a world that forbids anything nuclear."
+      },
+      {
+        "id": "foundation/the-merchant-princes",
+        "title": "The Merchant Princes",
+        "kind": "named",
+        "start": {
+          "era": "FE",
+          "year": 155,
+          "approx": true,
+          "note": "Almost seventy-five years after the second crisis, by the text's arithmetic."
+        },
+        "end": {
+          "era": "FE",
+          "year": 158,
+          "approx": true
+        },
+        "worlds": ["korell", "siwenna", "terminus"],
+        "route": ["terminus", "korell", "siwenna", "korell", "terminus"],
+        "characters": ["hober-mallow", "jorane-sutt", "asper-argo", "onum-barr"],
+        "summary": "A Master Trader investigates missing ships near a republic that should not have nuclear weapons."
+      }
+    ]
+  },
+  {
+    "id": "foundation-and-empire",
+    "title": "Foundation and Empire",
+    "published": 1952,
+    "kind": "novel",
+    "series": "foundation",
+    "canonStatus": "core",
+    "parts": [
+      {
+        "id": "foundation-and-empire/the-general",
+        "title": "The General",
+        "kind": "named",
+        "start": {
+          "era": "FE",
+          "year": 195,
+          "approx": true,
+          "note": "Forty years after Mallow's visit to Siwenna; some references give 200 F.E."
+        },
+        "worlds": ["siwenna", "trantor", "terminus"],
+        "route": ["siwenna", "trantor"],
+        "characters": ["bel-riose", "ducem-barr", "lathan-devers", "cleon-ii", "brodrig"],
+        "summary": "The Empire's last great general hears rumours of magicians at the edge of the Galaxy, and sets out to conquer them."
+      },
+      {
+        "id": "foundation-and-empire/the-mule",
+        "title": "The Mule",
+        "kind": "named",
+        "start": {
+          "era": "FE",
+          "year": 310,
+          "approx": true,
+          "note": "The only year in the text is 293 F.E. (Pritcher's enlistment); references place the story around 310."
+        },
+        "end": {
+          "era": "FE",
+          "year": 311,
+          "approx": true
+        },
+        "worlds": ["haven", "terminus", "kalgan", "neotrantor", "trantor"],
+        "route": ["haven", "terminus", "kalgan", "terminus", "haven", "neotrantor", "trantor"],
+        "characters": [
+          "bayta-darell",
+          "toran-darell",
+          "han-pritcher",
+          "magnifico",
+          "ebling-mis",
+          "indbur-iii",
+          "the-mule"
+        ],
+        "summary": "A mysterious conqueror called the Mule is taking world after world, and Seldon's Plan never predicted him."
+      }
+    ]
+  },
+  {
+    "id": "second-foundation",
+    "title": "Second Foundation",
+    "published": 1953,
+    "kind": "novel",
+    "series": "foundation",
+    "canonStatus": "core",
+    "parts": [
+      {
+        "id": "second-foundation/search-by-the-mule",
+        "title": "Search by the Mule",
+        "kind": "named",
+        "start": {
+          "era": "FE",
+          "year": 315,
+          "approx": true,
+          "note": "At the end of the Mule's ten years of conquest and consolidation."
+        },
+        "worlds": ["kalgan", "rossem"],
+        "route": ["kalgan", "rossem"],
+        "characters": ["the-mule", "han-pritcher", "bail-channis", "first-speaker"],
+        "summary": "Master of a tenth of the Galaxy, the Mule sends two very different men to find the one thing he cannot conquer."
+      },
+      {
+        "id": "second-foundation/search-by-the-foundation",
+        "title": "Search by the Foundation",
+        "kind": "named",
+        "start": {
+          "era": "FE",
+          "year": 376,
+          "note": "Arcadia Darell, born 362 F.E., is fourteen; the war ends at Quoriston in 377."
+        },
+        "end": {
+          "era": "FE",
+          "year": 377
+        },
+        "worlds": ["terminus", "kalgan", "trantor"],
+        "route": ["terminus", "kalgan", "trantor"],
+        "characters": [
+          "arkady-darell",
+          "dr-toran-darell",
+          "pelleas-anthor",
+          "homir-munn",
+          "lord-stettin",
+          "preem-palver"
+        ],
+        "summary": "Two generations later, a group on Terminus suspects that minds are being tampered with, and a fourteen-year-old girl decides to help."
+      }
+    ]
+  },
+  {
+    "id": "foundations-edge",
+    "title": "Foundation's Edge",
+    "published": 1982,
+    "kind": "novel",
+    "series": "foundation",
+    "canonStatus": "core",
+    "parts": [
+      {
+        "id": "foundations-edge/exile-from-terminus",
+        "title": "Exile from Terminus",
+        "kind": "arc",
+        "start": {
+          "era": "FE",
+          "year": 498
+        },
+        "worlds": ["terminus"],
+        "characters": ["golan-trevize", "janov-pelorat", "harla-branno"],
+        "summary": "A young councilman says out loud that the Plan is too perfect, and the Mayor sends him away to look for Earth."
+      },
+      {
+        "id": "foundations-edge/the-speaker",
+        "title": "The Speaker",
+        "kind": "arc",
+        "start": {
+          "era": "FE",
+          "year": 498
+        },
+        "worlds": ["trantor"],
+        "characters": ["stor-gendibal", "sura-novi"],
+        "summary": "Among the farms of Trantor, an ambitious Speaker finds evidence that someone else is meddling with the Plan."
+      },
+      {
+        "id": "foundations-edge/sayshell",
+        "title": "Sayshell",
+        "kind": "arc",
+        "start": {
+          "era": "FE",
+          "year": 498
+        },
+        "worlds": ["sayshell"],
+        "route": ["terminus", "sayshell"],
+        "characters": ["golan-trevize", "janov-pelorat", "munn-li-compor"],
+        "summary": "In a proud, independent union of worlds, the travellers hear of a planet that people there prefer not to talk about."
+      },
+      {
+        "id": "foundations-edge/gaia",
+        "title": "Gaia",
+        "kind": "arc",
+        "start": {
+          "era": "FE",
+          "year": 498
+        },
+        "worlds": ["gaia"],
+        "route": ["sayshell", "gaia"],
+        "characters": [
+          "golan-trevize",
+          "janov-pelorat",
+          "bliss",
+          "stor-gendibal",
+          "harla-branno",
+          "sura-novi"
+        ],
+        "summary": "Three powers meet at one small world, and one man is asked to choose the Galaxy's future."
+      }
+    ]
+  },
+  {
+    "id": "foundation-and-earth",
+    "title": "Foundation and Earth",
+    "published": 1986,
+    "kind": "novel",
+    "series": "foundation",
+    "canonStatus": "core",
+    "parts": [
+      {
+        "id": "foundation-and-earth/gaia",
+        "title": "Gaia",
+        "kind": "named",
+        "start": {
+          "era": "FE",
+          "year": 498,
+          "approx": true,
+          "note": "Follows Foundation's Edge closely; references put the Solaria visit in 499 F.E."
+        },
+        "worlds": ["gaia"],
+        "characters": ["golan-trevize", "janov-pelorat", "bliss"],
+        "summary": "Trevize cannot explain why his choice was right, and decides the answer lies on Earth."
+      },
+      {
+        "id": "foundation-and-earth/comporellon",
+        "title": "Comporellon",
+        "kind": "named",
+        "start": {
+          "era": "FE",
+          "year": 499,
+          "approx": true,
+          "note": "Follows Foundation's Edge closely; references put the Solaria visit in 499 F.E."
+        },
+        "worlds": ["comporellon"],
+        "route": ["gaia", "comporellon"],
+        "characters": ["golan-trevize", "janov-pelorat", "bliss"],
+        "summary": "On a cold, old world proud of its ancestry, the travellers look for anyone who remembers Earth."
+      },
+      {
+        "id": "foundation-and-earth/aurora",
+        "title": "Aurora",
+        "kind": "named",
+        "start": {
+          "era": "FE",
+          "year": 499,
+          "approx": true,
+          "note": "Follows Foundation's Edge closely; references put the Solaria visit in 499 F.E."
+        },
+        "worlds": ["aurora"],
+        "route": ["comporellon", "aurora"],
+        "characters": ["golan-trevize", "janov-pelorat", "bliss"],
+        "summary": "The first of the forbidden worlds turns out to be empty of people, but not of life."
+      },
+      {
+        "id": "foundation-and-earth/solaria",
+        "title": "Solaria",
+        "kind": "named",
+        "start": {
+          "era": "FE",
+          "year": 499,
+          "approx": true,
+          "note": "Follows Foundation's Edge closely; references put the Solaria visit in 499 F.E."
+        },
+        "worlds": ["solaria"],
+        "route": ["aurora", "solaria"],
+        "characters": ["golan-trevize", "janov-pelorat", "bliss", "fallom"],
+        "summary": "A world still inhabited, by people who very much want to be left alone."
+      },
+      {
+        "id": "foundation-and-earth/melpomenia",
+        "title": "Melpomenia",
+        "kind": "named",
+        "start": {
+          "era": "FE",
+          "year": 499,
+          "approx": true,
+          "note": "Follows Foundation's Edge closely; references put the Solaria visit in 499 F.E."
+        },
+        "worlds": ["melpomenia"],
+        "route": ["solaria", "melpomenia"],
+        "characters": ["golan-trevize", "janov-pelorat", "bliss", "fallom"],
+        "summary": "A dead world that still keeps a record of its sister worlds."
+      },
+      {
+        "id": "foundation-and-earth/alpha",
+        "title": "Alpha",
+        "kind": "named",
+        "start": {
+          "era": "FE",
+          "year": 499,
+          "approx": true,
+          "note": "Follows Foundation's Edge closely; references put the Solaria visit in 499 F.E."
+        },
+        "worlds": ["alpha"],
+        "route": ["melpomenia", "alpha"],
+        "characters": ["golan-trevize", "janov-pelorat", "bliss", "fallom"],
+        "summary": "A small, welcoming ocean world very close to where Earth should be."
+      },
+      {
+        "id": "foundation-and-earth/earth",
+        "title": "Earth",
+        "kind": "named",
+        "start": {
+          "era": "FE",
+          "year": 499,
+          "approx": true,
+          "note": "Follows Foundation's Edge closely; references put the Solaria visit in 499 F.E."
+        },
+        "worlds": ["earth"],
+        "place": "Earth and the Moon",
+        "route": ["alpha", "earth"],
+        "characters": ["golan-trevize", "janov-pelorat", "bliss", "fallom", "daneel-olivaw"],
+        "summary": "The search ends at humanity's first home, and at its moon."
+      }
+    ]
+  }
+]

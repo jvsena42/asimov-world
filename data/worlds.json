@@ -1,0 +1,596 @@
+[
+  {
+    "id": "earth",
+    "name": "Earth",
+    "position": [82, 0.4, 0],
+    "positionConfidence": "stated",
+    "positionNote": "The Sun's real position: about 8.2 kpc from the galactic centre.",
+    "prominence": "major",
+    "revealedBy": "i-robot/robbie",
+    "facets": [
+      {
+        "text": "Third planet of Sol and, by most accounts, the world where humanity began.",
+        "revealedBy": "i-robot/robbie"
+      },
+      {
+        "text": "Its people live packed into vast enclosed Cities and fear the open sky.",
+        "from": {
+          "era": "AD",
+          "year": 3000,
+          "approx": true
+        },
+        "to": {
+          "era": "AD",
+          "year": 3700,
+          "approx": true
+        },
+        "revealedBy": "the-caves-of-steel/a-murder-in-spacetown"
+      },
+      {
+        "text": "Its crust grows slowly radioactive over the centuries, until the planet can no longer be lived on.",
+        "from": {
+          "era": "AD",
+          "year": 3625,
+          "approx": true
+        },
+        "revealedBy": "robots-and-empire/the-plot-against-earth"
+      },
+      {
+        "text": "In the time of the Empire, a poor and resented province; the idea that it was humanity's birthplace is a minority view.",
+        "from": {
+          "era": "GE",
+          "year": 1
+        },
+        "to": {
+          "era": "GE",
+          "year": 1000,
+          "approx": true
+        },
+        "revealedBy": "pebble-in-the-sky/the-archaeologist"
+      },
+      {
+        "text": "Its location has been forgotten and every record of it erased from the Library of Trantor.",
+        "from": {
+          "era": "FE",
+          "year": 1
+        },
+        "revealedBy": "foundations-edge/exile-from-terminus"
+      }
+    ]
+  },
+  {
+    "id": "aurora",
+    "name": "Aurora",
+    "position": [84.5, 0.6, -2.2],
+    "positionConfidence": "inferred",
+    "positionNote": "Tau Ceti is about 3.6 pc from Sol; drawn farther apart so the markers stay readable.",
+    "prominence": "minor",
+    "from": {
+      "era": "AD",
+      "year": 2300,
+      "approx": true
+    },
+    "revealedBy": "the-caves-of-steel/a-murder-in-spacetown",
+    "facets": [
+      {
+        "text": "The first and strongest of the Spacer worlds, orbiting Tau Ceti. Its people live for centuries in a world run by robots.",
+        "revealedBy": "the-caves-of-steel/a-murder-in-spacetown"
+      },
+      {
+        "text": "Abandoned by its people; its cities are ruins and its robots are long gone.",
+        "from": {
+          "era": "GE",
+          "year": 1,
+          "approx": true
+        },
+        "revealedBy": "foundation-and-earth/aurora"
+      }
+    ]
+  },
+  {
+    "id": "solaria",
+    "name": "Solaria",
+    "position": [79.5, -0.3, 3.2],
+    "positionConfidence": "inferred",
+    "positionNote": "Near Sol, as the books say; the exact offset is drawn to scale but the direction is ours.",
+    "prominence": "minor",
+    "from": {
+      "era": "AD",
+      "year": 2700,
+      "approx": true
+    },
+    "revealedBy": "the-naked-sun/summons-to-solaria",
+    "facets": [
+      {
+        "text": "The last Spacer world to be settled. A few thousand people live on huge estates and almost never meet in person.",
+        "revealedBy": "the-naked-sun/summons-to-solaria"
+      },
+      {
+        "text": "Its people vanished from the Galaxy's view, and the world was left to its robots.",
+        "from": {
+          "era": "AD",
+          "year": 3600,
+          "approx": true
+        },
+        "revealedBy": "robots-and-empire/the-empty-world"
+      },
+      {
+        "text": "The Solarians did not die out. They went underground and changed themselves.",
+        "revealedBy": "foundation-and-earth/solaria"
+      }
+    ]
+  },
+  {
+    "id": "hesperus",
+    "name": "Hesperus",
+    "position": [86.6, 0.5, 1.4],
+    "positionConfidence": "speculative",
+    "positionNote": "Near Sol, as the books say; the exact offset is drawn to scale but the direction is ours.",
+    "prominence": "minor",
+    "from": {
+      "era": "AD",
+      "year": 2300,
+      "approx": true
+    },
+    "revealedBy": "mother-earth/mother-earth",
+    "facets": [
+      {
+        "text": "One of the fifty Spacer worlds, ruled for a time by a Governor with very strong views about Earth.",
+        "revealedBy": "mother-earth/mother-earth"
+      }
+    ]
+  },
+  {
+    "id": "baleyworld",
+    "name": "Baleyworld",
+    "position": [80.5, 0.3, -3.6],
+    "positionConfidence": "speculative",
+    "positionNote": "Near Sol, as the books say; the exact offset is drawn to scale but the direction is ours.",
+    "prominence": "minor",
+    "from": {
+      "era": "AD",
+      "year": 3450,
+      "approx": true
+    },
+    "to": {
+      "era": "GE",
+      "year": 1,
+      "approx": true
+    },
+    "revealedBy": "robots-and-empire/gladias-inheritance",
+    "facets": [
+      {
+        "text": "The first world settled from Earth in the second wave, named for Elijah Baley. Hardy, proud and suspicious of robots.",
+        "revealedBy": "robots-and-empire/gladias-inheritance"
+      }
+    ]
+  },
+  {
+    "id": "comporellon",
+    "name": "Comporellon",
+    "position": [80.1, 0.1, -4.6],
+    "positionConfidence": "speculative",
+    "positionNote": "Drawn beside Baleyworld, as the hint in Foundation and Earth suggests.",
+    "prominence": "minor",
+    "from": {
+      "era": "GE",
+      "year": 1,
+      "approx": true
+    },
+    "revealedBy": "foundation-and-earth/comporellon",
+    "facets": [
+      {
+        "text": "A cold, ancient world proud of its age, nominally an Associate Power of the Foundation Federation.",
+        "revealedBy": "foundation-and-earth/comporellon"
+      },
+      {
+        "text": "Its legends point to a first settler named Benbally: Comporellon may be what became of Baleyworld.",
+        "ooc": "The identification is a strong hint, not a certainty.",
+        "revealedBy": "foundation-and-earth/comporellon"
+      }
+    ]
+  },
+  {
+    "id": "melpomenia",
+    "name": "Melpomenia",
+    "position": [78.8, 0.1, -1.5],
+    "positionConfidence": "speculative",
+    "positionNote": "Near Sol, as the books say; the exact offset is drawn to scale but the direction is ours.",
+    "prominence": "minor",
+    "revealedBy": "foundation-and-earth/melpomenia",
+    "facets": [
+      {
+        "text": "A Spacer world with a thin, dead atmosphere, abandoned for twenty thousand years.",
+        "revealedBy": "foundation-and-earth/melpomenia"
+      }
+    ]
+  },
+  {
+    "id": "alpha",
+    "name": "Alpha",
+    "position": [83.6, -0.6, 2.0],
+    "positionConfidence": "inferred",
+    "positionNote": "Alpha Centauri is the nearest star to Sol.",
+    "prominence": "minor",
+    "revealedBy": "foundation-and-earth/alpha",
+    "facets": [
+      {
+        "text": "A small inhabited ocean world orbiting Alpha Centauri, settled from Earth late in its history.",
+        "revealedBy": "foundation-and-earth/alpha"
+      }
+    ]
+  },
+  {
+    "id": "rhodia",
+    "name": "Rhodia",
+    "position": [89.5, 0.3, 3.8],
+    "positionConfidence": "inferred",
+    "positionNote": "The Nebular Kingdoms lie beyond the Horsehead Nebula, which is in the direction of Orion from Sol.",
+    "prominence": "minor",
+    "revealedBy": "the-stars-like-dust/escape-from-rhodia",
+    "facets": [
+      {
+        "text": "A wealthy Nebular Kingdom ruled by the Hinriad Directors under Tyranni supervision.",
+        "revealedBy": "the-stars-like-dust/escape-from-rhodia"
+      }
+    ]
+  },
+  {
+    "id": "tyrann",
+    "name": "Tyrann",
+    "position": [91, 0.6, 5.5],
+    "positionConfidence": "inferred",
+    "positionNote": "Beyond the Horsehead Nebula.",
+    "prominence": "minor",
+    "revealedBy": "the-stars-like-dust/exile-from-earth",
+    "facets": [
+      {
+        "text": "Home of the Tyranni, a hard, disciplined people who conquered the Nebular Kingdoms.",
+        "revealedBy": "the-stars-like-dust/exile-from-earth"
+      }
+    ]
+  },
+  {
+    "id": "lingane",
+    "name": "Lingane",
+    "position": [88.4, -0.4, 5.8],
+    "positionConfidence": "inferred",
+    "positionNote": "Beyond the Horsehead Nebula.",
+    "prominence": "minor",
+    "revealedBy": "the-stars-like-dust/exile-from-earth",
+    "facets": [
+      {
+        "text": "An independent world of the Nebular Kingdoms, rich from trade and ruled by an Autarch.",
+        "revealedBy": "the-stars-like-dust/exile-from-earth"
+      }
+    ]
+  },
+  {
+    "id": "florina",
+    "name": "Florina",
+    "position": [40, 0.2, 58],
+    "positionConfidence": "speculative",
+    "positionNote": "The book gives no position.",
+    "prominence": "minor",
+    "revealedBy": "the-currents-of-space/the-man-without-a-memory",
+    "facets": [
+      {
+        "text": "A green farming world, the only source of kyrt, the Galaxy's most precious fibre. Its people work for the Squires of Sark.",
+        "revealedBy": "the-currents-of-space/the-man-without-a-memory"
+      },
+      {
+        "text": "Florina's sun is near a dangerous instability.",
+        "revealedBy": "the-currents-of-space/the-current"
+      }
+    ]
+  },
+  {
+    "id": "sark",
+    "name": "Sark",
+    "position": [41.5, 0.3, 59.2],
+    "positionConfidence": "speculative",
+    "positionNote": "Same system as Florina's neighbour; position not given.",
+    "prominence": "minor",
+    "revealedBy": "the-currents-of-space/the-man-without-a-memory",
+    "facets": [
+      {
+        "text": "Florina's neighbour, whose Great Squires grow rich on kyrt.",
+        "revealedBy": "the-currents-of-space/the-man-without-a-memory"
+      }
+    ]
+  },
+  {
+    "id": "trantor",
+    "name": "Trantor",
+    "position": [7, 0.3, -5],
+    "positionConfidence": "inferred",
+    "positionNote": "Near the centre, but outside the dense core where no habitable worlds exist.",
+    "prominence": "major",
+    "revealedBy": "the-currents-of-space/the-man-without-a-memory",
+    "facets": [
+      {
+        "text": "Capital of the Galactic Empire, near the Galaxy's centre. Its whole land surface is one city of forty billion people.",
+        "revealedBy": "the-currents-of-space/the-man-without-a-memory"
+      },
+      {
+        "text": "At its height it houses the Imperial Library and the Galactic University.",
+        "from": {
+          "era": "GE",
+          "year": 1
+        },
+        "to": {
+          "era": "FE",
+          "year": 270,
+          "approx": true
+        },
+        "revealedBy": "prelude-to-foundation/the-arrival"
+      },
+      {
+        "text": "Sacked, its metal skin stripped away; its few survivors farm the ruins.",
+        "from": {
+          "era": "FE",
+          "year": 270,
+          "approx": true
+        },
+        "revealedBy": "foundation-and-empire/the-mule"
+      },
+      {
+        "text": "Home of the Second Foundation.",
+        "from": {
+          "era": "GE",
+          "year": 12058,
+          "approx": true
+        },
+        "revealedBy": "second-foundation/search-by-the-foundation"
+      }
+    ]
+  },
+  {
+    "id": "neotrantor",
+    "name": "Neotrantor",
+    "position": [8.2, 0.3, -4.2],
+    "positionConfidence": "inferred",
+    "positionNote": "Close to Trantor.",
+    "prominence": "minor",
+    "from": {
+      "era": "FE",
+      "year": 270,
+      "approx": true
+    },
+    "revealedBy": "foundation-and-empire/the-mule",
+    "facets": [
+      {
+        "text": "A small world near Trantor where the last emperors kept a shrunken court after the Sack.",
+        "revealedBy": "foundation-and-empire/the-mule"
+      }
+    ]
+  },
+  {
+    "id": "helicon",
+    "name": "Helicon",
+    "position": [76, 0.5, 9],
+    "positionConfidence": "speculative",
+    "positionNote": "Said to be in the Arcturus sector, which would put it near Sol.",
+    "prominence": "minor",
+    "revealedBy": "prelude-to-foundation/the-arrival",
+    "facets": [
+      {
+        "text": "Hari Seldon's home world, a modest planet known for its martial art of twisting.",
+        "revealedBy": "prelude-to-foundation/the-arrival"
+      }
+    ]
+  },
+  {
+    "id": "santanni",
+    "name": "Santanni",
+    "position": [-70, 0, 50],
+    "positionConfidence": "speculative",
+    "positionNote": "Described as distant from Trantor; direction is ours.",
+    "prominence": "minor",
+    "revealedBy": "forward-the-foundation/wanda-seldon",
+    "facets": [
+      {
+        "text": "A world on the far side of the Galaxy that rose in revolt as the Empire weakened.",
+        "revealedBy": "forward-the-foundation/wanda-seldon"
+      }
+    ]
+  },
+  {
+    "id": "cepheus-18",
+    "name": "Cepheus 18",
+    "position": [-40, 0, 110],
+    "positionConfidence": "speculative",
+    "positionNote": "Not placed by the story.",
+    "prominence": "minor",
+    "revealedBy": "blind-alley/blind-alley",
+    "facets": [
+      {
+        "text": "A world given by the Empire to the Cepheids, the only other intelligent species ever found.",
+        "revealedBy": "blind-alley/blind-alley"
+      }
+    ]
+  },
+  {
+    "id": "terminus",
+    "name": "Terminus",
+    "position": [-128, 0.2, -78],
+    "positionConfidence": "inferred",
+    "positionNote": "On the rim, with almost no stars beyond it.",
+    "prominence": "major",
+    "from": {
+      "era": "GE",
+      "year": 12069
+    },
+    "revealedBy": "foundation/the-psychohistorians",
+    "facets": [
+      {
+        "text": "A small planet with no metals at the very edge of the Galaxy, chosen by Seldon for his Foundation.",
+        "revealedBy": "foundation/the-psychohistorians"
+      },
+      {
+        "text": "Capital of the Foundation, and of its growing federation of worlds.",
+        "from": {
+          "era": "FE",
+          "year": 1
+        },
+        "revealedBy": "foundation/the-mayors"
+      }
+    ]
+  },
+  {
+    "id": "anacreon",
+    "name": "Anacreon",
+    "position": [-122, 0.3, -74],
+    "positionConfidence": "inferred",
+    "positionNote": "A neighbour of Terminus.",
+    "prominence": "minor",
+    "revealedBy": "foundation/the-encyclopedists",
+    "facets": [
+      {
+        "text": "Once an Imperial prefecture, the largest of the Four Kingdoms that broke away near Terminus.",
+        "revealedBy": "foundation/the-encyclopedists"
+      },
+      {
+        "text": "Drawn into the Foundation's sphere after the second crisis.",
+        "from": {
+          "era": "FE",
+          "year": 80
+        },
+        "revealedBy": "foundation/the-mayors"
+      }
+    ]
+  },
+  {
+    "id": "askone",
+    "name": "Askone",
+    "position": [-110, 0, -60],
+    "positionConfidence": "speculative",
+    "positionNote": "A Periphery world near the Foundation.",
+    "prominence": "minor",
+    "revealedBy": "foundation/the-traders",
+    "facets": [
+      {
+        "text": "A world whose elders forbid any nuclear device, out of old fear.",
+        "revealedBy": "foundation/the-traders"
+      }
+    ]
+  },
+  {
+    "id": "korell",
+    "name": "Korell",
+    "position": [-100, 0.2, -90],
+    "positionConfidence": "speculative",
+    "positionNote": "A Periphery world near the Foundation.",
+    "prominence": "minor",
+    "revealedBy": "foundation/the-merchant-princes",
+    "facets": [
+      {
+        "text": "A republic ruled by a hereditary Commdor, the first world that dares to face the Foundation with Imperial weapons.",
+        "revealedBy": "foundation/the-merchant-princes"
+      }
+    ]
+  },
+  {
+    "id": "siwenna",
+    "name": "Siwenna",
+    "position": [-85, 0.4, -55],
+    "positionConfidence": "speculative",
+    "positionNote": "The direction from Terminus is ours.",
+    "prominence": "minor",
+    "revealedBy": "foundation/the-merchant-princes",
+    "facets": [
+      {
+        "text": "A province at the edge of what the Empire still holds, ruined by its own governors.",
+        "revealedBy": "foundation/the-merchant-princes"
+      }
+    ]
+  },
+  {
+    "id": "kalgan",
+    "name": "Kalgan",
+    "position": [-60, 0.3, -55],
+    "positionConfidence": "inferred",
+    "positionNote": "Inward from Terminus, about seven thousand parsecs away.",
+    "prominence": "major",
+    "revealedBy": "foundation-and-empire/the-mule",
+    "facets": [
+      {
+        "text": "A pleasure world, built to entertain the Galaxy's rich.",
+        "revealedBy": "foundation-and-empire/the-mule"
+      },
+      {
+        "text": "The Mule's capital, then the seat of his successors.",
+        "from": {
+          "era": "FE",
+          "year": 310,
+          "approx": true
+        },
+        "revealedBy": "second-foundation/search-by-the-mule"
+      }
+    ]
+  },
+  {
+    "id": "haven",
+    "name": "Haven",
+    "position": [-140, 0.4, -48],
+    "positionConfidence": "speculative",
+    "positionNote": "Placed among the Periphery worlds.",
+    "prominence": "minor",
+    "revealedBy": "foundation-and-empire/the-mule",
+    "facets": [
+      {
+        "text": "A sparse trader world in the Periphery, home of the Independent Traders.",
+        "revealedBy": "foundation-and-empire/the-mule"
+      }
+    ]
+  },
+  {
+    "id": "rossem",
+    "name": "Rossem",
+    "position": [86, 0.2, -58],
+    "positionConfidence": "speculative",
+    "positionNote": "Near Tazenda: about a third of the way to the centre, well off the line from Terminus.",
+    "prominence": "minor",
+    "revealedBy": "second-foundation/search-by-the-mule",
+    "facets": [
+      {
+        "text": "A cold, poor farming world, too far from anything to matter. Its peasants send grain to their Tazendian overlords.",
+        "revealedBy": "second-foundation/search-by-the-mule"
+      }
+    ]
+  },
+  {
+    "id": "sayshell",
+    "name": "Sayshell",
+    "position": [70, 0.3, -18],
+    "positionConfidence": "speculative",
+    "positionNote": "Placed in Sol's arm, not far from the old Spacer region.",
+    "prominence": "minor",
+    "revealedBy": "foundations-edge/sayshell",
+    "facets": [
+      {
+        "text": "Capital of the Sayshell Union, a group of worlds that kept their independence from Empire, Mule and Foundation alike.",
+        "revealedBy": "foundations-edge/sayshell"
+      }
+    ]
+  },
+  {
+    "id": "gaia",
+    "name": "Gaia",
+    "position": [72.8, 0.8, -21.5],
+    "positionConfidence": "speculative",
+    "positionNote": "Near Sayshell.",
+    "prominence": "minor",
+    "revealedBy": "foundations-edge/sayshell",
+    "facets": [
+      {
+        "text": "A small world near Sayshell that the Sayshellians talk about only in legends.",
+        "revealedBy": "foundations-edge/sayshell"
+      },
+      {
+        "text": "Gaia is a single living mind shared by everything on the planet, built with the help of robots.",
+        "revealedBy": "foundations-edge/gaia"
+      }
+    ]
+  }
+]
