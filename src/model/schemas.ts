@@ -49,6 +49,8 @@ export const Part = z.object({
   end: DateRef.optional(),
   /** Where it happens; the first is the main location. */
   worlds: z.array(id).min(1),
+  /** A more specific place, e.g. "Mercury" or "Mycogen Sector" (shown with the world). */
+  place: z.string().optional(),
   /** Order of travel between worlds, if any. */
   route: z.array(id).optional(),
   characters: z.array(id),
