@@ -144,7 +144,12 @@ Threads are cross-era storylines drawn as glowing paths through space and time.
 - Selecting a thread dims everything else and plays it as a **guided tour** with stops, captions,
   and the camera and slider moving together. **The Long Watch** is the flagship tour.
 - Each thread stop is spoiler-gated individually, so with the spoiler horizon on, a tour stops at the
-  reader's horizon.
+  reader's horizon: it ends at the first stop not yet unlocked, even if a later one is, and a thread
+  with fewer than two unlocked stops is not offered.
+- Threads live in `data/threads.json`: each stop has a date, a world, an original caption, the parts it
+  draws on and its own gate. The tour menu is in the viewport controls; during a tour, worlds off the
+  thread are dimmed, the path is drawn faint ahead and bright behind, and Play advances every 8 seconds.
+  Opening a part from a stop ends the tour.
 
 ### 3.6 Spoiler horizon (optional, off by default)
 
@@ -293,7 +298,7 @@ all dates convert.
 | M3 ✓ | Time                | chronometer, era segments, worlds appearing/disappearing, book bands and parts       |
 | M4 ✓ | Spoiler horizon     | shelf, gating everywhere, reading orders                                             |
 | M5 ✓ | Encyclopedia panel  | time-aware, gated entries with teletype styling                                      |
-| M6   | Threads             | path rendering + The Long Watch guided tour                                          |
+| M6 ✓ | Threads             | path rendering + The Long Watch guided tour                                          |
 | M7   | Overlays and polish | polity overlays, retro effects, sound, accessibility, deploy                         |
 | v2   | VR                  | WebXR mode: stand inside the galaxy, a physical chronometer lever, the tour narrated |
 
