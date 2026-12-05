@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import { useAtlas } from '../state/store';
-import { getLandmark, type PositionConfidence } from '../scene/landmarks';
+import { atlas, partsAtWorld } from '../model/atlas';
+import { formatDate } from '../model/chronology';
+import type { PositionConfidence } from '../model/schemas';
 
 const confidenceLabel: Record<PositionConfidence, string> = {
   stated: 'Position: established',
@@ -12,18 +14,19 @@ const confidenceLabel: Record<PositionConfidence, string> = {
 export function EncyclopediaPanel() {
   const selectedId = useAtlas((s) => s.selectedId);
   const select = useAtlas((s) => s.select);
-  const landmark = selectedId ? getLandmark(selectedId) : undefined;
+  const world = selectedId ? atlas.worldById.get(selectedId) : undefined;
 
   useEffect(() => {
-    if (!landmark) return;
+    if (!world) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') select(null);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [landmark, select]);
+  }, [world, select]);
 
-  if (!landmark) return null;
+  if (!world) return null;
+  const parts = partsAtWorld(atlas, world.id);
 
   return (
     <aside className="encyclopedia" aria-label="Encyclopedia Galactica" aria-live="polite">
@@ -39,11 +42,31 @@ export function EncyclopediaPanel() {
             ×
           </button>
         </header>
-        <article key={landmark.id} className="entry">
-          <h2 className="entry__title">{landmark.name.toUpperCase()}</h2>
-          <p className="entry__body">{landmark.entry}</p>
-          <p className="entry__meta">{confidenceLabel[landmark.positionConfidence]}</p>
-          {landmark.note && <p className="entry__note">Out-of-universe note: {landmark.note}</p>}
+        <article key={world.id} className="entry">
+          <h2 className="entry__title">{world.name.toUpperCase()}</h2>
+          {world.facets.map((f, i) => (
+            <p key={i} className="entry__body">
+              {f.text}
+              {f.ooc && <span className="entry__ooc"> [{f.ooc}]</span>}
+            </p>
+          ))}
+          <p className="entry__meta">{confidenceLabel[world.positionConfidence]}</p>
+          {world.positionNote && <p className="entry__note">Out-of-universe note: {world.positionNote}</p>}
+          {parts.length > 0 && (
+            <section className="entry__section">
+              <h3 className="entry__subtitle">Appears in</h3>
+              <ul className="entry__parts">
+                {parts.map((p) => (
+                  <li key={p.id}>
+                    <cite>{p.book.title}</cite>
+                    {p.book.parts.length > 1 && <> · {p.title}</>}
+                    {p.place && <span className="entry__place"> ({p.place})</span>}
+                    <span className="entry__date">{formatDate(p.start)}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </article>
       </div>
     </aside>

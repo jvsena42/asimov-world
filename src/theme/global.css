@@ -369,6 +369,51 @@ input {
   opacity: 0.8;
 }
 
+.entry__ooc {
+  font-size: 0.75rem;
+  font-style: italic;
+  opacity: 0.75;
+}
+.entry__section {
+  margin-top: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: 1px dashed var(--color-paper-shade);
+}
+.entry__subtitle {
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-pulp-red);
+}
+.entry__parts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+.entry__parts li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.35em;
+  padding: 2px 0;
+}
+.entry__parts cite {
+  font-style: italic;
+}
+.entry__place {
+  opacity: 0.7;
+}
+.entry__date {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  opacity: 0.8;
+}
+
 /* ---------- Chronometer: slim bar along the bottom ---------- */
 
 .chronometer {
@@ -517,7 +562,8 @@ input {
     right: var(--space-md);
     bottom: 104px;
     width: auto;
-    max-height: 45%;
+    height: 45%;
+    align-items: flex-end; /* a short entry sits on the chronometer like a sheet */
   }
 
   .chronometer {

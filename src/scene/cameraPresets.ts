@@ -1,4 +1,4 @@
-import { getLandmark } from './landmarks';
+import { atlas } from '../model/atlas';
 
 export type Vec3 = [number, number, number];
 
@@ -11,11 +11,11 @@ export interface CameraPreset {
   target: Vec3;
 }
 
-/** Camera placed at `offset` from a landmark, looking at it. */
-function around(landmarkId: string, offset: Vec3): { position: Vec3; target: Vec3 } {
-  const l = getLandmark(landmarkId);
-  if (!l) throw new Error(`Unknown landmark: ${landmarkId}`);
-  const [x, y, z] = l.position;
+/** Camera placed at `offset` from a world, looking at it. */
+function around(worldId: string, offset: Vec3): { position: Vec3; target: Vec3 } {
+  const w = atlas.worldById.get(worldId);
+  if (!w) throw new Error(`Unknown world: ${worldId}`);
+  const [x, y, z] = w.position;
   return {
     target: [x, y, z],
     position: [x + offset[0], y + offset[1], z + offset[2]],
@@ -34,7 +34,7 @@ export const cameraPresets: CameraPreset[] = [
     id: 'sol',
     label: 'Sol',
     caption: 'Robot & Spacer worlds',
-    ...around('sol', [14, 16, 26]),
+    ...around('earth', [14, 16, 26]),
   },
   {
     id: 'core',
