@@ -1099,14 +1099,67 @@ input {
 
 /* ---------- Small screens ---------- */
 
+/* The Menu button and the in-menu notice exist for phones only. */
+.controls__toggle,
+.fan-note--menu,
+.horizon-row__short {
+  display: none;
+}
+.controls__body {
+  display: contents;
+}
+
 @media (max-width: 720px) {
-  /* Viewport buttons become a single row under the nameplate. */
+  /* Top: the nameplate and a Menu button share one row; the panel opens on demand. */
+  .hud__top-left {
+    right: var(--space-md);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-xs);
+  }
+  .nameplate {
+    flex: 1;
+    padding: 6px var(--space-sm);
+  }
+  .nameplate__title {
+    font-size: 0.85rem;
+    letter-spacing: 0.16em;
+  }
+  .nameplate__sub,
+  .horizon-row__long {
+    display: none;
+  }
+  .horizon-row__short {
+    display: inline;
+  }
+  .horizon-row {
+    margin-top: 4px;
+    padding-top: 4px;
+  }
   .controls {
-    grid-auto-flow: column;
-    align-items: center;
+    display: block;
+    padding: 6px;
+  }
+  .controls:has(.controls__body.is-open) {
+    flex-basis: 100%;
+  }
+  .controls__toggle {
+    display: flex;
+    width: auto;
+    margin-left: auto;
+  }
+  .controls__body {
+    display: none;
+  }
+  .controls__body.is-open {
+    display: grid;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
   }
   .preset-list {
-    grid-auto-flow: column;
+    grid-template-columns: repeat(4, auto);
+    justify-content: start;
   }
   .brass-button {
     padding: 5px var(--space-sm);
@@ -1116,64 +1169,90 @@ input {
   .brass-button .lamp {
     display: none;
   }
-  .toggle__text {
-    font-size: 0.58rem;
-  }
-
-  /* Encyclopedia becomes a bottom sheet above the chronometer. */
-  .encyclopedia {
-    top: auto;
-    left: var(--space-md);
-    right: var(--space-md);
-    bottom: 176px;
-    width: auto;
-    height: 40%;
-    align-items: flex-end; /* a short entry sits on the chronometer like a sheet */
-  }
-
-  .chronometer {
-    flex-wrap: wrap;
-    row-gap: 4px;
-  }
-  .fan-note {
-    flex-basis: 100%;
-    text-align: center;
-  }
-  .tape__segment:not(.is-current) {
-    color: transparent;
-  }
-  .parts-card,
-  .tour {
+  .hud-select {
     width: 100%;
   }
-  .controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-xs) var(--space-sm);
-  }
-  .hud-select {
-    flex: 1 1 40%;
-    width: auto;
-  }
   .toggles {
-    flex-basis: 100%;
     grid-auto-flow: column;
     justify-content: start;
     gap: var(--space-md);
   }
-  .hud:has(.tour) .encyclopedia {
-    display: none;
+  .toggle__text {
+    font-size: 0.58rem;
+  }
+  .fan-note--menu {
+    display: block;
   }
   .shelf {
-    max-height: calc(100vh - 360px);
+    flex-basis: 100%;
+    width: 100%;
+    max-height: calc(100vh - 260px);
+  }
+
+  /* Bottom: a compact chronometer; the fan note moves into the menu. */
+  .chronometer {
+    left: var(--space-sm);
+    right: var(--space-sm);
+    bottom: var(--space-sm);
+    gap: 6px;
+    padding: 4px 6px;
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .chronometer > .fan-note {
+    display: none;
+  }
+  .nixie__tube {
+    width: 16px;
+    height: 26px;
+    font-size: 1rem;
+  }
+  .era-drum {
+    width: 36px;
+    height: 26px;
+    font-size: 0.5rem;
+  }
+  .play-button {
+    width: 28px;
+    height: 28px;
+  }
+  .dial {
+    flex-basis: 100%;
+    order: 4;
+  }
+  .tape {
+    height: 32px;
+  }
+  .tape__segment {
+    top: 9px;
+  }
+  .tape__segment:not(.is-current) {
+    color: transparent;
+  }
+
+  /* One sheet at a time above the chronometer. */
+  .encyclopedia {
+    top: auto;
+    left: var(--space-sm);
+    right: var(--space-sm);
+    bottom: 128px;
+    width: auto;
+    height: 42%;
+    align-items: flex-end;
+  }
+  .parts-card,
+  .tour {
+    width: 100%;
+    max-height: 42vh;
+    overflow: auto;
+  }
+  .hud:has(.tour) .encyclopedia,
+  .hud:has(.parts-card) .encyclopedia {
+    display: none;
   }
   .notice {
     top: auto;
-    bottom: 176px;
-  }
-  /* One sheet at a time on a phone: an open book hides the entry. */
-  .hud:has(.parts-card) .encyclopedia {
-    display: none;
+    bottom: 128px;
   }
 }
 

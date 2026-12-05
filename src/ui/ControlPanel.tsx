@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useAtlas } from '../state/store';
 import { useGate } from '../state/useGate';
 import { cameraPresets } from '../scene/cameraPresets';
@@ -50,6 +51,8 @@ export function ControlPanel() {
   const flyTo = useAtlas((s) => s.flyTo);
   const t = useAtlas((s) => s.t);
   const gate = useGate();
+  // Phones: the panel folds behind a Menu button (on desktop it is always open).
+  const [open, setOpen] = useState(false);
   const threads = availableThreads(atlas, gate);
   // The keyboard route to every world on the map (the 3D view needs a pointer).
   const worlds = atlas.worlds
@@ -58,61 +61,83 @@ export function ControlPanel() {
 
   return (
     <nav className="controls hud-plate" aria-label="Viewport controls">
-      <ul className="preset-list">
-        {cameraPresets.map((p) => {
-          const active = p.id === presetId;
-          return (
-            <li key={p.id}>
-              <button
-                type="button"
-                className={`brass-button${active ? ' is-active' : ''}`}
-                aria-pressed={active}
-                title={p.caption}
-                onClick={() => goToPreset(p.id)}
-              >
-                <span className={`lamp${active ? ' lamp--on' : ''}`} aria-hidden="true" />
-                {p.label}
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-      <select
-        className="hud-select"
-        aria-label="Go to a world"
-        value=""
-        onChange={(e) => {
-          if (!e.target.value) return;
-          select(e.target.value);
-          flyTo(e.target.value);
-        }}
+      <button
+        type="button"
+        className="brass-button controls__toggle"
+        aria-expanded={open}
+        aria-controls="controls-body"
+        onClick={() => setOpen(!open)}
       >
-        <option value="">Worlds…</option>
-        {worlds.map((w) => (
-          <option key={w.id} value={w.id}>
-            {w.name}
-          </option>
-        ))}
-      </select>
-      {threads.length > 0 && (
+        {open ? '× Close' : '☰ Menu'}
+      </button>
+      <div id="controls-body" className={`controls__body${open ? ' is-open' : ''}`}>
+        <ul className="preset-list">
+          {cameraPresets.map((p) => {
+            const active = p.id === presetId;
+            return (
+              <li key={p.id}>
+                <button
+                  type="button"
+                  className={`brass-button${active ? ' is-active' : ''}`}
+                  aria-pressed={active}
+                  title={p.caption}
+                  onClick={() => {
+                    goToPreset(p.id);
+                    setOpen(false);
+                  }}
+                >
+                  <span className={`lamp${active ? ' lamp--on' : ''}`} aria-hidden="true" />
+                  {p.label}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
         <select
           className="hud-select"
-          aria-label="Thread tours"
-          value={threadId ?? ''}
-          onChange={(e) => startThread(e.target.value || null)}
+          aria-label="Go to a world"
+          value=""
+          onChange={(e) => {
+            if (!e.target.value) return;
+            select(e.target.value);
+            flyTo(e.target.value);
+            setOpen(false);
+          }}
         >
-          <option value="">Tours…</option>
-          {threads.map((th) => (
-            <option key={th.id} value={th.id} title={th.summary}>
-              {th.title}
+          <option value="">Worlds…</option>
+          {worlds.map((w) => (
+            <option key={w.id} value={w.id}>
+              {w.name}
             </option>
           ))}
         </select>
-      )}
-      <div className="toggles">
-        <Toggle label="Glow" title="Glow and grain effects" checked={effects} onChange={setEffects} />
-        <Toggle label="Realms" title="Political realms" checked={realms} onChange={setRealms} />
-        <Toggle label="Sound" title="Ambient sound" checked={soundOn} onChange={setSound} />
+        {threads.length > 0 && (
+          <select
+            className="hud-select"
+            aria-label="Thread tours"
+            value={threadId ?? ''}
+            onChange={(e) => {
+              startThread(e.target.value || null);
+              setOpen(false);
+            }}
+          >
+            <option value="">Tours…</option>
+            {threads.map((th) => (
+              <option key={th.id} value={th.id} title={th.summary}>
+                {th.title}
+              </option>
+            ))}
+          </select>
+        )}
+        <div className="toggles">
+          <Toggle label="Glow" title="Glow and grain effects" checked={effects} onChange={setEffects} />
+          <Toggle label="Realms" title="Political realms" checked={realms} onChange={setRealms} />
+          <Toggle label="Sound" title="Ambient sound" checked={soundOn} onChange={setSound} />
+        </div>
+        <p className="fan-note fan-note--menu">
+          Non-commercial fan project. All text is original; Isaac Asimov’s works belong to their rights
+          holders.
+        </p>
       </div>
     </nav>
   );

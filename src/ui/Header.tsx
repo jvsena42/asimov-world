@@ -26,7 +26,9 @@ export function Header() {
             <span className="toggle__lever" />
           </span>
           <span className="horizon-row__label">
-            Spoiler horizon: <strong>{horizon ? 'On' : 'Off'}</strong>
+            <span className="horizon-row__long">Spoiler horizon</span>
+            <span className="horizon-row__short">Spoilers hidden</span>:{' '}
+            <strong>{horizon ? 'On' : 'Off'}</strong>
           </span>
         </label>
         {horizon && (
