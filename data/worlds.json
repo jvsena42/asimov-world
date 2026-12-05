@@ -60,8 +60,54 @@
           "year": 1
         },
         "revealedBy": "foundations-edge/exile-from-terminus"
+      },
+      {
+        "text": "Its night sky is middling: about two thousand stars to the eye, more than out in the Periphery, far fewer than near the centre. Trantor's sun is lost in the Milky Way.",
+        "revealedBy": "pebble-in-the-sky/the-synapsifier",
+        "topic": "sky"
+      },
+      {
+        "text": "By the Empire's time most of its crust is radioactive and glows a faint, cold blue on the night horizon. Winters are mild, because the soil itself is warm.",
+        "from": {
+          "era": "AD",
+          "year": 3625,
+          "approx": true
+        },
+        "to": {
+          "era": "FE",
+          "year": 498,
+          "approx": true
+        },
+        "revealedBy": "pebble-in-the-sky/the-archaeologist",
+        "topic": "sky"
+      },
+      {
+        "text": "Its sun has ten planets; the ringed sixth still wears its rings, and a belt of asteroids lies beyond the fourth.",
+        "revealedBy": "pebble-in-the-sky/the-archaeologist",
+        "topic": "sky"
+      },
+      {
+        "text": "Its Moon is huge for a world like Earth, more than a quarter of its width: nearly a double planet, which no other inhabited world can claim.",
+        "revealedBy": "foundation-and-earth/earth",
+        "topic": "sky"
+      },
+      {
+        "text": "By the Foundation's time it is lifeless and deadly, hidden under thick cloud; with the sun behind it, its night side shows a thin orange rim.",
+        "from": {
+          "era": "FE",
+          "year": 498,
+          "approx": true
+        },
+        "revealedBy": "foundation-and-earth/earth",
+        "topic": "sky"
       }
-    ]
+    ],
+    "sky": {
+      "star": "yellow",
+      "starName": "the Sun",
+      "moons": 1,
+      "revealedBy": "i-robot/robbie"
+    }
   },
   {
     "id": "aurora",
@@ -94,8 +140,38 @@
           "approx": true
         },
         "revealedBy": "foundation-and-earth/aurora"
+      },
+      {
+        "text": "Its sun, which Earthpeople call Tau Ceti, is a little smaller and cooler than theirs, and its light looks orange to a newcomer.",
+        "revealedBy": "the-robots-of-dawn/interviews-on-aurora",
+        "topic": "sky"
+      },
+      {
+        "text": "It turns faster than Earth: a day is 22.3 old hours, split into ten Auroran hours.",
+        "revealedBy": "the-robots-of-dawn/interviews-on-aurora",
+        "topic": "sky"
+      },
+      {
+        "text": "It has no moon. It is the innermost of three small planets, with two gas giants farther out.",
+        "revealedBy": "foundation-and-earth/aurora",
+        "topic": "sky"
+      },
+      {
+        "text": "Twenty thousand years after its people left, it looks moth-eaten from the air: patchy forest and grass, small deserts, bare mountains. Under the orange sun, noon feels like late afternoon.",
+        "from": {
+          "era": "FE",
+          "year": 498,
+          "approx": true
+        },
+        "revealedBy": "foundation-and-earth/aurora",
+        "topic": "sky"
       }
-    ]
+    ],
+    "sky": {
+      "star": "orange",
+      "starName": "Tau Ceti",
+      "revealedBy": "the-robots-of-dawn/interviews-on-aurora"
+    }
   },
   {
     "id": "solaria",
@@ -131,8 +207,37 @@
       {
         "text": "The Solarians did not die out. They went underground and changed themselves.",
         "revealedBy": "foundation-and-earth/solaria"
+      },
+      {
+        "text": "Its sun shines with a harsh white light.",
+        "revealedBy": "the-naked-sun/summons-to-solaria",
+        "topic": "sky"
+      },
+      {
+        "text": "Nexon, the world it was first settled from, is only about two parsecs away: the closest pair of inhabited worlds.",
+        "revealedBy": "the-naked-sun/face-to-face",
+        "topic": "sky"
+      },
+      {
+        "text": "A day is nearly six hours longer than Aurora's, so its nights are long and cold.",
+        "revealedBy": "robots-and-empire/the-empty-world",
+        "topic": "sky"
+      },
+      {
+        "text": "From orbit: one warm ocean round the middle and two polar seas, green land with no deserts, and no city lights at night.",
+        "from": {
+          "era": "FE",
+          "year": 498,
+          "approx": true
+        },
+        "revealedBy": "foundation-and-earth/solaria",
+        "topic": "sky"
       }
-    ]
+    ],
+    "sky": {
+      "star": "white",
+      "revealedBy": "the-naked-sun/summons-to-solaria"
+    }
   },
   {
     "id": "hesperus",
@@ -201,8 +306,27 @@
         "text": "Its legends point to a first settler named Benbally: Comporellon may be what became of Baleyworld.",
         "ooc": "The identification is a strong hint, not a certainty.",
         "revealedBy": "foundation-and-earth/comporellon"
+      },
+      {
+        "text": "Its sun is cooler than Terminus's and plainly orange. It looks bigger in the sky but stays low and gives little warmth, and the wind is icy.",
+        "revealedBy": "foundation-and-earth/comporellon",
+        "topic": "sky"
+      },
+      {
+        "text": "Tilted 21 degrees, with broad white polar caps, it sits on the edge of an ice age.",
+        "revealedBy": "foundation-and-earth/comporellon",
+        "topic": "sky"
+      },
+      {
+        "text": "A gas giant in its system, Gallia, is soft orange with pale stripes and wide, bright rings.",
+        "revealedBy": "foundation-and-earth/comporellon",
+        "topic": "sky"
       }
-    ]
+    ],
+    "sky": {
+      "star": "orange",
+      "revealedBy": "foundation-and-earth/comporellon"
+    }
   },
   {
     "id": "melpomenia",
@@ -216,8 +340,22 @@
       {
         "text": "A Spacer world with a thin, dead atmosphere, abandoned for twenty thousand years.",
         "revealedBy": "foundation-and-earth/melpomenia"
+      },
+      {
+        "text": "Its air is a hundredth as thick as Terminus's and it has no ocean: cold at night, scorching and bright with ultraviolet by day, under a purplish sky at dawn.",
+        "revealedBy": "foundation-and-earth/melpomenia",
+        "topic": "sky"
+      },
+      {
+        "text": "A huge pale-yellow gas giant, almost a small star, with thin rings and two large moons, shares its system.",
+        "revealedBy": "foundation-and-earth/melpomenia",
+        "topic": "sky"
       }
     ],
+    "sky": {
+      "star": "yellow",
+      "revealedBy": "foundation-and-earth/melpomenia"
+    },
     "from": {
       "era": "AD",
       "year": 2300,
@@ -236,15 +374,35 @@
       {
         "text": "A small inhabited ocean world orbiting Alpha Centauri, settled from Earth late in its history.",
         "revealedBy": "foundation-and-earth/alpha"
+      },
+      {
+        "text": "Its sun is a yellow-white G2 star a shade heavier than Terminus's. An orange companion shines as a brilliant evening star, bright enough to see by day.",
+        "revealedBy": "foundation-and-earth/alpha",
+        "topic": "sky"
+      },
+      {
+        "text": "It is the second of four small planets: mostly ocean under cloud, with one green island, New Earth, kept clear by weather control.",
+        "revealedBy": "foundation-and-earth/alpha",
+        "topic": "sky"
+      },
+      {
+        "text": "In its night sky Cassiopeia is plain to see; its lowest, brightest star, about a parsec away, is the nearest sun of all.",
+        "revealedBy": "foundation-and-earth/alpha",
+        "topic": "sky"
       }
-    ]
+    ],
+    "sky": {
+      "star": "yellow",
+      "starName": "Alpha",
+      "revealedBy": "foundation-and-earth/alpha"
+    }
   },
   {
     "id": "rhodia",
     "name": "Rhodia",
     "position": [92.8, 0.3, 6.0],
     "positionConfidence": "inferred",
-    "positionNote": "The Nebular Kingdoms lie beyond the Horsehead Nebula, which is in the direction of Orion from Sol.",
+    "positionNote": "The book puts Rhodia about 500 light years from Earth, beyond the Horsehead Nebula. The region is spread out like Sol's other neighbours.",
     "prominence": "minor",
     "from": {
       "era": "AD",
@@ -257,6 +415,16 @@
       {
         "text": "A wealthy Nebular Kingdom ruled by the Hinriad Directors under Tyranni supervision.",
         "revealedBy": "the-stars-like-dust/escape-from-rhodia"
+      },
+      {
+        "text": "A green, growing world under a bright sun. By day the sky is blue, deepening to violet high up.",
+        "revealedBy": "the-stars-like-dust/escape-from-rhodia",
+        "topic": "sky"
+      },
+      {
+        "text": "In some seasons the Horsehead Nebula rises as a ragged black gap in the night sky, hiding about half the stars.",
+        "revealedBy": "the-stars-like-dust/escape-from-rhodia",
+        "topic": "sky"
       }
     ]
   },
@@ -278,6 +446,11 @@
       {
         "text": "Home of the Tyranni, a hard, disciplined people who conquered the Nebular Kingdoms.",
         "revealedBy": "the-stars-like-dust/exile-from-earth"
+      },
+      {
+        "text": "A dry world of rock and mountain, mostly desert, where water is always scarce.",
+        "revealedBy": "the-stars-like-dust/escape-from-rhodia",
+        "topic": "sky"
       }
     ]
   },
@@ -299,6 +472,11 @@
       {
         "text": "An independent world of the Nebular Kingdoms, rich from trade and ruled by an Autarch.",
         "revealedBy": "the-stars-like-dust/exile-from-earth"
+      },
+      {
+        "text": "A small world where many hyperspace routes meet. Its service stations and trading posts sit on bare planetoids nearby.",
+        "revealedBy": "the-stars-like-dust/the-rebellion-world",
+        "topic": "sky"
       }
     ]
   },
@@ -324,6 +502,26 @@
       {
         "text": "Florina's sun is near a dangerous instability.",
         "revealedBy": "the-currents-of-space/the-current"
+      },
+      {
+        "text": "A mild green world where it is always early summer and a warm rain falls almost every night.",
+        "revealedBy": "the-currents-of-space/the-man-without-a-memory",
+        "topic": "sky"
+      },
+      {
+        "text": "On a clear night Sark's sun is a hard, bright yellow star in Florina's sky: the two worlds orbit different suns.",
+        "revealedBy": "the-currents-of-space/the-man-without-a-memory",
+        "topic": "sky"
+      },
+      {
+        "text": "Its sun has swept up carbon from a current in space and is slowly building towards a nova. Kyrt grows only under that sun's light.",
+        "revealedBy": "the-currents-of-space/the-current",
+        "topic": "sky"
+      },
+      {
+        "text": "Once the danger is known, the planet is emptied within a year; only scientists stay to watch the sun.",
+        "revealedBy": "the-currents-of-space/the-current",
+        "topic": "sky"
       }
     ]
   },
@@ -345,8 +543,17 @@
       {
         "text": "Florina's neighbour, whose Great Squires grow rich on kyrt.",
         "revealedBy": "the-currents-of-space/the-man-without-a-memory"
+      },
+      {
+        "text": "A world of brown, green and blue under white clouds, with harsh seasons. Its cities glow in rainbow colours at night.",
+        "revealedBy": "the-currents-of-space/flight-to-sark",
+        "topic": "sky"
       }
-    ]
+    ],
+    "sky": {
+      "star": "yellow",
+      "revealedBy": "the-currents-of-space/flight-to-sark"
+    }
   },
   {
     "id": "trantor",
@@ -403,6 +610,51 @@
           "approx": true
         },
         "revealedBy": "second-foundation/search-by-the-foundation"
+      },
+      {
+        "text": "From far out its sun is one hard white speck among many; the stars crowd closer the nearer a ship comes to the centre.",
+        "revealedBy": "foundation/the-psychohistorians",
+        "topic": "sky"
+      },
+      {
+        "text": "Its waste heat has thinned the ice caps and thickened the clouds, so the sky is nearly always overcast, with rain, and snow in the cold season.",
+        "to": {
+          "era": "FE",
+          "year": 270,
+          "approx": true
+        },
+        "revealedBy": "prelude-to-foundation/streeling-and-upperside",
+        "topic": "sky"
+      },
+      {
+        "text": "Its night sky is packed with stars, as rich a sky as anywhere in the Galaxy.",
+        "revealedBy": "foundations-edge/exile-from-terminus",
+        "topic": "sky"
+      },
+      {
+        "text": "It turns once in 1.08 standard days.",
+        "revealedBy": "foundations-edge/exile-from-terminus",
+        "topic": "sky"
+      },
+      {
+        "text": "From space it shines with the hard glare of its metal skin.",
+        "to": {
+          "era": "FE",
+          "year": 270,
+          "approx": true
+        },
+        "revealedBy": "foundation-and-empire/the-mule",
+        "topic": "sky"
+      },
+      {
+        "text": "After the Sack, Neotrantor's sun, two parsecs away, is a calm bright star in its night sky.",
+        "from": {
+          "era": "FE",
+          "year": 270,
+          "approx": true
+        },
+        "revealedBy": "foundation-and-empire/the-mule",
+        "topic": "sky"
       }
     ]
   },
@@ -423,15 +675,20 @@
       {
         "text": "A small world near Trantor where the last emperors kept a shrunken court after the Sack.",
         "revealedBy": "foundation-and-empire/the-mule"
+      },
+      {
+        "text": "Once Delicass, a small farming world two parsecs from Trantor.",
+        "revealedBy": "foundation-and-empire/the-mule",
+        "topic": "sky"
       }
     ]
   },
   {
     "id": "helicon",
     "name": "Helicon",
-    "position": [25, 0.4, -65],
-    "positionConfidence": "speculative",
-    "positionNote": "The books give no position. Placed in the middle of the disc, far from Trantor and from Sol.",
+    "position": [96, 0.5, 12],
+    "positionConfidence": "inferred",
+    "positionNote": "Foundation places Helicon in the Arcturus sector, and Arcturus is a near neighbour of the Sun; drawn in that region, farther from the core.",
     "prominence": "minor",
     "from": {
       "era": "AD",
@@ -444,6 +701,11 @@
       {
         "text": "Hari Seldon's home world, a modest planet known for its martial art of twisting.",
         "revealedBy": "prelude-to-foundation/the-arrival"
+      },
+      {
+        "text": "A world of real seasons, with grey, rainy and snowy days and frequent storms in Seldon's home region.",
+        "revealedBy": "prelude-to-foundation/streeling-and-upperside",
+        "topic": "sky"
       }
     ]
   },
@@ -452,7 +714,7 @@
     "name": "Santanni",
     "position": [-70, 0, 50],
     "positionConfidence": "speculative",
-    "positionNote": "On the other side of the galactic centre from Trantor, as the book says; the distance is ours.",
+    "positionNote": "About 9,000 parsecs from Trantor, on the other side of the galactic centre, as Forward the Foundation says.",
     "prominence": "minor",
     "from": {
       "era": "AD",
@@ -490,8 +752,17 @@
       {
         "text": "A world given by the Empire to the Cepheids, the only other intelligent species ever found.",
         "revealedBy": "blind-alley/blind-alley"
+      },
+      {
+        "text": "Hot white sunlight on burning sand, in dry, oxygen-rich air. To humans it looks like desert; to the Cepheids it is paradise.",
+        "revealedBy": "blind-alley/blind-alley",
+        "topic": "sky"
       }
-    ]
+    ],
+    "sky": {
+      "star": "white",
+      "revealedBy": "blind-alley/blind-alley"
+    }
   },
   {
     "id": "terminus",
@@ -527,15 +798,44 @@
           "second-foundation/search-by-the-foundation",
           "foundations-edge/exile-from-terminus"
         ]
+      },
+      {
+        "text": "The only planet of a lonely sun at the very edge of the Galaxy.",
+        "revealedBy": "foundation/the-encyclopedists",
+        "topic": "sky"
+      },
+      {
+        "text": "Its night sky holds hardly any stars: the Galaxy hangs across it as a dim, misty lens.",
+        "revealedBy": "foundation/the-encyclopedists",
+        "topic": "sky"
+      },
+      {
+        "text": "Its sun is a little larger and brighter than a G4 star: yellow, like Sol.",
+        "revealedBy": "foundations-edge/exile-from-terminus",
+        "topic": "sky"
+      },
+      {
+        "text": "A mild world with far more water than land. A day lasts 0.91 standard days.",
+        "revealedBy": "foundations-edge/exile-from-terminus",
+        "topic": "sky"
+      },
+      {
+        "text": "Its only bright stars are a small group called the Diamonds, below the horizon for much of the night.",
+        "revealedBy": "foundations-edge/exile-from-terminus",
+        "topic": "sky"
       }
-    ]
+    ],
+    "sky": {
+      "star": "yellow",
+      "revealedBy": "foundations-edge/exile-from-terminus"
+    }
   },
   {
     "id": "anacreon",
     "name": "Anacreon",
     "position": [-122, 0.3, -74],
     "positionConfidence": "inferred",
-    "positionNote": "A neighbour of Terminus.",
+    "positionNote": "The books put it only eight parsecs from Terminus; drawn farther apart so both can be read.",
     "prominence": "minor",
     "from": {
       "era": "AD",
@@ -556,6 +856,11 @@
           "year": 80
         },
         "revealedBy": "foundation/the-mayors"
+      },
+      {
+        "text": "Its winters are cold enough that a visitor needs a heated coat.",
+        "revealedBy": "foundations-edge/exile-from-terminus",
+        "topic": "sky"
       }
     ]
   },
@@ -604,9 +909,9 @@
   {
     "id": "siwenna",
     "name": "Siwenna",
-    "position": [-85, 0.4, -55],
-    "positionConfidence": "speculative",
-    "positionNote": "The direction from Terminus is ours.",
+    "position": [-110, 0.4, -80],
+    "positionConfidence": "inferred",
+    "positionNote": "Foundation and Empire puts it some 30,000 parsecs from Trantor, farther than this map's Galaxy allows; drawn at the Periphery's edge, near Korell.",
     "prominence": "minor",
     "from": {
       "era": "AD",
@@ -619,6 +924,11 @@
       {
         "text": "A province at the edge of what the Empire still holds, ruined by its own governors.",
         "revealedBy": "foundation/the-merchant-princes"
+      },
+      {
+        "text": "By its last days a barren frontier world on the border of the Periphery.",
+        "revealedBy": "foundation-and-empire/the-general",
+        "topic": "sky"
       }
     ]
   },
@@ -627,7 +937,7 @@
     "name": "Kalgan",
     "position": [-60, 0.3, -55],
     "positionConfidence": "inferred",
-    "positionNote": "Inward from Terminus, about seven thousand parsecs away.",
+    "positionNote": "About seven thousand parsecs inward from Haven, as Foundation and Empire says.",
     "prominence": "major",
     "from": {
       "era": "AD",
@@ -649,8 +959,27 @@
           "approx": true
         },
         "revealedBy": "second-foundation/search-by-the-mule"
+      },
+      {
+        "text": "A semitropical pleasure world of beaches and an inland sea, under intense white sunlight.",
+        "revealedBy": "foundation-and-empire/the-mule",
+        "topic": "sky"
+      },
+      {
+        "text": "At dusk its sky turns purple, and later the Galactic Lens rises across the black.",
+        "revealedBy": "second-foundation/search-by-the-mule",
+        "topic": "sky"
+      },
+      {
+        "text": "Up close its sun is large, bright and yellow-white.",
+        "revealedBy": "second-foundation/search-by-the-foundation",
+        "topic": "sky"
       }
-    ]
+    ],
+    "sky": {
+      "star": "white",
+      "revealedBy": "second-foundation/search-by-the-foundation"
+    }
   },
   {
     "id": "haven",
@@ -670,8 +999,22 @@
       {
         "text": "A sparse trader world in the Periphery, home of the Independent Traders.",
         "revealedBy": "foundation-and-empire/the-mule"
+      },
+      {
+        "text": "It orbits a dim red dwarf that burns like a crimson ember; the inhabited world is the second planet, Haven II.",
+        "revealedBy": "foundation-and-empire/the-mule",
+        "topic": "sky"
+      },
+      {
+        "text": "A cold world of grey seas, ragged mountains and ice fields. Its people live in caves lit by artificial daylight.",
+        "revealedBy": "foundation-and-empire/the-mule",
+        "topic": "sky"
       }
-    ]
+    ],
+    "sky": {
+      "star": "red",
+      "revealedBy": "foundation-and-empire/the-mule"
+    }
   },
   {
     "id": "rossem",
@@ -691,8 +1034,17 @@
       {
         "text": "A cold, poor farming world, too far from anything to matter. Its peasants send grain to their Tazendian overlords.",
         "revealedBy": "second-foundation/search-by-the-mule"
+      },
+      {
+        "text": "Its sun is small, red and stingy with heat. Snow falls nine months of the year, and the overcast sky looks pinkish.",
+        "revealedBy": "second-foundation/search-by-the-mule",
+        "topic": "sky"
       }
-    ]
+    ],
+    "sky": {
+      "star": "red",
+      "revealedBy": "second-foundation/search-by-the-mule"
+    }
   },
   {
     "id": "sayshell",
@@ -712,15 +1064,34 @@
       {
         "text": "Capital of the Sayshell Union, a group of worlds that kept their independence from Empire, Mule and Foundation alike.",
         "revealedBy": "foundations-edge/sayshell"
+      },
+      {
+        "text": "The fourth planet of a bright star; star, planet and capital all share the name Sayshell.",
+        "revealedBy": "foundations-edge/sayshell",
+        "topic": "sky"
+      },
+      {
+        "text": "Its night sky is famous for many bright stars spread evenly across it.",
+        "revealedBy": "foundations-edge/sayshell",
+        "topic": "sky"
+      },
+      {
+        "text": "Five bright nearby stars, the Five Sisters, form a near-perfect pentagon in its sky. The dim star at the centre is Gaia's sun.",
+        "revealedBy": "foundations-edge/sayshell",
+        "topic": "sky"
       }
-    ]
+    ],
+    "sky": {
+      "starName": "Sayshell",
+      "revealedBy": "foundations-edge/sayshell"
+    }
   },
   {
     "id": "gaia",
     "name": "Gaia",
     "position": [-12.2, 0.8, 78.5],
     "positionConfidence": "speculative",
-    "positionNote": "Near Sayshell.",
+    "positionNote": "About ten parsecs from Sayshell, as Foundation's Edge says.",
     "prominence": "minor",
     "from": {
       "era": "AD",
@@ -737,8 +1108,29 @@
       {
         "text": "Gaia is a single living mind shared by everything on the planet, built with the help of robots.",
         "revealedBy": "foundations-edge/gaia"
+      },
+      {
+        "text": "It circles a single yellow star of type G4, about ten parsecs from Sayshell.",
+        "revealedBy": "foundations-edge/gaia",
+        "topic": "sky"
+      },
+      {
+        "text": "It has one small moon, about a hundred kilometres across; a ringed gas giant with many moons shares its system.",
+        "revealedBy": "foundations-edge/gaia",
+        "topic": "sky"
+      },
+      {
+        "text": "A day lasts about twenty-two hours. Its weather is like early summer on Terminus, under a sky often mottled with cloud.",
+        "revealedBy": "foundations-edge/gaia",
+        "topic": "sky"
       }
-    ]
+    ],
+    "sky": {
+      "star": "yellow",
+      "starName": "Gaia-S",
+      "moons": 1,
+      "revealedBy": "foundations-edge/gaia"
+    }
   },
   {
     "id": "galactic-core",
@@ -786,6 +1178,23 @@
       {
         "text": "Somewhere in its dark reaches, rebels are said to hide a world that plots against the Tyranni.",
         "revealedBy": "the-stars-like-dust/the-rebellion-world"
+      }
+    ]
+  },
+  {
+    "id": "pelots-nebula",
+    "name": "Pelot's Nebula",
+    "kind": "landmark",
+    "feature": "dark-nebula",
+    "position": [45, 0.5, -30],
+    "positionConfidence": "inferred",
+    "positionNote": "Between Trantor and Rossem, since Tazenda is seen from Trantor through the Mouth. The size and distance are ours.",
+    "prominence": "minor",
+    "revealedBy": "second-foundation/search-by-the-mule",
+    "facets": [
+      {
+        "text": "A great dark nebula, seen from Trantor as a black blot on the sky. A narrow rift through it, the Mouth, ends at a single star: Tazenda, which the old texts call Star's End.",
+        "revealedBy": "second-foundation/search-by-the-mule"
       }
     ]
   }

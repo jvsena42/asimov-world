@@ -6,9 +6,10 @@ import crtFont from '@fontsource/vt323/files/vt323-latin-400-normal.woff?url';
 import { palette } from '../theme/tokens';
 import { useAtlas } from '../state/store';
 import { atlas } from '../model/atlas';
-import type { World } from '../model/schemas';
+import type { StarColor, World } from '../model/schemas';
 import { worldExistsAt } from '../model/timeline';
 import { worldVisible } from '../model/spoilers';
+import { visibleSky } from '../model/entries';
 import { useGate } from '../state/useGate';
 import { useThread } from '../state/useThread';
 
@@ -21,6 +22,14 @@ const MIN_SCALE = 0.35;
 /** Minor worlds crowd each other at galaxy scale; their labels show only up close. */
 const MINOR_LABEL_DISTANCE = 90;
 
+const starColors: Record<StarColor, string> = {
+  red: palette.starRed,
+  orange: palette.starOrange,
+  yellow: palette.starYellow,
+  white: palette.starWhite,
+  blue: palette.starBlue,
+};
+
 /**
  * Only worlds that exist at the chosen time are drawn (a selected one stays), and only
  * once the reader knows them when the spoiler horizon is on.
@@ -31,11 +40,31 @@ function TimedMarker({ world, animate }: { world: World; animate: boolean }) {
   const shown = useAtlas((s) => s.selectedId === world.id || worldExistsAt(atlas, world, s.t));
   const { thread, stops } = useThread();
   const dim = !!thread && !stops.some((s) => s.world === world.id);
-  return known && shown ? <Marker world={world} animate={animate} dim={dim} /> : null;
+  const sky = visibleSky(gate, world);
+  return known && shown ? (
+    <Marker world={world} animate={animate} dim={dim} star={sky?.star} moons={sky?.moons ?? 0} />
+  ) : null;
 }
 
 /** `dim`: a tour is running and this world is not on it. */
-function Marker({ world, animate, dim }: { world: World; animate: boolean; dim: boolean }) {
+/**
+ * The ring's colour says how sure the position is (amber stated or inferred, teal a
+ * guess). Once the reader knows the world's star, the dot takes the star's colour, and
+ * moons the books mention circle it.
+ */
+function Marker({
+  world,
+  animate,
+  dim,
+  star,
+  moons,
+}: {
+  world: World;
+  animate: boolean;
+  dim: boolean;
+  star?: StarColor;
+  moons: number;
+}) {
   const selected = useAtlas((s) => s.selectedId === world.id);
   const inPart = useAtlas((s) => {
     const p = s.partId ? atlas.partById.get(s.partId) : undefined;
@@ -45,6 +74,7 @@ function Marker({ world, animate, dim }: { world: World; animate: boolean; dim: 
   const select = useAtlas((s) => s.select);
   const hover = useAtlas((s) => s.hover);
   const ring = useRef<Group>(null);
+  const moonOrbit = useRef<Group>(null);
   const root = useRef<Group>(null);
   const label = useRef<Object3D>(null);
 
@@ -55,6 +85,7 @@ function Marker({ world, animate, dim }: { world: World; animate: boolean; dim: 
 
   useFrame(({ camera }, delta) => {
     if (animate && ring.current) ring.current.rotation.z += delta * 0.6;
+    if (animate && moonOrbit.current) moonOrbit.current.rotation.z -= delta * 0.9;
     if (!root.current) return;
     const d = camera.position.distanceTo(root.current.position);
     root.current.scale.setScalar(Math.max(d * SCREEN_SCALE, MIN_SCALE) * (major ? 1 : 0.75));
@@ -89,12 +120,30 @@ function Marker({ world, animate, dim }: { world: World; animate: boolean; dim: 
           <mesh>
             <circleGeometry args={[0.45, 24]} />
             <meshBasicMaterial
-              color={color}
+              color={star ? starColors[star] : color}
               transparent
               opacity={dim && !active ? 0.3 : 1}
               toneMapped={false}
             />
           </mesh>
+        )}
+        {moons > 0 && (
+          <group ref={moonOrbit}>
+            {Array.from({ length: moons }, (_, i) => {
+              const a = (i / moons) * Math.PI * 2;
+              return (
+                <mesh key={i} position={[Math.cos(a) * 0.75, Math.sin(a) * 0.75, 0]}>
+                  <circleGeometry args={[0.11, 12]} />
+                  <meshBasicMaterial
+                    color={palette.filament}
+                    transparent
+                    opacity={dim && !active ? 0.3 : 0.9}
+                    toneMapped={false}
+                  />
+                </mesh>
+              );
+            })}
+          </group>
         )}
         <group ref={ring} visible={!landmark}>
           <mesh>

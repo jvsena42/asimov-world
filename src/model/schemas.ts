@@ -46,6 +46,8 @@ export const Facet = z.object({
   to: DateRef.optional(),
   /** Omitted only on landmarks: common knowledge that no book part reveals. */
   revealedBy: Reveal.optional().transform((v) => v ?? []),
+  /** `sky`: an astronomical fact (its star, moons, climate, night sky), shown in its own section. */
+  topic: z.enum(['sky']).optional(),
 });
 export type Facet = z.infer<typeof Facet>;
 
@@ -84,6 +86,21 @@ export const Book = z.object({
 });
 export type Book = z.infer<typeof Book>;
 
+export const StarColor = z.enum(['red', 'orange', 'yellow', 'white', 'blue']);
+export type StarColor = z.infer<typeof StarColor>;
+
+/** What the map can draw of a world's system, from what the books say. */
+export const Sky = z.object({
+  /** The colour of the star it orbits. */
+  star: StarColor.optional(),
+  /** The star's name, when the books give one (Tau Ceti). */
+  starName: z.string().optional(),
+  /** Number of moons, only when stated. */
+  moons: z.number().int().min(0).max(8).optional(),
+  revealedBy: Reveal,
+});
+export type Sky = z.infer<typeof Sky>;
+
 export const PositionConfidence = z.enum(['stated', 'inferred', 'speculative']);
 export type PositionConfidence = z.infer<typeof PositionConfidence>;
 
@@ -93,7 +110,7 @@ export const World = z.object({
   /** A landmark (the galactic core) is a place, not a world: it is always shown. */
   kind: z.enum(['world', 'landmark']).default('world'),
   /** What a landmark looks like on the map; worlds have none. */
-  feature: z.enum(['black-hole', 'nebula']).optional(),
+  feature: z.enum(['black-hole', 'nebula', 'dark-nebula']).optional(),
   /** Galaxy units: 1 unit = 100 parsecs, core at the origin, Sol at (82, 0, 0). */
   position: z.tuple([z.number(), z.number(), z.number()]),
   positionConfidence: PositionConfidence,
@@ -106,6 +123,7 @@ export const World = z.object({
   /** Required on worlds; landmarks have none (see the data-integrity tests). */
   revealedBy: PartId.optional(),
   facets: z.array(Facet).min(1),
+  sky: Sky.optional(),
 });
 export type World = z.infer<typeof World>;
 

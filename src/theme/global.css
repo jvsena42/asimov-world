@@ -362,6 +362,35 @@ input {
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
+.entry__sky {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--color-ink);
+}
+/* A small sun in the star's colour, outlined so pale stars still show on paper. */
+.entry__star {
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-ink);
+}
+.entry__star--red {
+  background: var(--color-star-red);
+}
+.entry__star--orange {
+  background: var(--color-star-orange);
+}
+.entry__star--yellow {
+  background: var(--color-star-yellow);
+}
+.entry__star--white {
+  background: var(--color-star-white);
+}
+.entry__star--blue {
+  background: var(--color-star-blue);
+}
 .entry__note {
   margin: 0;
   font-size: 0.75rem;
@@ -1099,10 +1128,10 @@ input {
 
 /* ---------- Small screens ---------- */
 
-/* The Menu button and the in-menu notice exist for phones only. */
+/* The Menu button, the in-menu notice and the in-menu spoiler switch are for phones only. */
 .controls__toggle,
 .fan-note--menu,
-.horizon-row__short {
+.horizon-row--menu {
   display: none;
 }
 .controls__body {
@@ -1126,16 +1155,22 @@ input {
     font-size: 0.85rem;
     letter-spacing: 0.16em;
   }
+  /* The nameplate is just the title; the spoiler switch lives in the Menu panel. */
   .nameplate__sub,
-  .horizon-row__long {
+  .nameplate .horizon-row {
     display: none;
   }
-  .horizon-row__short {
-    display: inline;
+  .nameplate {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
   }
-  .horizon-row {
-    margin-top: 4px;
-    padding-top: 4px;
+  .horizon-row--menu {
+    display: flex;
+    margin: 0;
+    padding: 0 0 var(--space-sm);
+    border-top: none;
+    border-bottom: 1px solid var(--color-brass-dark);
   }
   .controls {
     display: block;

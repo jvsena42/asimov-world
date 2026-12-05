@@ -1,3 +1,4 @@
+import { HorizonControls } from './HorizonControls';
 import { useState } from 'react';
 import { useAtlas } from '../state/store';
 import { useGate } from '../state/useGate';
@@ -52,7 +53,11 @@ export function ControlPanel() {
   const t = useAtlas((s) => s.t);
   const gate = useGate();
   // Phones: the panel folds behind a Menu button (on desktop it is always open).
-  const [open, setOpen] = useState(false);
+  const [menuOpen, setOpen] = useState(false);
+  // The shelf takes the menu's place while it is open, then the menu comes back.
+  const shelfOpen = useAtlas((s) => s.shelfOpen);
+  const setShelfOpen = useAtlas((s) => s.setShelfOpen);
+  const open = menuOpen && !shelfOpen;
   const threads = availableThreads(atlas, gate);
   // The keyboard route to every world on the map (the 3D view needs a pointer).
   const worlds = atlas.worlds
@@ -64,13 +69,20 @@ export function ControlPanel() {
       <button
         type="button"
         className="brass-button controls__toggle"
-        aria-expanded={open}
+        aria-expanded={open || shelfOpen}
         aria-controls="controls-body"
-        onClick={() => setOpen(!open)}
+        onClick={() => {
+          // Close puts everything away, the shelf included.
+          if (shelfOpen) {
+            setShelfOpen(false);
+            setOpen(false);
+          } else setOpen(!menuOpen);
+        }}
       >
-        {open ? '× Close' : '☰ Menu'}
+        {open || shelfOpen ? '× Close' : '☰ Menu'}
       </button>
       <div id="controls-body" className={`controls__body${open ? ' is-open' : ''}`}>
+        <HorizonControls inMenu />
         <ul className="preset-list">
           {cameraPresets.map((p) => {
             const active = p.id === presetId;

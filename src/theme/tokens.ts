@@ -34,6 +34,12 @@ export const palette = {
   armWhite: '#fff4e0',
   nebulaTeal: '#5fd6c8',
   nebulaRed: '#ff6a55',
+  /** Star colours, for a world's sun */
+  starRed: '#ff7a5c',
+  starOrange: '#ffad66',
+  starYellow: '#ffe7a3',
+  starWhite: '#f3f5ff',
+  starBlue: '#a8c6ff',
   /** Book bands on the chronometer, by series */
   seriesRobots: '#e0a43a',
   seriesEmpire: '#3fb8af',

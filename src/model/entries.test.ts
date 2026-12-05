@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { atlas, partsWithCharacter } from './atlas';
-import { chronologyNotes, facetsAt, peopleAtWorld, visibleAliases } from './entries';
+import {
+  chronologyNotes,
+  facetsAt,
+  peopleAtWorld,
+  splitSkyFacets,
+  visibleAliases,
+  visibleSky,
+} from './entries';
+import type { World } from './schemas';
 import { makeGate, OPEN } from './spoilers';
 
 const get = <T>(v: T | undefined, id: string): T => {
@@ -48,5 +56,36 @@ describe('chronology notes', () => {
     const notes = chronologyNotes(partsWithCharacter(atlas, 'the-mule'));
     expect(notes.length).toBeGreaterThan(0);
     expect(new Set(notes.map((n) => n.note)).size).toBe(notes.length);
+  });
+});
+
+describe('sun and sky', () => {
+  const world: World = {
+    id: 'test-world',
+    name: 'Test',
+    kind: 'world',
+    position: [0, 0, 0],
+    positionConfidence: 'speculative',
+    prominence: 'minor',
+    revealedBy: 'foundation/the-psychohistorians',
+    facets: [
+      { text: 'A world.', revealedBy: ['foundation/the-psychohistorians'] },
+      { text: 'Its sun is red.', revealedBy: ['foundation/the-mayors'], topic: 'sky' },
+    ],
+    sky: { star: 'red', moons: 2, revealedBy: ['foundation/the-mayors'] },
+  };
+
+  it('splits astronomical facts from the rest', () => {
+    const { general, sky } = splitSkyFacets(world.facets);
+    expect(general.map((f) => f.text)).toEqual(['A world.']);
+    expect(sky.map((f) => f.text)).toEqual(['Its sun is red.']);
+  });
+
+  it('shows the star only once its part is read', () => {
+    const before = makeGate(atlas, true, { foundation: 1 });
+    const after = makeGate(atlas, true, { foundation: 4 });
+    expect(visibleSky(before, world)).toBeUndefined();
+    expect(visibleSky(after, world)?.star).toBe('red');
+    expect(visibleSky(OPEN, world)?.moons).toBe(2);
   });
 });

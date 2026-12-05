@@ -69,13 +69,60 @@ const dustFragment = /* glsl */ `
   }
 `;
 
-export function Nebula({ animate, position }: { animate: boolean; position: [number, number, number] }) {
+/**
+ * Pelot's Nebula: a dark cloud over a faint field of stars, split by a narrow rift (the
+ * Mouth) with one bright star, Tazenda, at its far end.
+ */
+const riftFragment = /* glsl */ `
+  uniform vec3 uInk;
+  uniform vec3 uStar;
+  varying vec2 vUv;
+  ${noise}
+  void main() {
+    vec2 p = vUv;
+    // Smaller than the glow behind it, so the cloud shows as a silhouette against starlight.
+    float cloud = smoothstep(0.72, 0.5, length(p * vec2(0.9, 1.1)) + 0.25 * (fbm(p * 3.0) - 0.5));
+    // The Mouth: a crooked gap that narrows as it runs up from the lower edge.
+    float centre = 0.08 * sin(p.y * 4.0) + 0.05 * (fbm(p * vec2(2.0, 6.0)) - 0.5);
+    float width = mix(0.08, 0.015, smoothstep(-0.7, 0.45, p.y));
+    float gap = smoothstep(width, width * 0.4, abs(p.x - centre)) * step(p.y, 0.45);
+    float dust = cloud * (1.0 - gap);
+    // Star's End: one bright star where the rift closes.
+    vec2 d = p - vec2(centre, 0.47);
+    float star = exp(-dot(d, d) / 0.0012);
+    vec3 color = mix(uInk, uStar, star);
+    gl_FragColor = vec4(color, max(dust * 0.97, star));
+  }
+`;
+
+export function Nebula({
+  animate,
+  position,
+  rift = false,
+}: {
+  animate: boolean;
+  position: [number, number, number];
+  /** Draw Pelot's Nebula, a dark cloud with a rift, instead of the Horsehead. */
+  rift?: boolean;
+}) {
   const glow = useRef<ShaderMaterial>(null);
   const glowUniforms = useMemo(
-    () => ({ uColor: { value: new Color(palette.nebulaRed) }, uTime: { value: 0 } }),
+    () => ({
+      // Behind Pelot's Nebula there is only a faint field of stars, not glowing gas.
+      uColor: {
+        value: rift ? new Color(palette.coreWarm).multiplyScalar(0.7) : new Color(palette.nebulaRed),
+      },
+      uTime: { value: 0 },
+    }),
+    [rift],
+  );
+  const dustUniforms = useMemo(
+    () => ({
+      uInk: { value: new Color(palette.ink) },
+      uStar: { value: new Color(palette.filament) },
+    }),
     [],
   );
-  const dustUniforms = useMemo(() => ({ uInk: { value: new Color(palette.ink) } }), []);
 
   useFrame((_, delta) => {
     if (animate && glow.current) glow.current.uniforms.uTime.value += delta;
@@ -100,7 +147,7 @@ export function Nebula({ animate, position }: { animate: boolean; position: [num
         <planeGeometry args={[SIZE * 2, SIZE * 2]} />
         <shaderMaterial
           vertexShader={vertex}
-          fragmentShader={dustFragment}
+          fragmentShader={rift ? riftFragment : dustFragment}
           uniforms={dustUniforms}
           transparent
           depthWrite={false}
