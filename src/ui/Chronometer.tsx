@@ -2,7 +2,8 @@ import { useEffect, useMemo } from 'react';
 import { useAtlas } from '../state/store';
 import { atlas, type PartInfo } from '../model/atlas';
 import { eraLabel, formatDate, fromT } from '../model/chronology';
-import type { Book, Era } from '../model/schemas';
+import type { Book, Character, Era } from '../model/schemas';
+import { characterVisible } from '../model/spoilers';
 import { useGate } from '../state/useGate';
 import {
   bookSpan,
@@ -126,10 +127,26 @@ function PartsCard({ book, onClose }: { book: Book; onClose: () => void }) {
 }
 
 function PartSummary({ part }: { part: PartInfo }) {
+  const openCharacter = useAtlas((s) => s.openCharacter);
+  const gate = useGate();
   const where = part.worlds.map((id) => atlas.worldById.get(id)?.name ?? id).join(', ');
+  const people = part.characters
+    .map((id) => atlas.characterById.get(id))
+    .filter((c): c is Character => !!c && characterVisible(atlas, gate, c));
   return (
     <div className="parts-card__summary">
       <p>{part.summary}</p>
+      {people.length > 0 && (
+        <ul className="parts-card__people" aria-label="People in this part">
+          {people.map((c) => (
+            <li key={c.id}>
+              <button type="button" className="entry__link" onClick={() => openCharacter(c.id)}>
+                {c.name}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
       <p className="parts-card__where">
         {where}
         {part.place && ` · ${part.place}`}
