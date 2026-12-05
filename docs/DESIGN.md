@@ -84,6 +84,10 @@ becomes a bottom sheet above the chronometer.
   Foundation, the Mule's Union of Worlds, the Foundation Federation and Gaia. Large realms are drawn
   fainter so the Empire does not wash out the Galaxy. Each realm has its own spoiler gate, and the
   overlay can be switched off.
+- **The galactic core** holds a supermassive black hole: a dark shadow in the glow of the core stars, a
+  photon ring and a slowly turning accretion disc, drawn larger than scale and well inside Trantor's
+  distance. It is the _Galactic Core_ landmark in the encyclopedia. Landmarks are common knowledge, not
+  something a book reveals, so they have no spoiler gate and are always shown.
 - Keyboard and screen-reader route to the map: a **Worlds** menu lists every world on the map at the
   current date (and spoiler horizon) and flies to it. The canvas itself is labelled as an image.
 - The 3D scene and the post-processing effects load as separate chunks, so the instrument panel
@@ -231,7 +235,9 @@ In short:
   travel `route`, `characters`, and a one-line original `summary`.
 - **World**: `id`, `name`, `position` (galaxy units), `positionConfidence` + `positionNote`,
   `prominence` (`major` worlds keep their label at galaxy scale), in-universe `from`/`to`,
-  `revealedBy`, and `facets`.
+  `revealedBy`, and `facets`. `kind` is `world` (the default) or `landmark`: a landmark (the galactic
+  core) has no `revealedBy` on itself or its facets and is always shown. The data tests allow an ungated
+  fact only on a landmark.
 - **Character**: `id`, `name`, `kind` (human/robot/other), gated `aliases`, `revealedBy`, `facets`.
 - **Facet**: one fact: `text` (in-universe voice), optional `ooc` note, in-universe `from`/`to`, and
   `revealedBy` (one part, or a list when several books reveal it).
@@ -264,6 +270,10 @@ design.
 | Effects (subtle, can be turned off) | CRT scanlines and vignette on readouts, slight bloom, analog dial needles that wobble and settle                                                                                          |
 | Sound (optional, off by default)    | A low synthesised hum and relay clicks when a part or tour stop opens, made with the Web Audio API (no audio files). Never restored on load, since browsers need a gesture to start audio |
 | Era tinting                         | A subtle shift by era: chrome and atomic for Robots, gilded and imperial for the Empire, a frontier/Terminus feel for Foundation                                                          |
+
+On phones (720px wide or less) the galaxy comes first: the presets, menus and switches fold behind a
+**Menu** button, the header is one row, the chronometer is about 110px tall, and when an encyclopedia
+entry covers the lower half of the screen the view lifts so its world stays visible above it.
 
 Accessibility: an option to turn off effects (reduced motion, no scanlines, high contrast);
 all text at least 16px equivalent; no information carried by color alone.

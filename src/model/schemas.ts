@@ -44,7 +44,8 @@ export const Facet = z.object({
   /** When the fact is true in-universe. Omitted = always. */
   from: DateRef.optional(),
   to: DateRef.optional(),
-  revealedBy: Reveal,
+  /** Omitted only on landmarks: common knowledge that no book part reveals. */
+  revealedBy: Reveal.optional().transform((v) => v ?? []),
 });
 export type Facet = z.infer<typeof Facet>;
 
@@ -89,6 +90,8 @@ export type PositionConfidence = z.infer<typeof PositionConfidence>;
 export const World = z.object({
   id,
   name: z.string().min(1),
+  /** A landmark (the galactic core) is a place, not a world: it is always shown. */
+  kind: z.enum(['world', 'landmark']).default('world'),
   /** Galaxy units: 1 unit = 100 parsecs, core at the origin, Sol at (82, 0, 0). */
   position: z.tuple([z.number(), z.number(), z.number()]),
   positionConfidence: PositionConfidence,
@@ -98,7 +101,8 @@ export const World = z.object({
   /** In-universe span during which the world is settled / matters. */
   from: DateRef.optional(),
   to: DateRef.optional(),
-  revealedBy: PartId,
+  /** Required on worlds; landmarks have none (see the data-integrity tests). */
+  revealedBy: PartId.optional(),
   facets: z.array(Facet).min(1),
 });
 export type World = z.infer<typeof World>;

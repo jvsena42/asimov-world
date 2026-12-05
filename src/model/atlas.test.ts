@@ -31,10 +31,8 @@ describe('data integrity', () => {
   it('resolves every revealedBy gate', () => {
     const gates: [string, string][] = [];
     for (const w of atlas.worlds) {
-      gates.push(
-        [w.id, w.revealedBy],
-        ...w.facets.flatMap((f) => f.revealedBy.map((g) => [w.id, g] as [string, string])),
-      );
+      if (w.revealedBy) gates.push([w.id, w.revealedBy]);
+      gates.push(...w.facets.flatMap((f) => f.revealedBy.map((g) => [w.id, g] as [string, string])));
     }
     for (const c of atlas.characters) {
       gates.push(
@@ -53,7 +51,16 @@ describe('data integrity', () => {
 
   it('places every world on at least one part or as a mentioned world', () => {
     const used = new Set(atlas.parts.flatMap((p) => [...p.worlds, ...(p.route ?? [])]));
-    for (const w of atlas.worlds) expect(used.has(w.id), w.id).toBe(true);
+    for (const w of atlas.worlds) if (w.kind === 'world') expect(used.has(w.id), w.id).toBe(true);
+  });
+
+  it('gates every book fact; only landmarks are common knowledge', () => {
+    for (const w of atlas.worlds) {
+      const ungated = !w.revealedBy || w.facets.some((f) => f.revealedBy.length === 0);
+      expect(ungated, w.id).toBe(w.kind === 'landmark');
+    }
+    for (const c of atlas.characters)
+      for (const f of c.facets) expect(f.revealedBy.length, c.id).toBeGreaterThan(0);
   });
 
   it('keeps part dates in order', () => {

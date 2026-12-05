@@ -735,5 +735,20 @@
         "revealedBy": "foundations-edge/gaia"
       }
     ]
+  },
+  {
+    "id": "galactic-core",
+    "name": "Galactic Core",
+    "kind": "landmark",
+    "position": [0, 0, 0],
+    "positionConfidence": "stated",
+    "positionNote": "The centre of the Galaxy, where the map is anchored.",
+    "prominence": "minor",
+    "facets": [
+      {
+        "text": "At the very centre of the Galaxy lies a giant black hole, hidden behind the densest crowd of stars. No world can live close to it, which is why even Trantor stands at a distance.",
+        "ooc": "The real Milky Way has one too: Sagittarius A*, about four million times the mass of the Sun."
+      }
+    ]
   }
 ]
