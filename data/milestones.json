@@ -1,0 +1,113 @@
+[
+  {
+    "id": "seldon-trial",
+    "at": {
+      "era": "GE",
+      "year": 12067
+    },
+    "world": "trantor",
+    "title": "Seldon on trial",
+    "seldon": "Before the Commission of Public Safety, Seldon says it openly: Trantor will fall within three centuries, and thirty thousand years of barbarism will follow. The fall cannot be stopped, he argues, but the dark age can be cut to a single millennium if the Galaxy's knowledge is gathered and kept. The Commission exiles him and his followers to Terminus, which is just what he wanted.",
+    "people": ["hari-seldon"],
+    "parts": ["foundation/the-psychohistorians"],
+    "revealedBy": ["foundation/the-psychohistorians"]
+  },
+  {
+    "id": "first-crisis",
+    "at": {
+      "era": "FE",
+      "year": 50
+    },
+    "world": "terminus",
+    "title": "First Seldon crisis",
+    "seldon": "The Time Vault opens for the first time. Seldon's recorded image tells the Encyclopedists that their great encyclopedia was a cover story: the Foundation's real task is to shorten the dark age and become the seed of a second Empire. This, he says, is the first of many crises, and its answer should now be plain. He also mentions another Foundation, at the far end of the Galaxy.",
+    "crisis": "Anacreon, now an independent kingdom, demands bases on Terminus, and the Empire will not help. Salvor Hardin takes control from the Encyclopedists and plays the four kingdoms around Terminus against each other, so that none of them dares to take it.",
+    "people": ["hari-seldon", "salvor-hardin"],
+    "parts": ["foundation/the-encyclopedists"],
+    "revealedBy": ["foundation/the-encyclopedists"]
+  },
+  {
+    "id": "second-crisis",
+    "at": {
+      "era": "FE",
+      "year": 80
+    },
+    "world": "terminus",
+    "title": "Second Seldon crisis",
+    "seldon": "Thirty years later Seldon appears again, as Anacreon's attack begins. He explains that the Foundation now holds its neighbours through a religion built around its own science, a power no king who relies on force can beat. He warns that this is a stage on the way, not the final answer.",
+    "crisis": "Wienis, regent of Anacreon, sends a refitted Imperial battle cruiser against Terminus. Hardin has the priests of the scientific religion put Anacreon under interdict: the cruiser's crew mutinies, the people rise, and the attack collapses.",
+    "people": ["hari-seldon", "salvor-hardin"],
+    "parts": ["foundation/the-mayors"],
+    "revealedBy": ["foundation/the-mayors"]
+  },
+  {
+    "id": "third-crisis",
+    "at": {
+      "era": "FE",
+      "year": 155,
+      "approx": true
+    },
+    "world": "korell",
+    "title": "Third Seldon crisis",
+    "crisis": "The Republic of Korell, armed with old Imperial warships, goes to war with the Foundation. Hober Mallow, now mayor, will not fight a war of faith. He waits while Korell's economy, built on Foundation machines it can no longer get, runs down, until its people turn on their ruler. Trade takes over from religion as the Foundation's weapon. No visit to the Time Vault is told for this crisis.",
+    "people": ["hober-mallow"],
+    "parts": ["foundation/the-merchant-princes"],
+    "revealedBy": ["foundation/the-merchant-princes"]
+  },
+  {
+    "id": "fourth-crisis",
+    "at": {
+      "era": "FE",
+      "year": 195,
+      "approx": true
+    },
+    "world": "siwenna",
+    "title": "Fourth Seldon crisis",
+    "crisis": "Bel Riose, the last able general of the dying Empire, attacks the Foundation from Siwenna, and every attempt to stop him fails. He is beaten anyway: a weak emperor cannot let a strong general win, and a strong general is a threat to any emperor. Riose is recalled to Trantor and arrested. No visit to the Time Vault is told for this crisis.",
+    "people": ["bel-riose"],
+    "parts": ["foundation-and-empire/the-general"],
+    "revealedBy": ["foundation-and-empire/the-general"]
+  },
+  {
+    "id": "the-mule",
+    "at": {
+      "era": "FE",
+      "year": 310,
+      "approx": true
+    },
+    "world": "terminus",
+    "title": "The Mule: a crisis Seldon missed",
+    "seldon": "Terminus's leaders gather in the Vault to hear how to win. Seldon's image speaks instead of a civil war between the Foundation's government and the Independent Traders, the crisis the Plan had foretold. He says nothing of the Mule. Before he finishes, the lights fail and the Mule's ships close on Terminus.",
+    "crisis": "The Mule, a mutant who can reshape other people's feelings, takes Kalgan, then the Traders, then Terminus itself, almost without a fight. Psychohistory predicts crowds, not single extraordinary people, so the Plan could not see him coming.",
+    "people": ["hari-seldon", "the-mule"],
+    "parts": ["foundation-and-empire/the-mule"],
+    "revealedBy": ["foundation-and-empire/the-mule"]
+  },
+  {
+    "id": "plan-restored",
+    "at": {
+      "era": "FE",
+      "year": 377
+    },
+    "world": "trantor",
+    "title": "The Plan restored",
+    "crisis": "Kalgan goes to war with the Foundation and loses at Quoriston. Meanwhile the Foundation's hunt for the Second Foundation ends with everyone sure it was found and rooted out. In fact it was on Trantor all along, and the Plan is back on course.",
+    "people": [],
+    "parts": ["second-foundation/search-by-the-foundation"],
+    "revealedBy": ["second-foundation/search-by-the-foundation"]
+  },
+  {
+    "id": "capital-crisis",
+    "at": {
+      "era": "FE",
+      "year": 498
+    },
+    "world": "terminus",
+    "title": "The crisis of the capital",
+    "seldon": "Seldon's image appears on time and speaks of the crisis just passed, approving the choice to keep the government on Terminus. His words match events so closely that Golan Trevize decides someone is still steering the Plan, and that the Second Foundation still exists.",
+    "crisis": "As the Foundation's Federation grows, many want its capital moved inward, nearer its centre. The quarrel becomes a Seldon crisis and ends with the capital staying on Terminus, under Mayor Harla Branno.",
+    "people": ["hari-seldon", "harla-branno", "golan-trevize"],
+    "parts": ["foundations-edge/exile-from-terminus"],
+    "revealedBy": ["foundations-edge/exile-from-terminus"]
+  }
+]

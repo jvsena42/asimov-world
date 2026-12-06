@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { atlas } from '../model/atlas';
 import { makeGate } from '../model/spoilers';
-import { characterScript, chunks, spokenDate, stopScript, worldScript } from './narrationScript';
+import {
+  characterScript,
+  chunks,
+  milestoneScript,
+  spokenDate,
+  stopScript,
+  worldScript,
+} from './narrationScript';
 
 const everything = makeGate(atlas, false, {});
 const nothingRead = makeGate(atlas, true, {});
@@ -49,5 +56,13 @@ describe('narration scripts', () => {
     ]);
     for (const c of chunks('A'.repeat(50) + '. ' + 'B'.repeat(50) + '.', 60))
       expect(c.length).toBeLessThanOrEqual(60);
+  });
+
+  it('reads a Seldon milestone: his message, then the crisis', () => {
+    const m = atlas.milestones.find((x) => x.id === 'first-crisis');
+    if (!m) throw new Error('missing');
+    const text = milestoneScript(m, 'Terminus');
+    expect(text.startsWith('First Seldon crisis. Terminus, the year 50 of the Foundation Era.')).toBe(true);
+    expect(text.indexOf("Seldon's message.")).toBeLessThan(text.indexOf('The crisis.'));
   });
 });

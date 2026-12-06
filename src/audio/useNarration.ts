@@ -3,7 +3,8 @@ import { atlas } from '../model/atlas';
 import { characterVisible, makeGate, worldVisible } from '../model/spoilers';
 import { visibleStops } from '../model/threads';
 import { useAtlas } from '../state/store';
-import { characterScript, stopScript, worldScript } from './narrationScript';
+import { milestoneVisible } from '../model/milestones';
+import { characterScript, milestoneScript, stopScript, worldScript } from './narrationScript';
 import { narrator } from './narrator';
 
 type State = ReturnType<typeof useAtlas.getState>;
@@ -27,6 +28,13 @@ function tourScript(s: State): string {
   return stopScript(stop, atlas.worldById.get(stop.world)?.name ?? stop.world);
 }
 
+/** The open Seldon milestone as narration, or '' when none is open. */
+function milestoneText(s: State): string {
+  const m = s.milestoneId ? atlas.milestones.find((x) => x.id === s.milestoneId) : undefined;
+  if (!m || !milestoneVisible(makeGate(atlas, s.horizon, s.progress), m)) return '';
+  return milestoneScript(m, atlas.worldById.get(m.world)?.name ?? m.world);
+}
+
 /** With the Voice switch on, reads each entry as it opens and each tour stop as it is shown. */
 export function useNarration(): void {
   const on = useAtlas((s) => s.narration);
@@ -37,7 +45,7 @@ export function useNarration(): void {
     }
     // Switching the voice on reads whatever is open now.
     const now = useAtlas.getState();
-    const first = now.threadId ? tourScript(now) : entryScript(now);
+    const first = now.threadId ? tourScript(now) : milestoneText(now) || entryScript(now);
     if (first) narrator.speak(first);
     const unsubscribe = useAtlas.subscribe((s, prev) => {
       if (s.threadId !== prev.threadId || (s.threadId && s.stopIndex !== prev.stopIndex)) {
@@ -47,6 +55,11 @@ export function useNarration(): void {
         return;
       }
       if (s.threadId) return; // the tour narrates its own stops
+      if (s.milestoneId !== prev.milestoneId && s.milestoneId) {
+        const text = milestoneText(s);
+        if (text) narrator.speak(text);
+        return;
+      }
       if (s.selectedId !== prev.selectedId || s.characterId !== prev.characterId) {
         const text = entryScript(s);
         if (text) narrator.speak(text);

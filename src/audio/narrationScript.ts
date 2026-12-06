@@ -4,7 +4,7 @@
  * earlier facts, out-of-universe notes and lists of links.
  */
 import type { Atlas } from '../model/atlas';
-import type { DateRef, World, Character, ThreadStop } from '../model/schemas';
+import type { DateRef, World, Character, Milestone, ThreadStop } from '../model/schemas';
 import { facetsAt, splitSkyFacets, visibleAliases, visibleSky } from '../model/entries';
 import type { Gate } from '../model/spoilers';
 
@@ -48,6 +48,16 @@ export function characterScript(a: Atlas, gate: Gate, c: Character, t: number): 
 export function stopScript(stop: Pick<ThreadStop, 'at' | 'caption'>, worldName: string): string {
   const when = spokenDate(stop.at);
   return `${worldName}, ${when}. ${stop.caption}`;
+}
+
+export function milestoneScript(
+  m: Pick<Milestone, 'title' | 'at' | 'seldon' | 'crisis'>,
+  worldName: string,
+): string {
+  const lines = [`${m.title}. ${worldName}, ${spokenDate(m.at)}.`];
+  if (m.seldon) lines.push(m.crisis ? `Seldon's message. ${m.seldon}` : m.seldon);
+  if (m.crisis) lines.push(`The crisis. ${m.crisis}`);
+  return lines.join(' ');
 }
 
 /**

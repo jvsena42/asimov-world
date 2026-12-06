@@ -7,6 +7,7 @@ import { characterVisible } from '../model/spoilers';
 import { useGate } from '../state/useGate';
 import { scale } from '../model/scale';
 import { ThreadTour } from './ThreadTour';
+import { MilestoneCard, MilestoneMarks } from './Milestones';
 import { bookSpan, packLanes, partsAt, segmentAt, tToU, uToT } from '../model/timeline';
 
 const ERAS: Era[] = ['AD', 'GE', 'FE'];
@@ -181,6 +182,7 @@ export function Chronometer() {
   return (
     <footer className="chronometer hud-plate" aria-label="Chronometer">
       {book && !threadId && <PartsCard book={book} onClose={() => openBook(null)} />}
+      <MilestoneCard />
       <ThreadTour />
       <div className="nixie" aria-hidden="true">
         {digits.split('').map((d, i) => (
@@ -239,6 +241,7 @@ export function Chronometer() {
             )),
           )}
         </div>
+        <MilestoneMarks />
         <div className="tape">
           <div className="tape__scale" aria-hidden="true" />
           {scale.segments.map((s, i) => (
