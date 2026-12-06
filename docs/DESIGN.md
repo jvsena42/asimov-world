@@ -146,6 +146,14 @@ becomes a bottom sheet above the chronometer.
 - Bands are packed into as few lanes as fit; books flagged as uncertain canon are drawn dashed. The open
   book's parts appear on a card above the chronometer with the part's summary. Moving the slider more
   than two years away from the open part closes it.
+- Between the bands and the slider, a row of **Seldon markers**: a teal hologram ring where Hari Seldon
+  speaks (at his trial, or as his recording in the Time Vault), a red diamond for each Seldon crisis,
+  and a ringed diamond where his recording opens on a crisis. Clicking one moves the slider there, flies
+  the camera to its world and opens a card (in the parts card's place) with what Seldon says and what
+  the crisis was, both as original summaries, plus its people and source part, and buttons to step to
+  the previous or next marker. Crises with no Vault scene in the books (Korell, Riose) say so. Beyond
+  the spoiler horizon a marker is a dim tick that only moves the slider. With the voice on, the card is
+  read aloud.
 
 ### 3.4 Encyclopedia Galactica panel
 
@@ -267,6 +275,9 @@ In short:
 - **Facet**: one fact: `text` (in-universe voice), optional `ooc` note, in-universe `from`/`to`, and
   `revealedBy` (one part, or a list when several books reveal it).
 - **Date**: `{ era: 'AD' | 'GE' | 'FE', year, approx?, note? }`.
+- **Milestone** (`milestones.json`): a Seldon marker on the chronometer: `id`, `at`, `world`, `title`,
+  optional `seldon` (what he says) and `crisis` (at least one of the two), `people`, `parts`,
+  `revealedBy`.
 
 A hidden identity is modelled as two characters (Demerzel and Daneel), joined by a gated facet or alias,
 so that nothing about the reveal leaks before its part is read. Polities (M7) and threads (M6) will get

@@ -168,6 +168,27 @@ export const Thread = z.object({
 });
 export type Thread = z.infer<typeof Thread>;
 
+/**
+ * A moment marked on the chronometer: a time Hari Seldon speaks to the Foundation (at his
+ * trial, or as a recording in the Time Vault) and/or a Seldon crisis.
+ */
+export const Milestone = z
+  .object({
+    id,
+    at: DateRef,
+    world: id,
+    title: z.string().min(1),
+    /** Original summary of what Seldon says. */
+    seldon: z.string().min(1).optional(),
+    /** Original summary of the crisis and how it ends. */
+    crisis: z.string().min(1).optional(),
+    people: z.array(id).default([]),
+    parts: z.array(PartId).min(1),
+    revealedBy: Reveal,
+  })
+  .refine((m) => m.seldon || m.crisis, "a milestone needs Seldon's words, a crisis, or both");
+export type Milestone = z.infer<typeof Milestone>;
+
 export const PolityKeyframe = z.object({
   at: DateRef,
   /** Galaxy units; 0 means the realm does not exist yet (or any more). */

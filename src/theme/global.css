@@ -838,6 +838,123 @@ input {
   outline-offset: 2px;
 }
 
+/* Seldon's appearances and the Seldon crises: markers between the book bands and the tape. */
+.marks {
+  position: relative;
+  height: 12px;
+}
+.mark {
+  position: absolute;
+  top: 1px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  padding: 0;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+.mark::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+}
+/* Seldon speaks: a hologram ring. */
+.mark--seldon::before {
+  border: 2px solid var(--color-teal);
+  border-radius: 50%;
+  box-shadow: 0 0 5px var(--color-teal);
+}
+/* A crisis: a red diamond; ringed in teal when Seldon's recording speaks to it. */
+.mark--crisis::before,
+.mark--both::before {
+  inset: 2px;
+  transform: rotate(45deg);
+  background: var(--color-pulp-red);
+  box-shadow: 0 0 4px var(--color-pulp-red);
+}
+.mark--both::before {
+  outline: 1.5px solid var(--color-teal);
+  outline-offset: 1.5px;
+  box-shadow:
+    0 0 4px var(--color-pulp-red),
+    0 0 6px var(--color-teal);
+}
+.mark.is-locked::before {
+  inset: 3px 4px;
+  background: var(--color-amber-dim);
+  opacity: 0.6;
+}
+.mark:hover::before,
+.mark:focus-visible::before,
+.mark.is-open::before {
+  filter: brightness(1.5);
+}
+.mark.is-open::after,
+.mark:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 1px solid var(--color-filament);
+  border-radius: 2px;
+}
+.mark:focus-visible {
+  outline: none;
+}
+
+/* What Seldon said and the crisis, in the parts card's place. */
+.milestone-card {
+  --band-color: var(--color-pulp-red);
+}
+.milestone-card__section {
+  margin-top: var(--space-sm);
+  padding-left: var(--space-sm);
+  border-left: 3px solid var(--color-pulp-red);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+.milestone-card__section--seldon {
+  border-left-color: var(--color-teal);
+}
+.milestone-card__section h3 {
+  margin: 0 0 2px;
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.milestone-card__section p {
+  margin: 0;
+}
+.milestone-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--space-sm);
+  margin-top: var(--space-sm);
+  font-size: 0.7rem;
+}
+.milestone-card__foot .parts-card__people {
+  margin: 0;
+}
+.milestone-card__source {
+  flex: 1;
+  color: var(--color-pulp-red);
+}
+.milestone-card__nav {
+  display: flex;
+  gap: 4px;
+}
+.milestone-card__nav .part-chip {
+  padding: 0 10px;
+  font-size: 0.9rem;
+}
+.milestone-card__nav .part-chip:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
 /* Parts of the open book, above the chronometer. */
 .parts-card {
   position: absolute;
@@ -1399,7 +1516,7 @@ input {
     top: auto;
     left: var(--space-sm);
     right: var(--space-sm);
-    bottom: 134px;
+    bottom: 149px;
     width: auto;
     height: 42%;
     align-items: flex-end;
@@ -1410,13 +1527,23 @@ input {
     max-height: 42vh;
     overflow: auto;
   }
+  .milestone-card .parts-card__head {
+    flex-wrap: wrap;
+  }
+  .milestone-card .parts-card__title {
+    flex: 1;
+  }
+  .milestone-card .parts-card__meta {
+    order: 3;
+    flex-basis: 100%;
+  }
   .hud:has(.tour) .encyclopedia,
   .hud:has(.parts-card) .encyclopedia {
     display: none;
   }
   .notice {
     top: auto;
-    bottom: 134px;
+    bottom: 149px;
   }
 }
 

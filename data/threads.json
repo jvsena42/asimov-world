@@ -350,6 +350,16 @@
         "caption": "The Second Foundation repairs the Plan, and makes sure nobody looks for it again.",
         "parts": ["second-foundation/search-by-the-foundation"],
         "revealedBy": ["second-foundation/search-by-the-foundation"]
+      },
+      {
+        "at": {
+          "era": "FE",
+          "year": 498
+        },
+        "world": "terminus",
+        "caption": "A crisis over moving the capital ends with it staying on Terminus, and Seldon's image approves.",
+        "parts": ["foundations-edge/exile-from-terminus"],
+        "revealedBy": ["foundations-edge/exile-from-terminus"]
       }
     ]
   }

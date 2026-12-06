@@ -6,17 +6,32 @@ import { z } from 'zod';
 import booksJson from '../../data/books.json';
 import charactersJson from '../../data/characters.json';
 import chronologyJson from '../../data/chronology.json';
+import milestonesJson from '../../data/milestones.json';
 import politiesJson from '../../data/polities.json';
 import threadsJson from '../../data/threads.json';
 import worldsJson from '../../data/worlds.json';
 import { epochsOf, toT, type Epochs } from './chronology';
-import { Book, Character, Chronology, Polity, Thread, World, type DateRef, type Part } from './schemas';
+import {
+  Book,
+  Character,
+  Chronology,
+  Milestone,
+  Polity,
+  Thread,
+  World,
+  type DateRef,
+  type Part,
+} from './schemas';
 
 export interface PartInfo extends Part {
   book: Book;
   /** Internal time of start and end (end = start when the part has no end). */
   t0: number;
   t1: number;
+}
+
+export interface MilestoneInfo extends Milestone {
+  t: number;
 }
 
 export interface Atlas {
@@ -28,6 +43,8 @@ export interface Atlas {
   characters: Character[];
   threads: Thread[];
   polities: Polity[];
+  /** Seldon's appearances and the Seldon crises, in time order. */
+  milestones: MilestoneInfo[];
   partById: Map<string, PartInfo>;
   bookById: Map<string, Book>;
   worldById: Map<string, World>;
@@ -42,6 +59,7 @@ export function buildAtlas(raw: {
   chronology: unknown;
   threads?: unknown;
   polities?: unknown;
+  milestones?: unknown;
 }): Atlas {
   const chronology = Chronology.parse(raw.chronology);
   const books = z.array(Book).parse(raw.books);
@@ -51,6 +69,11 @@ export function buildAtlas(raw: {
   const polities = z.array(Polity).parse(raw.polities ?? []);
   const epochs = epochsOf(chronology);
   const t = (d: DateRef) => toT(d, epochs);
+  const milestones = z
+    .array(Milestone)
+    .parse(raw.milestones ?? [])
+    .map((m) => ({ ...m, t: t(m.at) }))
+    .sort((x, y) => x.t - y.t);
 
   const parts: PartInfo[] = books.flatMap((book) =>
     book.parts.map((p) => {
@@ -68,6 +91,7 @@ export function buildAtlas(raw: {
     characters,
     threads,
     polities,
+    milestones,
     partById: new Map(parts.map((p) => [p.id, p])),
     bookById: new Map(books.map((b) => [b.id, b])),
     worldById: new Map(worlds.map((w) => [w.id, w])),
@@ -83,6 +107,7 @@ export const atlas: Atlas = buildAtlas({
   chronology: chronologyJson,
   threads: threadsJson,
   polities: politiesJson,
+  milestones: milestonesJson,
 });
 
 /** Parts set on a world, in story-time order. */

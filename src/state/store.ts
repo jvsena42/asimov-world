@@ -38,6 +38,8 @@ interface AtlasState {
   partId: string | null;
   /** The book whose parts are listed above the chronometer. */
   bookId: string | null;
+  /** The Seldon milestone shown above the chronometer. */
+  milestoneId: string | null;
 
   /** Spoiler horizon (docs/DESIGN.md §3.6): off by default. */
   horizon: boolean;
@@ -67,6 +69,8 @@ interface AtlasState {
   flyTo(worldId: string): void;
   /** Show a book's parts; `null` closes the book and its part. */
   openBook(id: string | null): void;
+  /** Show a Seldon milestone: its date, and the camera on its world. `null` closes it. */
+  openMilestone(id: string | null): void;
   /** Turning the horizon on opens the shelf; turning it off keeps the shelf as it is. */
   setHorizon(on: boolean): void;
   setProgress(progress: Progress): void;
@@ -98,6 +102,7 @@ export const useAtlas = create<AtlasState>()(
       playing: false,
       partId: null,
       bookId: null,
+      milestoneId: null,
       horizon: false,
       progress: {},
       readingOrder: 'asimov',
@@ -132,6 +137,7 @@ export const useAtlas = create<AtlasState>()(
           return {
             partId: part.id,
             bookId: part.book.id,
+            milestoneId: null,
             // Opening a part ends any tour.
             threadId: null,
             touring: false,
@@ -144,7 +150,24 @@ export const useAtlas = create<AtlasState>()(
             focusNonce: s.focusNonce + 1,
           };
         }),
-      openBook: (id) => set(id ? { bookId: id } : { bookId: null, partId: null }),
+      openBook: (id) => set(id ? { bookId: id, milestoneId: null } : { bookId: null, partId: null }),
+      openMilestone: (id) =>
+        set((s) => {
+          const m = id ? atlas.milestones.find((x) => x.id === id) : undefined;
+          if (!m) return { milestoneId: null };
+          return {
+            milestoneId: m.id,
+            bookId: null,
+            partId: null,
+            threadId: null,
+            touring: false,
+            t: m.t,
+            playing: false,
+            presetId: null,
+            focusWorldId: m.world,
+            focusNonce: s.focusNonce + 1,
+          };
+        }),
       setHorizon: (on) => set({ horizon: on, shelfOpen: on, noticeDismissed: true }),
       setProgress: (progress) => set({ progress }),
       setReadingOrder: (readingOrder) => set({ readingOrder }),
@@ -153,7 +176,15 @@ export const useAtlas = create<AtlasState>()(
       startThread: (id) =>
         set(
           id
-            ? { threadId: id, stopIndex: 0, touring: false, bookId: null, partId: null, playing: false }
+            ? {
+                threadId: id,
+                stopIndex: 0,
+                touring: false,
+                bookId: null,
+                partId: null,
+                milestoneId: null,
+                playing: false,
+              }
             : { threadId: null, touring: false },
         ),
       showStop: (index, t, worldId) =>

@@ -95,6 +95,14 @@ export function buildLlmsFull(a: Atlas, siteUrl: string): string {
   for (const p of a.polities) out.push(`- **${p.name}**, centred on ${worldName(p.center)}: ${p.summary}`);
   out.push('');
 
+  out.push("## Seldon's appearances and the Seldon crises", '');
+  for (const m of a.milestones) {
+    out.push(`### ${m.title} (${formatDate(m.at)}, ${worldName(m.world)})`, '');
+    if (m.seldon) out.push(`- What Seldon says: ${m.seldon}`);
+    if (m.crisis) out.push(`- The crisis: ${m.crisis}`);
+    out.push(`- Source: ${m.parts.map(partLabel).join('; ')}`, '');
+  }
+
   out.push('## Threads through the books', '');
   for (const t of a.threads) {
     out.push(`### ${t.title}`, '', t.summary, '');
