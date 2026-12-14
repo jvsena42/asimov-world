@@ -70,7 +70,9 @@ describe('reading the atlas', () => {
     // Book titles are never hidden, but the world itself is.
     const { results } = call('search_atlas', { query: w.name }) as { results: { type: string }[] };
     expect(results.filter((r) => r.type === 'world')).toEqual([]);
-    const books = call('list_books') as unknown as { parts: { read?: boolean; summary?: string }[] }[];
+    const { books } = call('list_books', { summaries: true }) as {
+      books: { parts: { read?: boolean; summary?: string }[] }[];
+    };
     expect(books.every((b) => b.parts.every((p) => p.read === false && !p.summary))).toBe(true);
     useAtlas.setState({ progress: { [firstPart.book.id]: 1 } });
     expect(call('open_part', { id: firstPart.id })).not.toHaveProperty('error');
@@ -172,5 +174,92 @@ describe('form tools', () => {
     useAtlas.getState().noteAgentCall('set_date');
     useAtlas.getState().noteAgentCall('set_date');
     expect(useAtlas.getState().agentCall).toEqual({ tool: 'set_date', nonce: 2 });
+  });
+});
+
+describe('issue #27: easier for agents', () => {
+  beforeEach(() => useAtlas.setState({ noticeDismissed: true }));
+
+  it('tells the agent when the reader has not chosen a spoiler setting', () => {
+    useAtlas.setState({ horizon: false, noticeDismissed: false });
+    expect((call('get_view') as { spoilerHorizon: string }).spoilerHorizon).toBe('undecided');
+    expect(call('get_world', { id: 'trantor' })).toHaveProperty('spoilerNotice');
+    useAtlas.setState({ noticeDismissed: true });
+    expect((call('get_view') as { spoilerHorizon: string }).spoilerHorizon).toBe('off');
+    expect(call('get_world', { id: 'trantor' })).not.toHaveProperty('spoilerNotice');
+    useAtlas.setState({ horizon: true });
+    expect((call('get_view') as { spoilerHorizon: string }).spoilerHorizon).toBe('on');
+  });
+
+  it('reads an entry at another date without moving the map', () => {
+    const before = useAtlas.getState().t;
+    const w = call('get_world', { id: 'trantor', era: 'FE', year: 300 }) as { asOf: string };
+    expect(w.asOf).toBe('300 F.E.');
+    expect(useAtlas.getState().t).toBe(before);
+    expect(call('get_character', { id: 'hari-seldon', era: 'FE', year: 300 })).toHaveProperty(
+      'asOf',
+      '300 F.E.',
+    );
+    expect(call('get_world', { id: 'trantor', era: 'FE' })).toHaveProperty('error');
+  });
+
+  it('gives worlds as ids with names, and takes names as input', () => {
+    const r = call('open_part', { id: 'foundation/the-mayors' }) as {
+      opened: { worlds: { id: string; name: string }[] };
+    };
+    expect(r.opened.worlds[0]).toEqual({ id: 'terminus', name: 'Terminus' });
+    expect(call('get_world', { id: 'Terminus' })).toHaveProperty('id', 'terminus');
+    expect(call('get_character', { id: 'Hari Seldon' })).toHaveProperty('id', 'hari-seldon');
+  });
+
+  it('action tools return what is on screen', () => {
+    const thread = atlas.threads[0];
+    const r = call('start_tour', { id: thread.id, stop: 2 }) as { view: { tour: { stop: number } } };
+    expect(r.view.tour.stop).toBe(2);
+    expect((call('set_date', { era: 'FE', year: 50 }) as { view: { date: string } }).view.date).toBe(
+      '50 F.E.',
+    );
+  });
+
+  it('search covers descriptions, after name matches', () => {
+    const { results } = call('search_atlas', { query: 'robot who protects humanity' }) as {
+      results: { id: string; match: string }[];
+    };
+    expect(results.map((x) => x.id)).toContain('daneel-olivaw');
+    expect(results.every((x) => x.match === 'text')).toBe(true);
+    const named = call('search_atlas', { query: 'Trantor' }) as { results: { id: string; match: string }[] };
+    expect(named.results[0]).toMatchObject({ id: 'trantor', match: 'name' });
+  });
+
+  it('search leaves out descriptions the spoiler horizon hides', () => {
+    useAtlas.setState({ horizon: true, progress: {} });
+    const { results } = call('search_atlas', { query: 'robot who protects humanity' }) as {
+      results: { id: string }[];
+    };
+    expect(results.map((x) => x.id)).not.toContain('daneel-olivaw');
+  });
+
+  it('list_books is small by default and can list one book', () => {
+    const all = JSON.stringify(call('list_books'));
+    expect(all).not.toContain('"summary"');
+    expect(all.length).toBeLessThan(20000);
+    const one = call('list_books', { book: 'foundation' }) as { id: string; parts: { summary?: string }[] };
+    expect(one.id).toBe('foundation');
+    expect(one.parts[0].summary).toBeTruthy();
+  });
+
+  it('opens and closes a book', () => {
+    call('open_book', { id: 'foundation' });
+    expect(useAtlas.getState().bookId).toBe('foundation');
+    call('open_book', { id: null });
+    expect(useAtlas.getState().bookId).toBeNull();
+  });
+
+  it('says when it changed an out-of-range request', () => {
+    expect((call('set_date', { era: 'FE', year: 9999 }) as { note: string }).note).toMatch(/ to /);
+    const thread = atlas.threads[0];
+    const r = call('start_tour', { id: thread.id, stop: 99 }) as { note: string; stop: number; of: number };
+    expect(r.stop).toBe(r.of);
+    expect(r.note).toMatch(/stops/);
   });
 });
