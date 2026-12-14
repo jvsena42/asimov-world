@@ -219,6 +219,25 @@ Threads are cross-era storylines drawn as glowing paths through space and time.
 - Also provides **reading orders** on the shelf: publication order, internal chronological order, and
   the order Asimov himself suggested (in his author's note to _Prelude to Foundation_).
 
+### 3.7 Agent tools (WebMCP)
+
+An AI agent running in the reader's browser can use the atlas directly through
+[WebMCP](https://webmachinelearning.github.io/webmcp/), instead of guessing at a WebGL canvas.
+Where the browser offers `document.modelContext` (or the older `navigator.modelContext`), the page
+registers tools; elsewhere nothing extra loads.
+
+- **Read:** `search_atlas`, `get_view`, `get_world`, `get_character`, `list_books`, `list_threads`.
+- **Drive the map:** `set_date`, `show_world`, `show_character`, `open_part`, `open_milestone`,
+  `start_tour`, `set_camera`, `set_display`. Each does what the matching control does, so the reader
+  sees the agent's moves on screen.
+- **The spoiler horizon holds for agents.** Tools answer only from what the reader may see and use the
+  same rules as the panels (§3.6). Agents cannot change the horizon or the reading progress; those stay
+  the reader's own choices. Sound is left out too, since browsers need a gesture to start audio.
+- Entries are answered as of the chronometer's date, like the encyclopedia panel.
+- Inputs are declared with Zod, which gives both the JSON Schema the agent sees and the check of what it
+  sends (the browser validates nothing). Mistakes come back as `{ error }`, so the agent can correct them.
+- The tools live in `src/agent/` and load as their own small chunk, only in browsers that support WebMCP.
+
 ## 4. Chronology
 
 Asimov's dates do not fully agree with each other, and the gaps between eras are vague. Our approach:
@@ -400,6 +419,7 @@ real device.
   made for this project (no real covers). Until the art exists, spines fall back to typography.
 - **The spoiler horizon is off by default** (§3.6).
 - **The info panel uses the in-universe encyclopedia style** (§3.4).
+- **Agents use the atlas through WebMCP tools** that respect the spoiler horizon (§3.7).
 - **Epochs:** 1 G.E. = A.D. 11,585 and 1 F.E. = 12,069 G.E. (§4, [CHRONOLOGY.md](CHRONOLOGY.md)).
 
 ### Open
