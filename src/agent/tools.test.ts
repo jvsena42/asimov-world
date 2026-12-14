@@ -97,6 +97,8 @@ describe('driving the map', () => {
     const thread = atlas.threads[0];
     const r = call('start_tour', { id: thread.id, stop: 2 });
     expect(r.stop).toBe(2);
+    expect(useAtlas.getState().t).toBe(atlas.t(thread.stops[1].at));
+    expect(useAtlas.getState().focusWorldId).toBe(thread.stops[1].world);
     expect(useAtlas.getState().threadId).toBe(thread.id);
     expect(useAtlas.getState().stopIndex).toBe(1);
     call('start_tour', { id: null });

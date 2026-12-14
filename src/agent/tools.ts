@@ -420,8 +420,7 @@ export const agentTools: AgentTool[] = [
       const stops = visibleStops(atlas, gate, thread);
       const index = Math.min((stop ?? 1) - 1, stops.length - 1);
       const at = stops[index];
-      s.startThread(thread.id);
-      s.showStop(index, at.t, at.world);
+      s.startThread(thread.id, index);
       if (play) s.setTouring(true);
       return {
         thread: thread.title,

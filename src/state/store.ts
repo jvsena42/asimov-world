@@ -2,7 +2,8 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { DEFAULT_PRESET } from '../scene/cameraPresets';
 import { atlas } from '../model/atlas';
-import type { Progress, ReadingOrderId } from '../model/spoilers';
+import { makeGate, type Progress, type ReadingOrderId } from '../model/spoilers';
+import { visibleStops } from '../model/threads';
 
 /** Seldon's trial: a moment most readers know. */
 export const START_T = atlas.t({ era: 'GE', year: 12067 });
@@ -77,8 +78,11 @@ interface AtlasState {
   setReadingOrder(id: ReadingOrderId): void;
   dismissNotice(): void;
   setShelfOpen(open: boolean): void;
-  /** Start a thread's tour (or end it with `null`). */
-  startThread(id: string | null): void;
+  /**
+   * Start a thread's tour at its first stop, or at stop `index` (from 0) of the stops the reader
+   * may see; `null` ends the tour.
+   */
+  startThread(id: string | null, index?: number): void;
   /** Show one stop: its date and its world. */
   showStop(index: number, t: number, worldId: string): void;
   setTouring(on: boolean): void;
@@ -173,20 +177,31 @@ export const useAtlas = create<AtlasState>()(
       setReadingOrder: (readingOrder) => set({ readingOrder }),
       dismissNotice: () => set({ noticeDismissed: true }),
       setShelfOpen: (shelfOpen) => set({ shelfOpen }),
-      startThread: (id) =>
-        set(
-          id
-            ? {
-                threadId: id,
-                stopIndex: 0,
-                touring: false,
-                bookId: null,
-                partId: null,
-                milestoneId: null,
-                playing: false,
-              }
-            : { threadId: null, touring: false },
-        ),
+      startThread: (id, index = 0) =>
+        set((s) => {
+          const thread = id ? atlas.threads.find((x) => x.id === id) : undefined;
+          if (!thread) return { threadId: null, touring: false };
+          const stops = visibleStops(atlas, makeGate(atlas, s.horizon, s.progress), thread);
+          const i = Math.max(0, Math.min(index, stops.length - 1));
+          const stop = stops[i];
+          // Show the stop in the same update: an effect showing stop 1 afterwards would
+          // overwrite a stop asked for by its number (issue #24).
+          return {
+            threadId: thread.id,
+            stopIndex: i,
+            touring: false,
+            bookId: null,
+            partId: null,
+            milestoneId: null,
+            playing: false,
+            ...(stop && {
+              t: stop.t,
+              presetId: null,
+              focusWorldId: stop.world,
+              focusNonce: s.focusNonce + 1,
+            }),
+          };
+        }),
       showStop: (index, t, worldId) =>
         set((s) => ({
           stopIndex: index,

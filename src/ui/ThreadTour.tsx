@@ -29,13 +29,6 @@ export function ThreadTour() {
     if (s) showStop(i, s.t, s.world);
   };
 
-  // Show the first stop as soon as a tour starts.
-  const threadId = thread?.id;
-  const first = stops[0];
-  useEffect(() => {
-    if (threadId && first) useAtlas.getState().showStop(0, first.t, first.world);
-  }, [threadId, first]);
-
   // Auto-advance while playing; stop at the last stop.
   // With the voice on, each stop waits until it has been read.
   useEffect(() => {
