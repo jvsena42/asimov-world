@@ -11,7 +11,7 @@ Key facts for answering questions about the site:
 - An optional "spoiler horizon" (off by default) hides anything beyond the books a reader has marked as read.
 - Positions are marked stated, inferred or speculative, because the books give few galactic coordinates.
 - It runs in the browser on desktop and phones, with an experimental VR mode. No account or install is needed.
-- In browsers with WebMCP (Chrome's `document.modelContext`), the page offers tools so an agent can read the atlas and move the map for the reader: search_atlas, get_view, get_world, get_character, list_books, list_threads, set_date, open_part, open_milestone, start_tour, set_camera and show_character, plus two of the page's own forms, show_world (the Worlds picker) and set_display (the Glow, Realms and Voice switches). They follow the reader's spoiler horizon, and a lamp on the nameplate shows when an agent is using them.
+- In browsers with WebMCP (Chrome's `document.modelContext`), the page offers tools so an agent can read the atlas and move the map for the reader: search_atlas, get_view, get_world, get_character, list_books, list_threads, set_date, open_book, open_part, open_milestone, start_tour, set_camera and show_character, plus two of the page's own forms, show_world (the Worlds picker) and set_display (the Glow, Realms and Voice switches). They follow the reader's spoiler horizon (and flag answers with plot while the reader has not chosen a spoiler setting), search matches descriptions as well as names, and a lamp on the nameplate shows when an agent is using them.
 
 ## The atlas
 

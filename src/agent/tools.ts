@@ -10,7 +10,7 @@ import { atlas, partsAtWorld, partsWithCharacter, type PartInfo } from '../model
 import { formatDate, fromT } from '../model/chronology';
 import { facetsAt, peopleAtWorld, splitSkyFacets, visibleAliases, visibleSky } from '../model/entries';
 import { milestoneVisible } from '../model/milestones';
-import type { Facet } from '../model/schemas';
+import type { Book, Character, Era, Facet, World } from '../model/schemas';
 import {
   characterVisible,
   partVisible,
@@ -26,6 +26,7 @@ import { partsAt, worldExistsAt } from '../model/timeline';
 import { cameraPresets } from '../scene/cameraPresets';
 import { currentGate } from '../state/useGate';
 import { useAtlas } from '../state/store';
+import { searchAtlas } from './search';
 
 export interface ToolAnnotations {
   readOnlyHint?: boolean;
@@ -76,6 +77,55 @@ const notFound = (kind: string, id: string): ToolError => ({
 
 const dateAt = (t: number) => formatDate(fromT(t, atlas.epochs));
 
+/** The span the chronometer covers, for notes about clamped dates. */
+const SPAN = `${dateAt(scale.tMin)} to ${dateAt(scale.tMax)}`;
+
+const fold = (s: string) =>
+  s
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase();
+
+/** Places are given as `{ id, name }`, so a name read in one answer can be passed to the next tool. */
+const worldRef = (id: string) => ({ id, name: atlas.worldById.get(id)?.name ?? id });
+
+/** A world the reader may see, by id or by its exact name. */
+function findWorld(gate: Gate, key: string): World | undefined {
+  const w = atlas.worldById.get(key) ?? atlas.worlds.find((x) => fold(x.name) === fold(key));
+  return w && worldVisible(atlas, gate, w) ? w : undefined;
+}
+
+/** A character the reader may see, by id, exact name or an alias the reader knows. */
+function findCharacter(gate: Gate, key: string): Character | undefined {
+  const k = fold(key);
+  const c =
+    atlas.characterById.get(key) ??
+    atlas.characters.find((x) => fold(x.name) === k || visibleAliases(gate, x).some((al) => fold(al) === k));
+  return c && characterVisible(atlas, gate, c) ? c : undefined;
+}
+
+/**
+ * Whether the reader chose a spoiler setting (docs/DESIGN.md §3.6). "undecided": the horizon is
+ * off only because the reader has not answered the first-run notice yet.
+ */
+function spoilerSetting(): 'on' | 'off' | 'undecided' {
+  const { horizon, noticeDismissed } = useAtlas.getState();
+  return horizon ? 'on' : noticeDismissed ? 'off' : 'undecided';
+}
+
+const SPOILER_NOTICE =
+  'The reader has not said whether they mind spoilers. Ask before repeating plot details, ' +
+  'or suggest turning on the spoiler horizon.';
+
+/** Adds a reminder to answers that carry plot, while the reader's spoiler setting is undecided. */
+function withSpoilerNotice<T extends object>(result: T): T | (T & { spoilerNotice: string }) {
+  return spoilerSetting() === 'undecided' ? { ...result, spoilerNotice: SPOILER_NOTICE } : result;
+}
+
+/** Said in every tool that returns plot. */
+const PLOT =
+  ' If the answer has a spoilerNotice, ask the reader about spoilers before repeating plot details.';
+
 function facetText(f: Facet) {
   return {
     text: f.text,
@@ -86,7 +136,7 @@ function facetText(f: Facet) {
 }
 
 /** A part as the reader may know it: unread parts keep only the shelf's safe label. */
-function partSummary(gate: Gate, p: PartInfo) {
+function partSummary(gate: Gate, p: PartInfo, withSummary = true) {
   if (!partVisible(gate, p)) {
     const index = p.book.parts.findIndex((x) => x.id === p.id);
     return { id: p.id, title: shelfPartLabel(p.book, index), read: false };
@@ -97,51 +147,25 @@ function partSummary(gate: Gate, p: PartInfo) {
     title: p.title,
     date: formatDate(p.start),
     ...(p.end ? { until: formatDate(p.end) } : {}),
-    worlds: p.worlds.map((w) => atlas.worldById.get(w)?.name ?? w),
+    worlds: p.worlds.map(worldRef),
     ...(p.place ? { place: p.place } : {}),
-    summary: p.summary,
+    ...(withSummary ? { summary: p.summary } : {}),
   };
 }
 
-interface SearchHit {
-  type: 'world' | 'character' | 'book' | 'part' | 'thread' | 'milestone';
-  id: string;
-  name: string;
-  detail: string;
-}
-
-/** Everything the reader may see, matched on names and ids (case and accents ignored). */
-export function searchAtlas(gate: Gate, query: string): SearchHit[] {
-  const fold = (s: string) =>
-    s
-      .normalize('NFD')
-      .replace(/\p{Diacritic}/gu, '')
-      .toLowerCase();
-  const words = fold(query).split(/\s+/).filter(Boolean);
-  const matches = (...fields: string[]) => {
-    const hay = fold(fields.join(' '));
-    return words.every((w) => hay.includes(w));
+function bookSummary(gate: Gate, b: Book, withSummaries: boolean) {
+  return {
+    id: b.id,
+    title: b.title,
+    published: b.published,
+    kind: b.kind,
+    series: b.series,
+    ...(b.flagNote ? { note: b.flagNote } : {}),
+    parts: b.parts.map((p) => {
+      const info = atlas.partById.get(p.id);
+      return info ? partSummary(gate, info, withSummaries) : { id: p.id };
+    }),
   };
-  const hits: SearchHit[] = [];
-  for (const w of atlas.worlds)
-    if (worldVisible(atlas, gate, w) && matches(w.name, w.id))
-      hits.push({ type: 'world', id: w.id, name: w.name, detail: w.kind });
-  for (const c of atlas.characters)
-    if (characterVisible(atlas, gate, c) && matches(c.name, c.id, ...visibleAliases(gate, c)))
-      hits.push({ type: 'character', id: c.id, name: c.name, detail: c.kind });
-  for (const b of atlas.books)
-    if (matches(b.title, b.id))
-      hits.push({ type: 'book', id: b.id, name: b.title, detail: `${b.kind}, ${b.published}` });
-  for (const p of atlas.parts)
-    if (partVisible(gate, p) && matches(p.title, p.id))
-      hits.push({ type: 'part', id: p.id, name: p.title, detail: `${p.book.title}, ${formatDate(p.start)}` });
-  for (const th of availableThreads(atlas, gate))
-    if (matches(th.title, th.id))
-      hits.push({ type: 'thread', id: th.id, name: th.title, detail: th.summary });
-  for (const m of atlas.milestones)
-    if (milestoneVisible(gate, m) && matches(m.title, m.id))
-      hits.push({ type: 'milestone', id: m.id, name: m.title, detail: formatDate(m.at) });
-  return hits;
 }
 
 /** What the map shows right now. */
@@ -150,29 +174,34 @@ export function viewState() {
   const gate = currentGate();
   const world = s.selectedId ? atlas.worldById.get(s.selectedId) : undefined;
   const character = s.characterId ? atlas.characterById.get(s.characterId) : undefined;
+  const book = s.bookId ? atlas.bookById.get(s.bookId) : undefined;
   const part = s.partId ? atlas.partById.get(s.partId) : undefined;
   const thread = s.threadId ? atlas.threads.find((x) => x.id === s.threadId) : undefined;
   const milestone = s.milestoneId ? atlas.milestones.find((m) => m.id === s.milestoneId) : undefined;
+  const stops = thread ? visibleStops(atlas, gate, thread) : [];
+  const stop = stops[Math.min(s.stopIndex, stops.length - 1)];
   return {
     date: dateAt(s.t),
     era: fromT(s.t, atlas.epochs).era,
     playing: s.playing,
-    selectedWorld: world ? { id: world.id, name: world.name } : null,
+    selectedWorld: world ? worldRef(world.id) : null,
     openCharacter: character ? { id: character.id, name: character.name } : null,
-    openBook: s.bookId,
-    openPart: part ? partSummary(gate, part) : null,
+    openBook: book ? { id: book.id, title: book.title } : null,
+    openPart: part ? partSummary(gate, part, false) : null,
     openMilestone: milestone ? { id: milestone.id, title: milestone.title } : null,
-    tour: thread
-      ? {
-          id: thread.id,
-          title: thread.title,
-          stop: s.stopIndex + 1,
-          stops: visibleStops(atlas, gate, thread).length,
-          playing: s.touring,
-        }
-      : null,
+    tour:
+      thread && stop
+        ? {
+            id: thread.id,
+            title: thread.title,
+            stop: Math.min(s.stopIndex, stops.length - 1) + 1,
+            stops: stops.length,
+            world: worldRef(stop.world),
+            playing: s.touring,
+          }
+        : null,
     cameraPreset: s.presetId,
-    spoilerHorizon: s.horizon,
+    spoilerHorizon: spoilerSetting(),
     display: { effects: s.effects, realms: s.realms, narration: s.narration },
   };
 }
@@ -182,17 +211,34 @@ const EraInput = z
   .enum(['AD', 'GE', 'FE'])
   .describe('AD (Robots era), GE (Galactic Era) or FE (Foundation Era)');
 
+/** Optional date for reading an entry at another time without moving the reader's map. */
+const AsOf = {
+  era: EraInput.optional().describe('With year: read the entry as of this date instead of the map’s'),
+  year: z.number().int().optional().describe('With era: the year in that era'),
+};
+
+/** The time to read an entry at: the date asked for, or the chronometer's. */
+function entryTime(era: Era | undefined, year: number | undefined): number | ToolError {
+  if (era === undefined && year === undefined) return useAtlas.getState().t;
+  if (era === undefined || year === undefined) return { error: 'Give both era and year, or neither.' };
+  return atlas.t({ era, year });
+}
+
 export const agentTools: AgentTool[] = [
   tool({
     name: 'search_atlas',
     description:
-      'Find worlds, characters, books, book parts, story threads and Seldon milestones by name. ' +
-      'Use it first to get the ids the other tools take.',
-    input: z.object({ query: z.string().min(1).describe('Words to look for, e.g. "Trantor" or "Daneel"') }),
+      'Find worlds, characters, books, book parts, story threads and Seldon milestones by name, or by ' +
+      'words in their descriptions (e.g. "robot who protects humanity"). Use it first to get the ids ' +
+      'the other tools take.' +
+      PLOT,
+    input: z.object({
+      query: z.string().min(1).describe('A name, or words describing what to find'),
+    }),
     readOnly: true,
     run: ({ query }) => {
-      const hits = searchAtlas(currentGate(), query);
-      return { count: hits.length, results: hits.slice(0, 25) };
+      const hits = searchAtlas(atlas, currentGate(), query);
+      return withSpoilerNotice({ count: hits.length, results: hits.slice(0, 25) });
     },
   }),
 
@@ -200,7 +246,8 @@ export const agentTools: AgentTool[] = [
     name: 'get_view',
     description:
       'Describe what the atlas shows now: the date on the chronometer, the open world, character, ' +
-      'book part, milestone or tour, and display settings.',
+      'book, part, milestone or tour, and display settings. Check spoilerHorizon before talking about ' +
+      'plot: "undecided" means the reader has not chosen yet, so ask whether they mind spoilers.',
     input: z.object({}),
     readOnly: true,
     run: () => viewState(),
@@ -209,20 +256,23 @@ export const agentTools: AgentTool[] = [
   tool({
     name: 'get_world',
     description:
-      'Read the Encyclopedia Galactica entry for a world (or landmark) as it stands at the ' +
-      "chronometer's date: current facts, history, its sky, who appears there and the book parts set there.",
-    input: z.object({ id: Id.describe('World id, e.g. "terminus"') }),
+      'Read the Encyclopedia Galactica entry for a world (or landmark) as it stands at a date: current ' +
+      'facts, history, its sky, who appears there and the book parts set there. Reads at the ' +
+      "chronometer's date unless era and year are given; the reader's map does not move." +
+      PLOT,
+    input: z.object({ id: Id.describe('World id or exact name, e.g. "terminus"'), ...AsOf }),
     readOnly: true,
-    run: ({ id }) => {
+    run: ({ id, era, year }) => {
       const gate = currentGate();
-      const w = atlas.worldById.get(id);
-      if (!w || !worldVisible(atlas, gate, w)) return notFound('world', id);
-      const { t } = useAtlas.getState();
+      const w = findWorld(gate, id);
+      if (!w) return notFound('world', id);
+      const t = entryTime(era, year);
+      if (typeof t !== 'number') return t;
       const { general, sky } = splitSkyFacets(w.facets);
       const facts = facetsAt(atlas, gate, general, t);
       const skyFacts = facetsAt(atlas, gate, sky, t);
       const system = visibleSky(gate, w);
-      return {
+      return withSpoilerNotice({
         id: w.id,
         name: w.name,
         kind: w.kind,
@@ -241,40 +291,50 @@ export const agentTools: AgentTool[] = [
         },
         people: peopleAtWorld(atlas, gate, w.id).map((c) => ({ id: c.id, name: c.name })),
         parts: partsAtWorld(atlas, w.id).map((p) => partSummary(gate, p)),
-      };
+      });
     },
   }),
 
   tool({
     name: 'get_character',
     description:
-      'Read the encyclopedia entry for a character: facts, the names they go by, and the book parts they appear in.',
-    input: z.object({ id: Id.describe('Character id, e.g. "hari-seldon"') }),
+      'Read the encyclopedia entry for a character at a date: facts, the names they go by, and the book ' +
+      "parts they appear in. Reads at the chronometer's date unless era and year are given; the " +
+      "reader's map does not move." +
+      PLOT,
+    input: z.object({
+      id: Id.describe('Character id, exact name or alias, e.g. "hari-seldon"'),
+      ...AsOf,
+    }),
     readOnly: true,
-    run: ({ id }) => {
+    run: ({ id, era, year }) => {
       const gate = currentGate();
-      const c = atlas.characterById.get(id);
-      if (!c || !characterVisible(atlas, gate, c)) return notFound('character', id);
-      const facts = facetsAt(atlas, gate, c.facets, useAtlas.getState().t);
-      return {
+      const c = findCharacter(gate, id);
+      if (!c) return notFound('character', id);
+      const t = entryTime(era, year);
+      if (typeof t !== 'number') return t;
+      const facts = facetsAt(atlas, gate, c.facets, t);
+      return withSpoilerNotice({
         id: c.id,
         name: c.name,
         kind: c.kind,
+        asOf: dateAt(t),
         aliases: visibleAliases(gate, c),
         facts: facts.current.map(facetText),
         history: facts.earlier.map(facetText),
         parts: partsWithCharacter(atlas, c.id)
           .filter((p) => partVisible(gate, p))
           .map((p) => partSummary(gate, p)),
-      };
+      });
     },
   }),
 
   tool({
     name: 'list_books',
     description:
-      'List the books of the shared Robots, Galactic Empire and Foundation universe with their parts, ' +
-      'in a chosen reading order.',
+      'List the books of the shared Robots, Galactic Empire and Foundation universe and their parts, in a ' +
+      'reading order. Part summaries are left out unless asked for, or one book is asked for.' +
+      PLOT,
     input: z.object({
       order: z
         .enum(READING_ORDERS.map((o) => o.id) as [string, ...string[]])
@@ -282,43 +342,44 @@ export const agentTools: AgentTool[] = [
         .describe(
           'publication, chronological (story time) or asimov (his 1988 suggested order); default asimov',
         ),
+      book: Id.optional().describe('Only this book (id), with its part summaries'),
+      summaries: z.boolean().optional().describe('Include part summaries; default false'),
     }),
     readOnly: true,
-    run: ({ order }) => {
+    run: ({ order, book, summaries }) => {
       const gate = currentGate();
+      if (book !== undefined) {
+        const b = atlas.bookById.get(book);
+        if (!b) return notFound('book', book);
+        return withSpoilerNotice(bookSummary(gate, b, summaries ?? true));
+      }
       const id = READING_ORDERS.find((o) => o.id === order)?.id ?? 'asimov';
-      return readingOrder(atlas, id).map((b) => ({
-        id: b.id,
-        title: b.title,
-        published: b.published,
-        kind: b.kind,
-        series: b.series,
-        ...(b.flagNote ? { note: b.flagNote } : {}),
-        parts: b.parts.map((p) => {
-          const info = atlas.partById.get(p.id);
-          return info ? partSummary(gate, info) : { id: p.id };
-        }),
-      }));
+      return withSpoilerNotice({
+        books: readingOrder(atlas, id).map((b) => bookSummary(gate, b, summaries ?? false)),
+      });
     },
   }),
 
   tool({
     name: 'list_threads',
-    description: 'List the story threads that can be played as guided tours across the galaxy and the eras.',
+    description:
+      'List the story threads that can be played as guided tours across the galaxy and the eras.' + PLOT,
     input: z.object({}),
     readOnly: true,
     run: () => {
       const gate = currentGate();
-      return availableThreads(atlas, gate).map((th) => ({
-        id: th.id,
-        title: th.title,
-        summary: th.summary,
-        stops: visibleStops(atlas, gate, th).map((s) => ({
-          date: formatDate(s.at),
-          world: atlas.worldById.get(s.world)?.name ?? s.world,
-          caption: s.caption,
+      return withSpoilerNotice({
+        threads: availableThreads(atlas, gate).map((th) => ({
+          id: th.id,
+          title: th.title,
+          summary: th.summary,
+          stops: visibleStops(atlas, gate, th).map((s) => ({
+            date: formatDate(s.at),
+            world: worldRef(s.world),
+            caption: s.caption,
+          })),
         })),
-      }));
+      });
     },
   }),
 
@@ -326,74 +387,96 @@ export const agentTools: AgentTool[] = [
     name: 'set_date',
     description:
       'Move the chronometer to a year, so the map and every entry show the galaxy as it was then. ' +
-      'Returns the book parts set around that date.',
+      `The chronometer covers ${SPAN}. Returns the book parts set around that date and the new view.` +
+      PLOT,
     input: z.object({
       era: EraInput,
       year: z.number().int().describe('Year in that era, e.g. 12067 for GE'),
     }),
     run: ({ era, year }) => {
-      const t = Math.min(scale.tMax, Math.max(scale.tMin, atlas.t({ era, year })));
+      const asked = atlas.t({ era, year });
+      const t = Math.min(scale.tMax, Math.max(scale.tMin, asked));
       const s = useAtlas.getState();
       s.setPlaying(false);
       s.setT(t);
       const gate = currentGate();
       const near = partsAt(atlas, t, 2).filter((p) => partVisible(gate, p));
-      return {
+      return withSpoilerNotice({
         date: dateAt(t),
-        ...(t !== atlas.t({ era, year }) ? { note: 'Clamped to the span the chronometer covers.' } : {}),
+        ...(t !== asked ? { note: `Moved to the nearest date the chronometer covers (${SPAN}).` } : {}),
         partsAround: near.map((p) => partSummary(gate, p)),
-      };
+        view: viewState(),
+      });
     },
   }),
 
   tool({
     name: 'show_character',
     description: "Open a character's encyclopedia entry for the reader, over the world shown.",
-    input: z.object({ id: Id.describe('Character id') }),
+    input: z.object({ id: Id.describe('Character id, exact name or alias') }),
     run: ({ id }) => {
-      const c = atlas.characterById.get(id);
-      if (!c || !characterVisible(atlas, currentGate(), c)) return notFound('character', id);
+      const c = findCharacter(currentGate(), id);
+      if (!c) return notFound('character', id);
       useAtlas.getState().openCharacter(c.id);
-      return { shown: c.name };
+      return { shown: { id: c.id, name: c.name }, view: viewState() };
+    },
+  }),
+
+  tool({
+    name: 'open_book',
+    description:
+      "Open a book on the chronometer, so its parts are marked on the reader's timeline. Null closes it.",
+    input: z.object({ id: Id.nullable().describe('Book id, or null to close the open book') }),
+    run: ({ id }) => {
+      const s = useAtlas.getState();
+      if (id === null) {
+        s.openBook(null);
+        return { closed: true, view: viewState() };
+      }
+      const b = atlas.bookById.get(id);
+      if (!b) return notFound('book', id);
+      s.openBook(b.id);
+      return withSpoilerNotice({ opened: bookSummary(currentGate(), b, false), view: viewState() });
     },
   }),
 
   tool({
     name: 'open_part',
-    description: 'Open a book part: set its date, show its route and fly to its main world.',
+    description: 'Open a book part: set its date, show its route and fly to its main world.' + PLOT,
     input: z.object({ id: Id.describe('Part id, "book/part", e.g. "foundation/the-mayors"') }),
     run: ({ id }) => {
       const p = atlas.partById.get(id);
       if (!p || !partVisible(currentGate(), p)) return notFound('book part', id);
       useAtlas.getState().openPart(p.id);
-      return { opened: partSummary(currentGate(), p) };
+      return withSpoilerNotice({ opened: partSummary(currentGate(), p), view: viewState() });
     },
   }),
 
   tool({
     name: 'open_milestone',
     description:
-      'Show a Seldon milestone (a Time Vault appearance or Seldon crisis): its date and its world.',
+      'Show a Seldon milestone (a Time Vault appearance or Seldon crisis): its date and its world.' + PLOT,
     input: z.object({ id: Id.describe('Milestone id') }),
     run: ({ id }) => {
       const gate = currentGate();
       const m = atlas.milestones.find((x) => x.id === id);
       if (!m || !milestoneVisible(gate, m)) return notFound('milestone', id);
       useAtlas.getState().openMilestone(m.id);
-      return {
+      return withSpoilerNotice({
         title: m.title,
         date: formatDate(m.at),
-        world: atlas.worldById.get(m.world)?.name ?? m.world,
+        world: worldRef(m.world),
         ...(m.seldon ? { seldon: m.seldon } : {}),
         ...(m.crisis ? { crisis: m.crisis } : {}),
-      };
+        view: viewState(),
+      });
     },
   }),
 
   tool({
     name: 'start_tour',
     description:
-      'Start the guided tour of a story thread, optionally at a given stop, or end the current tour.',
+      'Start the guided tour of a story thread, optionally at a given stop, or end the current tour.' + PLOT,
     input: z.object({
       id: Id.nullable().describe('Thread id, or null to end the tour'),
       stop: z.number().int().min(1).optional().describe('Stop to show, counting from 1; default 1'),
@@ -403,7 +486,7 @@ export const agentTools: AgentTool[] = [
       const s = useAtlas.getState();
       if (id === null) {
         s.startThread(null);
-        return { ended: true };
+        return { ended: true, view: viewState() };
       }
       const gate = currentGate();
       const thread = availableThreads(atlas, gate).find((th) => th.id === id);
@@ -413,14 +496,18 @@ export const agentTools: AgentTool[] = [
       const at = stops[index];
       s.startThread(thread.id, index);
       if (play) s.setTouring(true);
-      return {
+      return withSpoilerNotice({
         thread: thread.title,
         stop: index + 1,
         of: stops.length,
+        ...(stop !== undefined && stop > stops.length
+          ? { note: `This tour has ${stops.length} stops the reader may see; showing the last.` }
+          : {}),
         date: formatDate(at.at),
-        world: atlas.worldById.get(at.world)?.name ?? at.world,
+        world: worldRef(at.world),
         caption: at.caption,
-      };
+        view: viewState(),
+      });
     },
   }),
 
@@ -434,7 +521,7 @@ export const agentTools: AgentTool[] = [
     }),
     run: ({ preset }) => {
       useAtlas.getState().goToPreset(preset);
-      return { camera: preset };
+      return { camera: preset, view: viewState() };
     },
   }),
 ];

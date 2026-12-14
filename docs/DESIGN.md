@@ -227,7 +227,7 @@ Where the browser offers `document.modelContext` (or the older `navigator.modelC
 offers tools; elsewhere nothing extra loads.
 
 - **Read:** `search_atlas`, `get_view`, `get_world`, `get_character`, `list_books`, `list_threads`.
-- **Drive the map:** `set_date`, `open_part`, `open_milestone`, `start_tour`, `set_camera`,
+- **Drive the map:** `set_date`, `open_book`, `open_part`, `open_milestone`, `start_tour`, `set_camera`,
   `show_character` (script tools), and `show_world` and `set_display` (forms, below). Each does what the
   matching control does, so the reader sees the agent's moves on screen.
 - **Forms are tools too (declarative API).** The Worlds picker is the `show_world` form and the
@@ -240,7 +240,18 @@ offers tools; elsewhere nothing extra loads.
 - **The spoiler horizon holds for agents.** Tools answer only from what the reader may see and use the
   same rules as the panels (§3.6). Agents cannot change the horizon or the reading progress; those stay
   the reader's own choices, so the shelf is not a form tool.
-- Entries are answered as of the chronometer's date, like the encyclopedia panel.
+- **Spoiler choice not made yet.** Until the reader answers the first-run notice, `get_view` reports
+  `spoilerHorizon: "undecided"` and every answer that carries plot adds a `spoilerNotice` asking the agent
+  to check with the reader first.
+- Entries are answered as of the chronometer's date, like the encyclopedia panel, or at another date
+  (`era` and `year`) without moving the reader's map.
+- **Made for agents.** Places come back as `{ id, name }`, and worlds and characters can be asked for by
+  exact name as well as id. Action tools return the resulting `view`, so the agent sees what is on screen
+  without a second call. `search_atlas` matches names first, then descriptions (entry text, part
+  summaries, tour captions, Seldon's words), so "robot who protects humanity" finds Daneel. `list_books`
+  leaves part summaries out unless asked, to keep answers small. A request outside what the atlas has
+  (a year beyond the chronometer, stop 99 of a six-stop tour) is moved to the nearest valid value with a
+  note saying so.
 - Script tool inputs are declared with Zod, which gives both the JSON Schema the agent sees and the check of
   what it sends (the browser validates nothing). Mistakes come back as `{ error }`, so the agent can
   correct them.
