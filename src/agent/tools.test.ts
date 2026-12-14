@@ -132,3 +132,29 @@ describe('registration', () => {
     expect(seen).toEqual(agentTools.map((t) => t.name));
   });
 });
+
+describe('entries follow the date (issue #25)', () => {
+  const facts = (era: 'AD' | 'GE' | 'FE', year: number) => {
+    call('set_date', { era, year });
+    return call('get_world', { id: 'trantor' }) as {
+      facts: { text: string }[];
+      history: { text: string }[];
+      note?: string;
+    };
+  };
+  const has = (list: { text: string }[], start: string) => list.some((f) => f.text.startsWith(start));
+
+  it('Trantor is the imperial capital only while the Empire stands', () => {
+    expect(has(facts('AD', 9000).facts, 'Capital of the Galactic Empire')).toBe(false);
+    expect(has(facts('GE', 12067).facts, 'Capital of the Galactic Empire')).toBe(true);
+    const after = facts('FE', 300);
+    expect(has(after.facts, 'Capital of the Galactic Empire')).toBe(false);
+    expect(has(after.history, 'Capital of the Galactic Empire')).toBe(true);
+    expect(has(after.history, 'Its whole land surface is one city')).toBe(true);
+  });
+
+  it('says when the date is outside the span the map shows the world', () => {
+    expect(facts('AD', 3500).note).toMatch(/only from/);
+    expect(facts('GE', 12067).note).toBeUndefined();
+  });
+});

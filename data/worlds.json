@@ -620,7 +620,7 @@
     "revealedBy": "the-currents-of-space/the-man-without-a-memory",
     "facets": [
       {
-        "text": "Capital of the Galactic Empire, near the Galaxy's centre. Its whole land surface is one city of forty billion people.",
+        "text": "A world near the Galaxy's centre.",
         "revealedBy": [
           "the-currents-of-space/the-man-without-a-memory",
           "pebble-in-the-sky/the-archaeologist",
@@ -628,6 +628,55 @@
           "foundation/the-psychohistorians",
           "blind-alley/blind-alley"
         ]
+      },
+      {
+        "text": "Capital of a growing realm that takes in its neighbours world by world and already rules a large part of the Galaxy.",
+        "from": {
+          "era": "AD",
+          "year": 8500,
+          "approx": true,
+          "note": "When Trantor began to expand is not given; this follows the realm on the map."
+        },
+        "to": {
+          "era": "GE",
+          "year": 1,
+          "approx": true
+        },
+        "revealedBy": "the-currents-of-space/the-man-without-a-memory"
+      },
+      {
+        "text": "Capital of the Galactic Empire.",
+        "from": {
+          "era": "GE",
+          "year": 1,
+          "approx": true
+        },
+        "to": {
+          "era": "FE",
+          "year": 270,
+          "approx": true
+        },
+        "revealedBy": [
+          "pebble-in-the-sky/the-archaeologist",
+          "prelude-to-foundation/the-arrival",
+          "foundation/the-psychohistorians",
+          "blind-alley/blind-alley"
+        ]
+      },
+      {
+        "text": "Its whole land surface is one city of forty billion people.",
+        "from": {
+          "era": "GE",
+          "year": 1,
+          "approx": true,
+          "note": "The books show the world-city in the Empire's time but never say when it was built."
+        },
+        "to": {
+          "era": "FE",
+          "year": 270,
+          "approx": true
+        },
+        "revealedBy": ["prelude-to-foundation/the-arrival", "foundation/the-psychohistorians"]
       },
       {
         "text": "At its height it houses the Imperial Library and the Galactic University.",

@@ -21,7 +21,7 @@ import {
 } from '../model/spoilers';
 import { availableThreads, visibleStops } from '../model/threads';
 import { scale } from '../model/scale';
-import { partsAt } from '../model/timeline';
+import { partsAt, worldExistsAt } from '../model/timeline';
 import { cameraPresets } from '../scene/cameraPresets';
 import { currentGate } from '../state/useGate';
 import { useAtlas } from '../state/store';
@@ -226,6 +226,10 @@ export const agentTools: AgentTool[] = [
         name: w.name,
         kind: w.kind,
         asOf: dateAt(t),
+        ...(!worldExistsAt(atlas, w, t) && {
+          onMap: false,
+          note: `The map shows ${w.name} only${w.from ? ` from ${formatDate(w.from)}` : ''}${w.to ? ` until ${formatDate(w.to)}` : ''}.`,
+        }),
         positionConfidence: w.positionConfidence,
         ...(w.positionNote ? { positionNote: w.positionNote } : {}),
         facts: facts.current.map(facetText),
