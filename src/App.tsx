@@ -23,7 +23,8 @@ export function App() {
   useNarration();
   useEffect(() => {
     const controller = new AbortController();
-    void startWebMcp(controller.signal);
+    const { setAgentLink, noteAgentCall } = useAtlas.getState();
+    void startWebMcp(controller.signal, { onReady: () => setAgentLink('ready'), onCall: noteAgentCall });
     return () => controller.abort();
   }, []);
 

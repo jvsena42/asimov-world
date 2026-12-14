@@ -1,5 +1,6 @@
 import { HorizonControls } from './HorizonControls';
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
+import { answerAgent, isAgentSubmit } from '../agent/webmcp';
 import { narrationSupported } from '../audio/narrator';
 import { useAtlas } from '../state/store';
 import { useGate } from '../state/useGate';
@@ -12,11 +13,14 @@ import { worldExistsAt } from '../model/timeline';
 function Toggle({
   label,
   title,
+  name,
   checked,
   onChange,
 }: {
   label: string;
   title: string;
+  /** Names the switch as an input of the `set_display` agent tool. */
+  name?: string;
   checked: boolean;
   onChange: (on: boolean) => void;
 }) {
@@ -24,6 +28,8 @@ function Toggle({
     <label className="toggle" title={title}>
       <input
         type="checkbox"
+        name={name}
+        toolparamdescription={name ? title : undefined}
         aria-label={title}
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
@@ -36,6 +42,40 @@ function Toggle({
       </span>
     </label>
   );
+}
+
+/** Agent-submitted forms only report back; the fields' change handlers did the work. */
+function answer(e: FormEvent<HTMLFormElement>, result: () => unknown) {
+  e.preventDefault();
+  answerAgent(e.nativeEvent, result);
+}
+
+function shownWorld() {
+  const id = useAtlas.getState().selectedId;
+  const w = id ? atlas.worldById.get(id) : undefined;
+  return w ? { shown: w.name } : { error: 'Pick one of the listed worlds.' };
+}
+
+function displayState() {
+  const { effects, realms, narration } = useAtlas.getState();
+  return { effects, realms, narration };
+}
+
+/**
+ * React hears checkbox changes through clicks, so an agent filling the switches is missed by
+ * their onChange. Apply what the agent set from the fields themselves, before anything re-renders.
+ */
+function applyDisplay(e: FormEvent<HTMLFormElement>) {
+  if (!isAgentSubmit(e.nativeEvent)) return;
+  const checked = (name: string) => {
+    const field = e.currentTarget.elements.namedItem(name);
+    return field instanceof HTMLInputElement ? field.checked : undefined;
+  };
+  const s = useAtlas.getState();
+  const [effects, realms, narration] = [checked('effects'), checked('realms'), checked('narration')];
+  if (effects !== undefined) s.setEffects(effects);
+  if (realms !== undefined) s.setRealms(realms);
+  if (narration !== undefined) s.setNarration(narration);
 }
 
 export function ControlPanel() {
@@ -108,24 +148,35 @@ export function ControlPanel() {
             );
           })}
         </ul>
-        <select
-          className="hud-select"
-          aria-label="Go to a world"
-          value=""
-          onChange={(e) => {
-            if (!e.target.value) return;
-            select(e.target.value);
-            flyTo(e.target.value);
-            setOpen(false);
-          }}
+        {/* Also a WebMCP form tool: an agent picks a world the same way the reader does. */}
+        <form
+          className="controls__form"
+          toolname="show_world"
+          tooldescription="Fly the camera to a world on the map and open its encyclopedia entry for the reader. Lists only the worlds on the map at the chronometer's date; move the date first for others."
+          toolautosubmit=""
+          onSubmit={(e) => answer(e, shownWorld)}
         >
-          <option value="">Worlds…</option>
-          {worlds.map((w) => (
-            <option key={w.id} value={w.id}>
-              {w.name}
-            </option>
-          ))}
-        </select>
+          <select
+            className="hud-select"
+            name="world"
+            toolparamdescription="The world to show"
+            aria-label="Go to a world"
+            value=""
+            onChange={(e) => {
+              if (!e.target.value) return;
+              select(e.target.value);
+              flyTo(e.target.value);
+              setOpen(false);
+            }}
+          >
+            <option value="">Worlds…</option>
+            {worlds.map((w) => (
+              <option key={w.id} value={w.id}>
+                {w.name}
+              </option>
+            ))}
+          </select>
+        </form>
         {threads.length > 0 && (
           <select
             className="hud-select"
@@ -145,17 +196,43 @@ export function ControlPanel() {
           </select>
         )}
         <div className="toggles">
-          <Toggle label="Glow" title="Glow and grain effects" checked={effects} onChange={setEffects} />
-          <Toggle label="Realms" title="Political realms" checked={realms} onChange={setRealms} />
-          <Toggle label="Sound" title="Ambient sound" checked={soundOn} onChange={setSound} />
-          {narrationSupported && (
+          {/* A WebMCP form tool too. Sound stays outside it: browsers need the reader's own
+              gesture to start audio, so agents leave it alone. */}
+          <form
+            className="toggles__form"
+            toolname="set_display"
+            tooldescription="Turn the map's visual effects, political realms overlay, or narration of entries aloud on or off."
+            toolautosubmit=""
+            onSubmit={(e) => {
+              applyDisplay(e);
+              answer(e, displayState);
+            }}
+          >
             <Toggle
-              label="Voice"
-              title="Read entries and tour stops aloud"
-              checked={narration}
-              onChange={setNarration}
+              label="Glow"
+              title="Glow and grain effects"
+              name="effects"
+              checked={effects}
+              onChange={setEffects}
             />
-          )}
+            <Toggle
+              label="Realms"
+              title="Political realms"
+              name="realms"
+              checked={realms}
+              onChange={setRealms}
+            />
+            {narrationSupported && (
+              <Toggle
+                label="Voice"
+                title="Read entries and tour stops aloud"
+                name="narration"
+                checked={narration}
+                onChange={setNarration}
+              />
+            )}
+          </form>
+          <Toggle label="Sound" title="Ambient sound" checked={soundOn} onChange={setSound} />
         </div>
         <p className="fan-note fan-note--menu">
           Non-commercial fan project. All text is original; Isaac Asimov’s works belong to their rights

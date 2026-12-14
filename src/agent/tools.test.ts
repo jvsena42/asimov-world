@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { atlas } from '../model/atlas';
 import { START_T, useAtlas } from '../state/store';
 import { agentTools, type AgentTool } from './tools';
-import { findModelContext, registerAgentTools } from './webmcp';
+import { answerAgent, findModelContext, registerAgentTools } from './webmcp';
 
 function byName(name: string): AgentTool {
   const t = agentTools.find((x) => x.name === name);
@@ -84,15 +84,6 @@ describe('driving the map', () => {
     expect(useAtlas.getState().t).toBe(atlas.t({ era: 'FE', year: 50 }));
   });
 
-  it('show_world selects the world and flies there', () => {
-    const before = useAtlas.getState().focusNonce;
-    call('show_world', { id: 'trantor' });
-    const s = useAtlas.getState();
-    expect(s.selectedId).toBe('trantor');
-    expect(s.focusNonce).toBe(before + 1);
-    expect((call('get_view') as { selectedWorld: { id: string } }).selectedWorld.id).toBe('trantor');
-  });
-
   it('start_tour shows the asked stop, and null ends the tour', () => {
     const thread = atlas.threads[0];
     const r = call('start_tour', { id: thread.id, stop: 2 });
@@ -156,5 +147,30 @@ describe('entries follow the date (issue #25)', () => {
   it('says when the date is outside the span the map shows the world', () => {
     expect(facts('AD', 3500).note).toMatch(/only from/);
     expect(facts('GE', 12067).note).toBeUndefined();
+  });
+});
+
+describe('form tools', () => {
+  it('answer only submissions an agent made', async () => {
+    let answered: unknown;
+    const agentSubmit = Object.assign(new Event('submit'), {
+      agentInvoked: true,
+      respondWith: (p: Promise<unknown>) => void p.then((v) => (answered = v)),
+    });
+    answerAgent(agentSubmit, () => ({ shown: 'Trantor' }));
+    await new Promise((r) => setTimeout(r, 0));
+    expect(answered).toEqual({ shown: 'Trantor' });
+
+    let ran = false;
+    answerAgent(new Event('submit'), () => (ran = true));
+    await new Promise((r) => setTimeout(r, 0));
+    expect(ran).toBe(false);
+  });
+
+  it('the store counts calls, so a repeated tool shows again', () => {
+    useAtlas.setState({ agentCall: null });
+    useAtlas.getState().noteAgentCall('set_date');
+    useAtlas.getState().noteAgentCall('set_date');
+    expect(useAtlas.getState().agentCall).toEqual({ tool: 'set_date', nonce: 2 });
   });
 });
