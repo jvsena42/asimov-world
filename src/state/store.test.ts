@@ -30,3 +30,21 @@ describe('time and parts', () => {
     expect(useAtlas.getState().partId).toBeNull();
   });
 });
+
+describe('thread tours', () => {
+  it('starting a tour shows its first stop, or the stop asked for (issue #24)', () => {
+    const thread = atlas.threads[0];
+    useAtlas.setState({ horizon: false, threadId: null });
+    useAtlas.getState().startThread(thread.id);
+    expect(useAtlas.getState().stopIndex).toBe(0);
+    expect(useAtlas.getState().t).toBe(atlas.t(thread.stops[0].at));
+
+    const last = thread.stops.length - 1;
+    useAtlas.getState().startThread(null);
+    useAtlas.getState().startThread(thread.id, last);
+    const s = useAtlas.getState();
+    expect(s.stopIndex).toBe(last);
+    expect(s.t).toBe(atlas.t(thread.stops[last].at));
+    expect(s.focusWorldId).toBe(thread.stops[last].world);
+  });
+});
