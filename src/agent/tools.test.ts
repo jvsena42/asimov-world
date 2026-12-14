@@ -1,0 +1,132 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { atlas } from '../model/atlas';
+import { START_T, useAtlas } from '../state/store';
+import { agentTools, type AgentTool } from './tools';
+import { findModelContext, registerAgentTools } from './webmcp';
+
+function byName(name: string): AgentTool {
+  const t = agentTools.find((x) => x.name === name);
+  if (!t) throw new Error(`no tool ${name}`);
+  return t;
+}
+const call = (name: string, input: unknown = {}) => byName(name).execute(input) as Record<string, unknown>;
+
+/** The first part of the first book: read once its book has one part read. */
+const firstPart = atlas.parts[0];
+
+beforeEach(() =>
+  useAtlas.setState({
+    t: START_T,
+    horizon: false,
+    progress: {},
+    selectedId: null,
+    characterId: null,
+    partId: null,
+    bookId: null,
+    threadId: null,
+    milestoneId: null,
+  }),
+);
+
+describe('tool definitions', () => {
+  it('have unique snake_case names, descriptions and object schemas', () => {
+    const names = agentTools.map((t) => t.name);
+    expect(new Set(names).size).toBe(names.length);
+    for (const t of agentTools) {
+      expect(t.name).toMatch(/^[a-z]+(_[a-z]+)*$/);
+      expect(t.description.length).toBeGreaterThan(20);
+      expect(t.inputSchema.type).toBe('object');
+      expect(t.inputSchema).not.toHaveProperty('$schema');
+    }
+  });
+
+  it('return an error, not an exception, for bad input', () => {
+    expect(call('get_world', {})).toHaveProperty('error');
+    expect(call('set_date', { era: 'XX', year: 1 })).toHaveProperty('error');
+    expect(call('get_world', { id: 'nowhere' })).toHaveProperty('error');
+  });
+});
+
+describe('reading the atlas', () => {
+  it('search finds worlds and characters by name, ignoring case', () => {
+    const { results } = call('search_atlas', { query: 'TERMINUS' }) as { results: { id: string }[] };
+    expect(results.map((r) => r.id)).toContain('terminus');
+    const seldon = call('search_atlas', { query: 'seldon' }) as { results: { type: string }[] };
+    expect(seldon.results.some((r) => r.type === 'character')).toBe(true);
+  });
+
+  it('a world entry lists its facts and the parts set there', () => {
+    const w = call('get_world', { id: 'terminus' });
+    expect(w.name).toBe('Terminus');
+    expect(Array.isArray(w.parts)).toBe(true);
+    expect((w.parts as unknown[]).length).toBeGreaterThan(0);
+  });
+
+  it('respects the spoiler horizon', () => {
+    useAtlas.setState({ horizon: true, progress: {} });
+    const w = atlas.worlds.find((x) => x.kind === 'world');
+    if (!w) throw new Error('no worlds');
+    expect(call('get_world', { id: w.id })).toHaveProperty('error');
+    // Book titles are never hidden, but the world itself is.
+    const { results } = call('search_atlas', { query: w.name }) as { results: { type: string }[] };
+    expect(results.filter((r) => r.type === 'world')).toEqual([]);
+    const books = call('list_books') as unknown as { parts: { read?: boolean; summary?: string }[] }[];
+    expect(books.every((b) => b.parts.every((p) => p.read === false && !p.summary))).toBe(true);
+    useAtlas.setState({ progress: { [firstPart.book.id]: 1 } });
+    expect(call('open_part', { id: firstPart.id })).not.toHaveProperty('error');
+  });
+});
+
+describe('driving the map', () => {
+  it('set_date moves the chronometer and reports the date', () => {
+    const r = call('set_date', { era: 'FE', year: 50 });
+    expect(r.date).toBe('50 F.E.');
+    expect(useAtlas.getState().t).toBe(atlas.t({ era: 'FE', year: 50 }));
+  });
+
+  it('show_world selects the world and flies there', () => {
+    const before = useAtlas.getState().focusNonce;
+    call('show_world', { id: 'trantor' });
+    const s = useAtlas.getState();
+    expect(s.selectedId).toBe('trantor');
+    expect(s.focusNonce).toBe(before + 1);
+    expect((call('get_view') as { selectedWorld: { id: string } }).selectedWorld.id).toBe('trantor');
+  });
+
+  it('start_tour shows the asked stop, and null ends the tour', () => {
+    const thread = atlas.threads[0];
+    const r = call('start_tour', { id: thread.id, stop: 2 });
+    expect(r.stop).toBe(2);
+    expect(useAtlas.getState().threadId).toBe(thread.id);
+    expect(useAtlas.getState().stopIndex).toBe(1);
+    call('start_tour', { id: null });
+    expect(useAtlas.getState().threadId).toBeNull();
+  });
+});
+
+describe('registration', () => {
+  it('prefers document.modelContext and falls back to navigator', () => {
+    const ctx = { registerTool: () => undefined };
+    expect(findModelContext({ modelContext: ctx }, {})).toBe(ctx);
+    expect(findModelContext({}, { modelContext: ctx })).toBe(ctx);
+    expect(findModelContext({}, {})).toBeUndefined();
+  });
+
+  it('registers every tool with the signal, and survives one failing', async () => {
+    const seen: string[] = [];
+    const signal = new AbortController().signal;
+    const ctx = {
+      registerTool: (t: { name: string }, o?: { signal?: AbortSignal }) => {
+        expect(o?.signal).toBe(signal);
+        seen.push(t.name);
+        return t.name === 'get_view' ? Promise.reject(new Error('taken')) : Promise.resolve();
+      },
+    };
+    const warn = console.warn;
+    console.warn = () => undefined;
+    registerAgentTools(ctx, agentTools, signal);
+    await new Promise((r) => setTimeout(r, 0));
+    console.warn = warn;
+    expect(seen).toEqual(agentTools.map((t) => t.name));
+  });
+});

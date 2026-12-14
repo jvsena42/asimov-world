@@ -107,15 +107,16 @@ Each milestone from the design doc (M1, M2, …) is tagged when it lands on `mai
 
 ### Project layout
 
-| Folder       | Holds                                                       |
-| ------------ | ----------------------------------------------------------- |
-| `src/scene/` | 3D: React Three Fiber components and the pure math they use |
-| `src/ui/`    | DOM panels and controls                                     |
-| `src/state/` | Zustand store and hooks; the single source of app state     |
-| `src/model/` | Domain logic: schemas, chronology, spoiler rules (from M2)  |
-| `src/theme/` | Design tokens (`tokens.ts`) and global CSS                  |
-| `data/`      | Content as JSON, validated by schemas (from M2)             |
-| `docs/`      | Design and research notes                                   |
+| Folder       | Holds                                                        |
+| ------------ | ------------------------------------------------------------ |
+| `src/scene/` | 3D: React Three Fiber components and the pure math they use  |
+| `src/ui/`    | DOM panels and controls                                      |
+| `src/state/` | Zustand store and hooks; the single source of app state      |
+| `src/model/` | Domain logic: schemas, chronology, spoiler rules (from M2)   |
+| `src/agent/` | WebMCP tools that let AI agents in the browser use the atlas |
+| `src/theme/` | Design tokens (`tokens.ts`) and global CSS                   |
+| `data/`      | Content as JSON, validated by schemas (from M2)              |
+| `docs/`      | Design and research notes                                    |
 
 ### React and three.js
 

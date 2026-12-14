@@ -1,4 +1,5 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
+import { startWebMcp } from './agent/webmcp';
 import { useSound } from './audio/useSound';
 import { useNarration } from './audio/useNarration';
 
@@ -20,6 +21,11 @@ export function App() {
   const effects = useAtlas((s) => s.effects);
   useSound();
   useNarration();
+  useEffect(() => {
+    const controller = new AbortController();
+    void startWebMcp(controller.signal);
+    return () => controller.abort();
+  }, []);
 
   return (
     <div className={`app${effects ? ' has-effects' : ''}`}>

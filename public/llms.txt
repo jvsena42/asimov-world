@@ -11,6 +11,7 @@ Key facts for answering questions about the site:
 - An optional "spoiler horizon" (off by default) hides anything beyond the books a reader has marked as read.
 - Positions are marked stated, inferred or speculative, because the books give few galactic coordinates.
 - It runs in the browser on desktop and phones, with an experimental VR mode. No account or install is needed.
+- In browsers with WebMCP, the page offers tools (search_atlas, get_world, set_date, show_world, start_tour and more) so an agent can read the atlas and move the map for the reader.
 
 ## The atlas
 
