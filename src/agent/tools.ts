@@ -1,6 +1,7 @@
 /**
- * Tools an AI agent in the browser can call through WebMCP (docs/DESIGN.md §3.7): read the
- * atlas and drive the map the way a reader would. Every tool answers from what the reader may
+ * Script tools an AI agent in the browser can call through WebMCP (docs/DESIGN.md §3.7): read
+ * the atlas and drive the map the way a reader would. Two more tools are forms in the panel
+ * (`show_world`, `set_display`; see ControlPanel.tsx). Every tool answers from what the reader may
  * see, so the spoiler horizon holds for agents too. Registration lives in ./webmcp.ts; these
  * definitions are plain objects so they can be tested without a browser.
  */
@@ -346,20 +347,6 @@ export const agentTools: AgentTool[] = [
   }),
 
   tool({
-    name: 'show_world',
-    description: 'Fly the camera to a world and open its encyclopedia entry for the reader.',
-    input: z.object({ id: Id.describe('World id') }),
-    run: ({ id }) => {
-      const w = atlas.worldById.get(id);
-      if (!w || !worldVisible(atlas, currentGate(), w)) return notFound('world', id);
-      const s = useAtlas.getState();
-      s.select(w.id);
-      s.flyTo(w.id);
-      return { shown: w.name };
-    },
-  }),
-
-  tool({
     name: 'show_character',
     description: "Open a character's encyclopedia entry for the reader, over the world shown.",
     input: z.object({ id: Id.describe('Character id') }),
@@ -448,25 +435,6 @@ export const agentTools: AgentTool[] = [
     run: ({ preset }) => {
       useAtlas.getState().goToPreset(preset);
       return { camera: preset };
-    },
-  }),
-
-  tool({
-    name: 'set_display',
-    description:
-      'Change what the map draws: visual effects (glow, grain, scanlines), the political realms overlay, ' +
-      'and narration of entries aloud.',
-    input: z.object({
-      effects: z.boolean().optional(),
-      realms: z.boolean().optional(),
-      narration: z.boolean().optional(),
-    }),
-    run: ({ effects, realms, narration }) => {
-      const s = useAtlas.getState();
-      if (effects !== undefined) s.setEffects(effects);
-      if (realms !== undefined) s.setRealms(realms);
-      if (narration !== undefined) s.setNarration(narration);
-      return viewState().display;
     },
   }),
 ];

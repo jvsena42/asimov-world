@@ -54,6 +54,11 @@ interface AtlasState {
   stopIndex: number;
   touring: boolean;
 
+  /** Whether this browser offers the atlas's tools to AI agents (WebMCP; docs/DESIGN.md §3.7). */
+  agentLink: 'unsupported' | 'ready';
+  /** The last tool an agent called, bumped on every call so repeats show too. */
+  agentCall: { tool: string; nonce: number } | null;
+
   goToPreset(id: string): void;
   clearPreset(): void;
   select(id: string | null): void;
@@ -86,6 +91,8 @@ interface AtlasState {
   /** Show one stop: its date and its world. */
   showStop(index: number, t: number, worldId: string): void;
   setTouring(on: boolean): void;
+  setAgentLink(link: 'unsupported' | 'ready'): void;
+  noteAgentCall(tool: string): void;
 }
 
 export const useAtlas = create<AtlasState>()(
@@ -115,6 +122,8 @@ export const useAtlas = create<AtlasState>()(
       threadId: null,
       stopIndex: 0,
       touring: false,
+      agentLink: 'unsupported',
+      agentCall: null,
 
       goToPreset: (id) => set((s) => ({ presetId: id, presetNonce: s.presetNonce + 1 })),
       clearPreset: () => set({ presetId: null }),
@@ -213,6 +222,8 @@ export const useAtlas = create<AtlasState>()(
           focusNonce: s.focusNonce + 1,
         })),
       setTouring: (touring) => set({ touring }),
+      setAgentLink: (agentLink) => set({ agentLink }),
+      noteAgentCall: (tool) => set((s) => ({ agentCall: { tool, nonce: (s.agentCall?.nonce ?? 0) + 1 } })),
       flyTo: (worldId) =>
         set((s) => ({ presetId: null, focusWorldId: worldId, focusNonce: s.focusNonce + 1 })),
     }),

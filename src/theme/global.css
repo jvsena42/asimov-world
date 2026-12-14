@@ -247,6 +247,52 @@ input {
   box-shadow: 0 0 8px var(--color-amber-glow);
 }
 
+/* ---------- WebMCP lamp ---------- */
+
+.agent-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 0;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-paper-shade);
+  cursor: help;
+}
+.agent-link__text {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.agent-link strong {
+  color: var(--color-amber-dim);
+}
+.agent-link.is-ready strong,
+.agent-link.is-busy strong {
+  color: var(--color-amber);
+}
+/* While an agent works the map, the lamp turns teal: the text says so too. */
+.agent-link.is-busy .lamp {
+  background: radial-gradient(circle at 35% 35%, var(--color-paper), var(--color-teal));
+  box-shadow: 0 0 8px var(--color-teal);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .has-effects .agent-link.is-busy .lamp {
+    animation: agent-blink 0.5s steps(2, jump-none) 4;
+  }
+}
+@keyframes agent-blink {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.35;
+  }
+}
+
 /* ---------- Viewport controls ---------- */
 
 .controls {
@@ -1288,6 +1334,11 @@ input {
   display: grid;
   gap: 4px;
 }
+/* The agent-tool forms add no box of their own: their fields sit in the panel's layout. */
+.toggles__form,
+.controls__form {
+  display: contents;
+}
 
 .hud-select {
   width: 120px;
@@ -1406,6 +1457,9 @@ input {
     align-self: stretch;
     display: flex;
     align-items: center;
+  }
+  .agent-link {
+    margin: 0 0 0 var(--space-sm);
   }
   .horizon-row--menu {
     display: flex;

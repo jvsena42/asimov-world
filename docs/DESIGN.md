@@ -224,19 +224,34 @@ Threads are cross-era storylines drawn as glowing paths through space and time.
 An AI agent running in the reader's browser can use the atlas directly through
 [WebMCP](https://webmachinelearning.github.io/webmcp/), instead of guessing at a WebGL canvas.
 Where the browser offers `document.modelContext` (or the older `navigator.modelContext`), the page
-registers tools; elsewhere nothing extra loads.
+offers tools; elsewhere nothing extra loads.
 
 - **Read:** `search_atlas`, `get_view`, `get_world`, `get_character`, `list_books`, `list_threads`.
-- **Drive the map:** `set_date`, `show_world`, `show_character`, `open_part`, `open_milestone`,
-  `start_tour`, `set_camera`, `set_display`. Each does what the matching control does, so the reader
-  sees the agent's moves on screen.
+- **Drive the map:** `set_date`, `open_part`, `open_milestone`, `start_tour`, `set_camera`,
+  `show_character` (script tools), and `show_world` and `set_display` (forms, below). Each does what the
+  matching control does, so the reader sees the agent's moves on screen.
+- **Forms are tools too (declarative API).** The Worlds picker is the `show_world` form and the
+  Glow / Realms / Voice switches are the `set_display` form: `toolname`, `tooldescription` and
+  `toolautosubmit` on the form, `toolparamdescription` on its fields. The agent fills the reader's own
+  controls, which the browser highlights while it works. A form's change handlers do the work; its submit
+  handler only answers the agent (`SubmitEvent.respondWith`). Sound stays outside the form (browsers need
+  the reader's own gesture to start audio), and a control with a script tool of the same job is not also a
+  form, so every tool has one name.
 - **The spoiler horizon holds for agents.** Tools answer only from what the reader may see and use the
   same rules as the panels (§3.6). Agents cannot change the horizon or the reading progress; those stay
-  the reader's own choices. Sound is left out too, since browsers need a gesture to start audio.
+  the reader's own choices, so the shelf is not a form tool.
 - Entries are answered as of the chronometer's date, like the encyclopedia panel.
-- Inputs are declared with Zod, which gives both the JSON Schema the agent sees and the check of what it
-  sends (the browser validates nothing). Mistakes come back as `{ error }`, so the agent can correct them.
-- The tools live in `src/agent/` and load as their own small chunk, only in browsers that support WebMCP.
+- Script tool inputs are declared with Zod, which gives both the JSON Schema the agent sees and the check of
+  what it sends (the browser validates nothing). Mistakes come back as `{ error }`, so the agent can
+  correct them.
+- **The WebMCP lamp.** The nameplate (also on phones) shows "WebMCP: Ready" with a lit lamp where the
+  browser offers the tools, and "Not in this browser" with a dark one elsewhere, so readers learn the
+  atlas can be driven by an agent. While an agent calls a tool the lamp turns teal and the text names the
+  tool for a few seconds ("Agent: show world"), so the reader always knows when the map moves for someone
+  else; the text is a live status region for screen readers. The blink follows the Glow switch and
+  reduced motion.
+- The script tools live in `src/agent/` and load as their own small chunk, only in browsers that support
+  WebMCP.
 
 ## 4. Chronology
 
